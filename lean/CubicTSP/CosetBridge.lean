@@ -34,7 +34,7 @@ Using these transport lemmas, this module exposes native `CubicTSP.Multigraph` v
 1. Four-terminal parity-coset domination (`four_terminal_coset_domination`),
 2. Potts all-integer-moment domination (`potts_all_integer_moment_domination`),
 3. All-even-`T` subcubic coset domination (`subcubic_all_T_coset_domination`, Lemma 3.4),
-4. Merged-root path transfer (`path_merged_root_transfer_core`, Theorem 1.3 & Lemma 5.1),
+4. Merged-root path transfer (`path_merged_root_transfer_core`, Lemma 5.1, used in Theorem 1.3),
 5. Exact `8/9` multiplicity-2 tour padding (`exact_eight_ninths_padding_core`, Section 1.1),
 6. Matching-complement reduction to `4/3` (`matching_complement_four_thirds_core`,
    Proposition 1.6),
@@ -318,7 +318,7 @@ theorem subcubic_all_T_coset_domination (G : Multigraph V E) (hconn : G.Connecte
     (G.toCoset_connected_iff.mpr hconn) hsub' heven
   simpa only [G.toCoset_coset_eq, G.joinSet_empty, G.toCoset_kappa_eq] using h
 
-/-- **Merged-Root Path Transfer (Theorem 1.3 & Lemma 5.1, Native `CubicTSP.Multigraph` Form)**:
+/-- **Merged-Root Path Transfer (Lemma 5.1, used in Theorem 1.3; Native `CubicTSP.Multigraph` Form)**:
 For every connected bridgeless multigraph `Q`, distinct terminals `s ≠ t`, and connected-parts
 partition `π : V → I` separating `s` and `t` (`π s ≠ π t`), let `Q*` be the merged graph
 identifying `s` and `t` and `π*` the induced merged partition. Then:

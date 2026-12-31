@@ -18,7 +18,7 @@ partition `P` of `B - u` (extended by singleton `{u}` to `P⁺`), and any even s
 3. `cap_identity_budget_equiv`: when `deg_B(u) = 3`, exact rational equivalence
    `E[ℓ_in(A)] ≤ w |δ_{B-u} P| ↔ w |δ_B P⁺| - E[ℓ_{P⁺}(A)] ≥ 3w - 2`.
 
-## Part II — Merged-Root Domination & Path Transfer (Theorem 1.3 & Lemma 5.1)
+## Part II — Merged-Root Domination & Path Transfer (Lemma 5.1, used in Theorem 1.3)
 For any connected loopless multigraph `J` with distinct vertices `a ≠ b` and merged graph
 `J* = J / {a, b}` (dropping the `m_{ab}` edges between `a` and `b`):
 1. `merged_root_kappa_domination` (`lem:merge`): division-free exact component domination
@@ -1574,7 +1574,7 @@ def partBetweenEdges (Q : Multigraph V E) (π : V → I) (s t : V) : Finset E :=
   Finset.univ.filter fun e =>
     (π (Q.u e) = π s ∧ π (Q.v e) = π t) ∨ (π (Q.u e) = π t ∧ π (Q.v e) = π s)
 
-/-- **Full Partition-Level Merged-Root Path Transfer (Theorem 1.3 & Lemma 5.1):**
+/-- **Full Partition-Level Merged-Root Path Transfer (Lemma 5.1, used in Theorem 1.3):**
 For ANY finite connected bridgeless multigraph `Q`, ANY distinct `s ≠ t : V`, and ANY
 connected-parts partition `π : V → I` separating `s` and `t` (`π s ≠ π t`):
 let `Q* = Q / {s, t}` and `π*` be the merged partition (combining parts `P_s` and `P_t`).
@@ -1900,7 +1900,7 @@ theorem path_merged_root_transfer (Q : Multigraph V E) (hconn : Q.Connected)
   rw [hL_eq, hR_eq]
   exact hscaled
 
-/-- **Rational Expectation Form & Path-Transfer Budget Implication (Theorem 1.3 & Lemma 5.1):**
+/-- **Rational Expectation Form & Path-Transfer Budget Implication (Lemma 5.1, used in Theorem 1.3):**
 Under the hypotheses of `path_merged_root_transfer`:
 1. `L_{A_{s,t}}(P) ≤ L_{U*}(P*) + m_{P_s, P_t} / 2`, and
 2. For any `w : ℚ` with `1 / 2 ≤ w`, if `L_{U*}(P*) ≤ w * |δ_{Q*} P*|`,

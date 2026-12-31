@@ -87,7 +87,7 @@ jobs:
   lean:
     name: Lean 4.37.0 verification and axiom audit
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -103,7 +103,8 @@ jobs:
           set -euo pipefail
           cd lean
           lake exe cache get || true
-          lake build
+          # Sequential build (LEAN_NUM_THREADS=1) prevents OOM on 7 GB RAM runners (SimultaneousDeletions.lean peaks at ~4.45 GiB RSS)
+          LEAN_NUM_THREADS=1 lake build CubicTSP Challenge Audit
           lake env lean Audit.lean | tee audit.out
           python3 - <<'PY'
           from collections import Counter
@@ -113,8 +114,8 @@ jobs:
 
           audit_src = Path("Audit.lean").read_text(encoding="utf-8")
           requested = re.findall(r"^\s*#print\s+axioms\s+(\S+)", audit_src, re.M)
-          if len(requested) != 245:
-              print(f"Expected 245 '#print axioms' requests in Audit.lean, found {len(requested)}", file=sys.stderr)
+          if len(requested) != 327:
+              print(f"Expected 327 '#print axioms' requests in Audit.lean, found {len(requested)}", file=sys.stderr)
               sys.exit(1)
 
           text = Path("audit.out").read_text(encoding="utf-8")

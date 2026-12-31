@@ -262,9 +262,11 @@ author and is responsible for the content. AI tools were used extensively in
 this work, to develop arguments, to check cases and arithmetic, and to draft the
 text. The proofs were checked during preparation. These checks largely used
 similar tools and do not constitute independent peer review.
-The accompanying Lean~4 library verifies selected results, including the cubic
-and quartic baseline bounds. The local switching argument of
-Theorem~\ref{thm:main} remains outside the formalization. The computations in
+The accompanying Lean~4 library contains a complete formal proof of
+Theorem~\ref{thm:main}, with every mean equal to $\frac89$ and also at the smaller
+value $\frac89-\frac1{23040}$, and of the cubic and quartic baseline bounds. It does
+not contain Theorem~\ref{thm:path}, Proposition~\ref{prop:reduction} as a statement
+about metrics, or the running-time bounds. The computations in
 Section~\ref{subsec:evidence} concern Conjecture~\ref{conj:matching} and the
 prescribed unmatched vertex property of Lemma~\ref{lem:near-perfect}. No proof
 relies on them. The running-time

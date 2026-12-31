@@ -6,8 +6,10 @@ import Challenge
 # Axiom & Clean-Build Audit for `CubicTSP`
 
 Run via `lake build && lake env lean Audit.lean`.
-Verifies that the 245 declarations listed below across the unified `CubicTSP` package and
-`CubicTSP.Challenge` depend only on standard Lean 4 axioms
+Verifies that all 327 declarations listed below across the unified `CubicTSP` package and
+`CubicTSP.Challenge` (including the unconditional resolution of
+`Target_CubicUniformTourCoverEightNinths` and the strict `4/3 - 1/15360` Metric TSP theorem)
+depend only on standard Lean 4 axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorryAx` and zero custom axioms.
 -/
 
@@ -261,7 +263,94 @@ Verifies that the 245 declarations listed below across the unified `CubicTSP` pa
 #print axioms CubicTSP.Multigraph.quartic_eleven_eighths_unconditional
 #print axioms CubicTSP.Multigraph.quartic_eleven_eighths_cost_unconditional
 
--- 17. Selected `CubicTSP.Challenge` Interface Theorems
+-- 17. Unconditional `8/9` & Strict-Slack `8/9 - 1/23040` Proof Modules
+-- 17a. Shared definitions, prescribed 2-factors, and rooted block-tree gluing (Sections 7-8)
+#print axioms CubicTSP.EightNinths.isTwoFactor_iff_compl_isPerfectMatching
+#print axioms CubicTSP.EightNinths.TargetParam.val_ge_two_thirds
+#print axioms CubicTSP.EightNinths.TargetParam.val_le_eight_ninths
+#print axioms CubicTSP.EightNinths.exists_prescribed_factor
+#print axioms CubicTSP.EightNinths.exists_square_merged_factor
+#print axioms CubicTSP.EightNinths.quotient_no_forbidden_light_square
+#print axioms CubicTSP.EightNinths.exists_rootedBlockTree
+#print axioms CubicTSP.EightNinths.global_block_gluing_price_bounds
+#print axioms CubicTSP.EightNinths.global_block_gluing_uniform_tour_cover
+#print axioms CubicTSP.EightNinths.global_block_gluing_exact_uniform_tour_cover
+#print axioms CubicTSP.EightNinths.splice_global_factor_on_tree
+#print axioms CubicTSP.EightNinths.exists_spliced_global_factor_on_tree
+
+-- 17b. Group-preserving cubic expansion and pure/petal group structure (Section 9.2)
+#print axioms CubicTSP.GroupExpansion.exists_group_cubic_expansion
+#print axioms CubicTSP.GroupExpansion.GroupCubicExpansion.card_Vstar_eq
+#print axioms CubicTSP.GroupExpansion.GroupCubicExpansion.group_connected_and_bridgeless
+#print axioms CubicTSP.GroupExpansion.GroupCubicExpansion.C_J_le_C_Bstar
+#print axioms CubicTSP.GroupExpansion.quotient_threeEC
+#print axioms CubicTSP.GroupExpansion.proj_factor_mem_coset_empty
+#print axioms CubicTSP.GroupExpansion.light_factor_deg_two
+#print axioms CubicTSP.GroupExpansion.light_fiber_card_one
+#print axioms CubicTSP.GroupExpansion.group_union_cut_ge_five
+#print axioms CubicTSP.GroupExpansion.group_quotient_fiveEC
+#print axioms CubicTSP.GroupExpansion.single_group_cut_ge_five
+#print axioms CubicTSP.GroupExpansion.pure_group_structure
+#print axioms CubicTSP.GroupExpansion.petal_group_structure
+
+-- 17c. Switch kernel, trail toggles, inherited switches, and master budget ledger (Sections 7.3-7.4, 9.3, 10)
+#print axioms CubicTSP.EightNinths.local_heavy_trail_loss
+#print axioms CubicTSP.EightNinths.local_heavy_trail_loss_s4_t5
+#print axioms CubicTSP.EightNinths.local_heavy_trail_loss_s2_t_ge3
+#print axioms CubicTSP.EightNinths.degree_four_return_nonneg
+#print axioms CubicTSP.EightNinths.sole_deg4_single_trail_nonneg
+#print axioms CubicTSP.EightNinths.minimal_block_two_vertex_connected
+#print axioms CubicTSP.EightNinths.light_isolation_prob_given_cap_trace
+#print axioms CubicTSP.EightNinths.inherited_switch_bound
+#print axioms CubicTSP.EightNinths.inherited_switch_expected_charge_le
+#print axioms CubicTSP.EightNinths.master_ledger_ineq
+#print axioms CubicTSP.EightNinths.prop_pure_group_credit
+#print axioms CubicTSP.EightNinths.prop_non_deg4_heavy_credit
+#print axioms CubicTSP.EightNinths.prop_all_deg4_heavy_credit
+#print axioms CubicTSP.EightNinths.partition_of_four_gain_bound
+#print axioms CubicTSP.EightNinths.prop_groups_local
+#print axioms CubicTSP.EightNinths.two_part_three_edge_ell_eq_two
+#print axioms CubicTSP.EightNinths.root_p2_m3_bound
+#print axioms CubicTSP.EightNinths.root_block_partition_bound
+#print axioms CubicTSP.EightNinths.root_sole_group_credit_nonneg
+#print axioms CubicTSP.EightNinths.cap_group_credit_gt_two_gamma
+#print axioms CubicTSP.EightNinths.child_block_rooted_partition_bound
+#print axioms CubicTSP.EightNinths.singleton_K4_child_check
+
+-- 17d. Simultaneous deletions bound (Lemma 9.1)
+#print axioms CubicTSP.SimultaneousDeletions.C_rat_le_of_cubic_3ec
+#print axioms CubicTSP.SimultaneousDeletions.C_rat_le_of_deg3_threeEC
+#print axioms CubicTSP.SimultaneousDeletions.single_circuit_random_deletion_loss
+#print axioms CubicTSP.SimultaneousDeletions.exists_eligible_deletion_loss
+#print axioms CubicTSP.SimultaneousDeletions.deleted_subgraph_deg3_threeEC
+#print axioms CubicTSP.SimultaneousDeletions.simultaneous_deletions_bound_of_plans
+#print axioms CubicTSP.SimultaneousDeletions.exists_markedGroupPlan
+#print axioms CubicTSP.SimultaneousDeletions.simultaneous_deletions_bound
+
+-- 17e. End-to-end `8/9` & strict-slack bridge and UNCONDITIONAL main theorems
+#print axioms CubicTSP.EightNinths.theta3_exact_uniform_tour_cover
+#print axioms CubicTSP.EightNinths.exists_localTriggerSpec
+#print axioms CubicTSP.EightNinths.treeTrigger_bounds_and_avg
+#print axioms CubicTSP.EightNinths.global_to_leaf_linearization
+#print axioms CubicTSP.EightNinths.local_group_credit_ge_two_a
+#print axioms CubicTSP.EightNinths.leaf_root_satisfiesUnrootedBound
+#print axioms CubicTSP.EightNinths.leaf_child_satisfiesRootedBound
+#print axioms CubicTSP.EightNinths.satisfiesTreeBounds_of_deletion_hyp
+#print axioms CubicTSP.EightNinths.cubic_uniform_tour_cover_of_deletion_hyp
+#print axioms CubicTSP.EightNinths.multigraph_uniform_tour_cover_of_deletion_hyp
+#print axioms CubicTSP.EightNinths.target_eight_ninths_of_deletion_hyp
+#print axioms CubicTSP.EightNinths.target_strict_slack_metric_tsp_of_deletion_hyp
+#print axioms CubicTSP.EightNinths.simultaneousDeletionHypothesis_holds
+#print axioms CubicTSP.EightNinths.cubic_uniform_tour_cover_unconditional
+#print axioms CubicTSP.EightNinths.cubic_uniform_tour_cover_eight_ninths
+#print axioms CubicTSP.EightNinths.cubic_uniform_tour_cover_strict_slack
+#print axioms CubicTSP.EightNinths.multigraph_uniform_tour_cover_unconditional
+#print axioms CubicTSP.EightNinths.target_cubic_eight_ninths_unconditional
+#print axioms CubicTSP.EightNinths.target_eight_ninths_metric_tsp
+#print axioms CubicTSP.EightNinths.target_strict_slack_metric_tsp
+#print axioms CubicTSP.EightNinths.exists_deterministic_tour_strict_slack_metric_tsp
+
+-- 18. Selected `CubicTSP.Challenge` Interface Theorems
 #print axioms CubicTSP.Challenge.cubic_C0
 #print axioms CubicTSP.Challenge.cubic_eleven_eighths
 #print axioms CubicTSP.Challenge.quartic_eleven_eighths
@@ -285,7 +374,17 @@ Verifies that the 245 declarations listed below across the unified `CubicTSP` pa
 #print axioms CubicTSP.Challenge.lovasz_splitting_off
 #print axioms CubicTSP.Challenge.K23_vs_triangle_pointwise
 #print axioms CubicTSP.Challenge.edge_deletion_C_bound
+#print axioms CubicTSP.Challenge.target_cubic_eight_ninths
+#print axioms CubicTSP.Challenge.cubic_uniform_tour_cover_eight_ninths
+#print axioms CubicTSP.Challenge.cubic_uniform_tour_cover_strict_slack
+#print axioms CubicTSP.Challenge.target_eight_ninths_metric_tsp
+#print axioms CubicTSP.Challenge.target_strict_slack_metric_tsp
+#print axioms CubicTSP.Challenge.simultaneous_deletions_bound
 #print axioms CubicTSP.Challenge.cubic_eleven_eighths_of_target_C0
 #print axioms CubicTSP.Challenge.C0_nonvacuous_witnesses
 #print axioms CubicTSP.Challenge.four_terminal_coset_equal_card
 #print axioms CubicTSP.Challenge.blackboard_cap_identity
+
+-- Explicit inhabitation / typecheck witness for Target_CubicUniformTourCoverEightNinths
+example : CubicTSP.Challenge.Target_CubicUniformTourCoverEightNinths :=
+  CubicTSP.Challenge.target_cubic_eight_ninths

@@ -159,7 +159,7 @@ def strip_lean_comments_and_strings(src: str) -> str:
 
 # 1 & 2. OPSEC, internal codenames, hostnames, work affiliations, and /tmp/ paths
 ip_pat = re.compile(
-    r"(?:\b(?:\d{1,3}\.){3}\d{1,3}\b|\broot@[A-Za-z0-9._-]+|\bjameskurz@[A-Za-z0-9._-]+)"
+    r"(?:(?<![.\w])(?:\d{1,3}\.){3}\d{1,3}(?![.\w])|\broot@[A-Za-z0-9._-]+|\bjameskurz@[A-Za-z0-9._-]+)"
 )
 affil_pat = re.compile(
     r"\b(?:Filecoin|Protocol Labs|SpiderOak|FilOne|LeaseWise|jameskurz-filecoin)\b",

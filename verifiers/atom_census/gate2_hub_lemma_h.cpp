@@ -739,10 +739,10 @@ Graph make_LPet() {
     return g;
 }
 
-// 4-sum a doubled cycle 2C_L onto vertex v of g, splitting v's 4 incident edges into pair A = {idx0, idx1} and pair B = {idx2, idx3}!
+// 4-sum a doubled cycle 2C_L onto vertex v of g, splitting v's 4 incident edges into pair A = {idx0, idx1} and pair B = {idx2, idx3}.
 // Replaces vertex v with a chain of (L-1) vertices w_0..w_{L-2}, with 2 parallel edges between w_i and w_{i+1},
-// pair A incident to w_0, pair B incident to w_{L-2}! (Wait: verify 4-regularity: w_0 gets 2 from A + 2 to w_1 = 4;
-// internal w_i get 2+2 = 4; w_{L-2} gets 2 from w_{L-3} + 2 from B = 4! Length of necklace = L bundles!)
+// pair A incident to w_0, and pair B incident to w_{L-2}.
+// Degree check: w_0 has 2 edges from A plus 2 to w_1 (= 4), each internal w_i has 2+2 (= 4), and w_{L-2} has 2 from w_{L-3} plus 2 from B (= 4), giving a necklace of L bundles.
 Graph attach_necklace_at_vertex(const Graph& g, int v, int L, int pairing_mode, std::mt19937& rng) {
     assert(L >= 3);
     std::vector<int> inc;
@@ -851,36 +851,14 @@ Graph build_hub_plus_k_necklaces(const Graph& hub, int k, int L, const std::stri
     return cur;
 }
 
-// Build a skeleton graph S (e.g. K_4, Prism_C3, K_{3,3}, K_5, Octahedron) where:
-// Each vertex of S is replaced by a copy of an atom hub H (size >= deg_S(v)),
-// and each edge (u, v) of S is replaced by a doubled-cycle necklace of length L_neck joining a distinct port vertex of hub u
-// to a distinct port vertex of hub v! (Wait: a necklace joining two hubs u, v is formed by 4-summing two hubs at port vertices
-// with a chain of (L_neck - 2) digon-linked vertices? Wait: between hub u and hub v, if you delete a vertex p_u of H_u (4 stubs)
-// and split its 4 stubs into 2 going into a doubled path to H_v and 2 going somewhere else? NO!
-// Even simpler and exact: take two vertices p_u in H_u and p_v in H_v. Delete p_u and p_v (4 stubs each), OR take a 2-edge bundle
-// between H_u and H_v! To make a 4-regular 4-EC graph whose cactus skeleton is a cubic graph S (like K_4, Prism_C3, K_{3,3}):
-// Start with the 4-regular multigraph 2*S? No, 2*S is 6-regular!
-// In a cubic skeleton S, each vertex of S becomes a hub H_u with 3 port-pairs (total 6 stubs? Wait: a 4-cut around H_u has ONLY 4 edges!).
-// Aha! Look at how K_4 / Prism_C3 / K_{3,3} skeletons of hubs work in 4-regular 4-EC graphs:
-// Replace each vertex of cubic S with a TRIANGLE (3 vertices of deg 3 -> line graph / Tri(S) is 4-regular? Wait: in Tri_k(S),
-// each edge of S is replaced by a doubled path of length k (2-edge bundles!), and at each vertex of cubic S we have 3 incident
-// 2-edge bundles = 6 incident half-edges -> connect them into a HUB of 6-port boundary (e.g. a hub H with 3 vertices deleted?
-// NO: a 4-regular hub H with 1 edge deleted has 2 stubs; with 3 independent vertices replaced by 3 2-edge bundles: wait,
-// a hub H has degree 4 at every vertex! If you take a hub H (like K_5 or Octahedron or C_6^2) and pick 3 edges e_1, e_2, e_3,
-// and SUBDIVIDE each e_i with a 2-edge bundle? No, subdividing an edge gives degree 2, not 4!
-// How DO you attach 3 doubled-cycle necklaces (each a 2-edge bundle!) to a hub H so every vertex stays degree 4?!
-// EASY! Delete 3 edges? No: pick 3 vertices v_1, v_2, v_3 in H? Each deleted vertex leaves 4 stubs, not 2!
-// Take a hub H and pick a vertex v (4 stubs) -> splits into TWO 2-edge bundles!
-// So a 3-way junction of THREE 2-edge bundles has 6 stubs total -> replace any vertex of cubic S by a TRIANGLE of 3 vertices
-// (each vertex of the triangle gets 2 internal edges + 2 stubs from one of the 3 incident bundles = degree 4!!),
-// OR replace that triangle by ANY 4-regular atom H minus 3 edges of a triangle / K_3 (3 vertices of deg 2 -> 6 stubs!!)!
-// YES!! Take ANY simple 4-regular atom H containing a triangle {a, b, c} (e.g. K_5, Octahedron, C_8^2, C_10^2, C_12^2!):
-// Delete the 3 edges of the triangle {a, b, c}! Now vertices a, b, c each have degree 2 inside H - E(T) -> 2 open stubs each!
-// Attach the 3 incident doubled-cycle necklaces of cubic skeleton S directly to {a}, {b}, {c} (2 stubs each)!
-// CHECK DEGREE: a, b, c each have 2 internal edges + 2 necklace edges = degree 4! All other vertices of H have degree 4!
-// CHECK 4-EC: every cut separating H from the rest of S crosses 3 doubled-cycle necklaces = 6 edges >= 4!
-// Every cut inside a necklace crosses 2 bundles = 4 edges! And each necklace is a GENUINE doubled-cycle necklace of length L!
-// AND FOR A 4-REGULAR SKELETON (K_5, Octahedron): delete a 4-cycle {a,b,c,d} from hub H (e.g. K_{4,4}, C_8^2, C_{12}^2) -> 4 ports of 2 stubs each!!
+// Build a skeleton graph S (e.g. K_4, Prism_C3, K_{3,3}, K_5, Octahedron) in which each vertex of S
+// is replaced by a 4-regular atom hub template H with an s_deg-cycle deleted (leaving s_deg port
+// vertices of internal degree 2), and each edge (u, v) of S is replaced by a doubled-path necklace
+// of length L_neck (2 parallel edges per bundle) connecting a port of hub u to a port of hub v.
+// Every port vertex gets 2 internal edges + 2 necklace edges (= degree 4), all other hub vertices
+// keep degree 4, every cut separating a hub crosses 2*s_deg >= 6 edges, and every cut inside a
+// necklace crosses 2 bundles (= 4 edges). For cubic skeletons (s_deg = 3), delete a triangle from H;
+// for 4-regular skeletons (s_deg = 4), delete a 4-cycle from H.
 Graph build_skeleton_of_hubs(
     int sn, const std::vector<std::pair<int,int>>& sedges, int s_deg,
     const Graph& hub_template, const std::vector<int>& cycle_verts, // length s_deg: cycle edges removed from hub_template!
@@ -911,9 +889,8 @@ Graph build_skeleton_of_hubs(
     for (auto [su, sv] : sedges) {
         int pu = su * hub_template.n + cycle_verts[used_port[su]++];
         int pv = sv * hub_template.n + cycle_verts[used_port[sv]++];
-        // Connect pu to pv via a doubled path of length L_neck (i.e. L_neck-1 internal vertices, L_neck 2-edge bundles!)
-        // Wait: if L_neck == 1, just 2 parallel edges directly (pu, pv) x 2 (not a necklace of >= 3 bundles).
-        // If L_neck >= 3, L_neck - 1 internal vertices -> L_neck bundles in the necklace!
+        // Connect pu to pv via a doubled path of length L_neck (L_neck - 1 internal vertices, L_neck 2-edge bundles).
+        // When L_neck == 1, this adds 2 parallel edges directly between pu and pv; for L_neck >= 3, it forms a necklace of L_neck bundles.
         int prev = pu;
         for (int i = 0; i < L_neck - 1; ++i) {
             int cur = g.n++;

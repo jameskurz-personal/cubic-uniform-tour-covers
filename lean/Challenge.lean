@@ -32,7 +32,7 @@ Clean, unconditional target and selected theorem specifications on finite undire
    simultaneous tour bound strictly below `8/9`.
 8. `subcubic_all_T_domination` (PROVED, Lemma 3.4): all-even-`T` parity-coset domination in
    every connected subcubic multigraph.
-9. `path_transfer_11_8` (PROVED, Theorem 1.3 & Lemma 5.1): merged-root path transfer and
+9. `path_transfer_11_8` (PROVED, Lemma 5.1, used in Theorem 1.3): merged-root path transfer and
    `w ≥ 1/2` (including cubic `11/12` and quartic `11/16`) budget transfer.
 10. `prism_uniform_sharpness` & `squared_cycle_uniform_sharpness` (PROVED, Proposition 1.4):
     exact `11/8` sharpness of the uniform even-subgraph experiment on prisms `C_k □ K_2`
@@ -48,9 +48,13 @@ Clean, unconditional target and selected theorem specifications on finite undire
     (PROVED, Section 7): inductive 3-edge-cut block-gluing interface theorems reducing global
     exact `8/9` and strict `8/9 - 1/23040` uniform tour covers on all 3-edge-connected cubic
     multigraphs to the rooted block condition `(R)` on minimal (cyclically 4-edge-connected) blocks.
-15. `Target_CubicUniformTourCoverEightNinths` (Theorem 1.1 specification): simultaneous bounded
-    tour law with `E[W_e] ≤ 8/9` (ratio `4/3` at `x = 2/3`) on every simple 3-edge-connected
-    cubic graph.
+15. `Target_CubicUniformTourCoverEightNinths` / `target_cubic_eight_ninths` (PROVED, Theorem 1.1),
+    together with `cubic_uniform_tour_cover_eight_ninths`, `cubic_uniform_tour_cover_strict_slack`,
+    `target_eight_ninths_metric_tsp`, `target_strict_slack_metric_tsp`, and
+    `simultaneous_deletions_bound` (Lemma 9.1): unconditional exact `8/9` and strict
+    `8/9 - 1/23040` multiplicity-`≤ 2` uniform tour covers on every nonempty loopless
+    3-edge-connected cubic multigraph, giving exact metric TSP ratio `4/3 - 1/15360` at every
+    `2/3`-uniform subtour point.
 
 This file contains ZERO `sorry` declarations. Every proved theorem below is kernel-verified
 using standard Lean 4 axioms only (`propext`, `Classical.choice`, `Quot.sound`).
@@ -214,7 +218,7 @@ theorem subcubic_all_T_domination {V E : Type*} [Fintype V] [Fintype E]
       ∑ A ∈ G.joinSet T, G.κ A ≤ ∑ A ∈ G.cycleSpace, G.κ A :=
   G.subcubic_all_T_coset_domination hconn hsub T heven
 
-/-- **8. UNCONDITIONAL Merged-Root Path Transfer & `11/8` Budget Transfer (Theorem 1.3 & Lemma 5.1)**:
+/-- **8. UNCONDITIONAL Merged-Root Path Transfer & `11/8` Budget Transfer (Lemma 5.1, used in Theorem 1.3)**:
 For every connected bridgeless multigraph `Q`, distinct terminals `s ≠ t`, and connected-parts
 partition `π` separating `s` and `t`, the expected partition cost satisfies
 `L_{A_{s,t}}(π) ≤ L_{U*}(π*) + m_{P_s, P_t} / 2`, so every `w`-budget bound with `w ≥ 1/2`
@@ -315,7 +319,7 @@ theorem exact_eight_ninths_padding_mult_le_two {V E : Type*} [Fintype V] [Fintyp
       (∀ e : E, ∑ ω' : Ω × (E → Bool), p' ω' * (W' ω' e : ℚ) = 8 / 9) :=
   G.exact_eight_ninths_padding_core p hp_nonneg hp_sum W hTour hmean
 
-/-- **13. UNCONDITIONAL Matching-Complement `4/3` Reduction (Even & Odd Cases, Proposition 1.6)**:
+/-- **13. Matching-Complement Components of Proposition 1.6 (even-order lift and odd-order root-slack inequality)**:
 Combines the even-order 4-regular matching-complement lift to expected and deterministic
 tour cost at most `(4/3) · c(x) = (4/3) · (2 ∑_v π_v)` with the odd-order root-slack
 inequality `(8/9)(3 S + μ) - (125/128) μ = (4/3)(2 S) - (101/1152) μ ≤ (4/3)(2 S)`. -/
@@ -343,7 +347,7 @@ theorem matching_complement_four_thirds_even_and_odd {V E : Type*} [Fintype V] [
       (8 / 9 : ℚ) * (3 * S + μ) - (125 / 128 : ℚ) * μ ≤ (4 / 3 : ℚ) * (2 * S)) :=
   H.matching_complement_four_thirds_core hQ π hπ c hc M hM p hp_nonneg hp_sum W hTour hcover
 
-/-- **14. UNCONDITIONAL Block-Gluing Interface at `w = 8/9` (Section 7)**:
+/-- **14. Block-Gluing Interface at `w = 8/9` (Section 7)**:
 If every minimal (cyclically 4-edge-connected) rooted cubic block `(B, r)` satisfies the local
 rooted block condition `(R)` at `w = 8/9` (`3w - 2 = 2/3`), then every nonempty 3-edge-connected
 cubic multigraph `G` admits an exact `8/9`-uniform multiplicity-2 tour cover. -/
@@ -363,7 +367,7 @@ theorem block_gluing_uniform_tour_cover_eight_ninths.{u}
       (∀ e : E, ∑ ω : Ω, p ω * (W ω e : ℝ) = (8 / 9 : ℝ))) :=
   BlockGluing.block_gluing_uniform_tour_cover_eight_ninths hLocal G hne hreg h3
 
-/-- **15. UNCONDITIONAL Block-Gluing Interface at Strict Slack `w_* = 8/9 - 1/23040` (Section 7 & Appendix A.1)**:
+/-- **15. Block-Gluing Interface at Strict Slack `w_* = 8/9 - 1/23040` (Section 7 & Appendix A.1)**:
 If every minimal (cyclically 4-edge-connected) rooted cubic block `(B, r)` satisfies the local
 rooted block condition `(R)` at `w_* = 8/9 - 1/23040` (`3 w_* - 2 = 5119/7680`), then every
 nonempty 3-edge-connected cubic multigraph `G` admits an exact `w_*`-uniform multiplicity-2
@@ -494,6 +498,77 @@ theorem edge_deletion_C_bound {V E : Type*} [Fintype V] [Fintype E]
         ((G.deleteEdge e₀).coset ∅).card) +
       (2 : ℚ) / (2 : ℚ) ^ (a + b) :=
   Coset.Multigraph.edge_deletion_C_bound G e₀ ha hb hnopar hRconn hdegx hdegy
+
+/-- **23. UNCONDITIONAL Resolution of `Target_CubicUniformTourCoverEightNinths` (Theorem 1.1)**:
+Every finite simple 3-edge-connected cubic graph `G` on `N ≥ 4` vertices admits a finitely
+supported distribution on connected spanning Eulerian multisets `W` with `W_e ∈ {0, 1, 2}` and
+`E[W_e] ≤ 8/9` simultaneously for every edge `e`
+(Haddadan–Newman–Ravi Conjecture 2 / Haddadan–Newman Conjecture 4). -/
+theorem target_cubic_eight_ninths : Target_CubicUniformTourCoverEightNinths :=
+  EightNinths.target_cubic_eight_ninths_unconditional
+
+/-- **24. UNCONDITIONAL Exact `8/9` Uniform Tour Cover (Theorem 1.1, All 3-EC Cubic Multigraphs)**:
+Every nonempty finite loopless 3-edge-connected cubic multigraph `G` admits a finite-support
+distribution on spanning Eulerian multiplicity-`≤ 2` tours with exact edge marginal `= 8/9`
+simultaneously on every edge. -/
+theorem cubic_uniform_tour_cover_eight_ninths.{u}
+    {V E : Type u} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    (G : Coset.Multigraph V E) [Nonempty V]
+    (hreg : Reduction.IsRegular G 3) (h3 : Reduction.IsKEdgeConnected G 3) :
+    ∃ (Ω : Type u) (_ : Fintype Ω) (p : Ω → ℝ) (W : Ω → E → ℕ),
+      (∀ ω, 0 ≤ p ω) ∧
+      (∑ ω : Ω, p ω = 1) ∧
+      (∀ ω, Reduction.IsTour G (W ω)) ∧
+      (∀ ω e, W ω e ≤ 2) ∧
+      (∀ e : E, ∑ ω : Ω, p ω * (W ω e : ℝ) = (8 / 9 : ℝ)) :=
+  EightNinths.cubic_uniform_tour_cover_eight_ninths.{u} G hreg h3
+
+/-- **25. UNCONDITIONAL Strict-Slack `8/9 - 1/23040` Uniform Tour Cover**:
+Every nonempty finite loopless 3-edge-connected cubic multigraph `G` admits a finite-support
+distribution on spanning Eulerian multiplicity-`≤ 2` tours with exact edge marginal
+`= 8/9 - 1/23040` simultaneously on every edge. -/
+theorem cubic_uniform_tour_cover_strict_slack.{u}
+    {V E : Type u} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
+    (G : Coset.Multigraph V E) [Nonempty V]
+    (hreg : Reduction.IsRegular G 3) (h3 : Reduction.IsKEdgeConnected G 3) :
+    ∃ (Ω : Type u) (_ : Fintype Ω) (p : Ω → ℝ) (W : Ω → E → ℕ),
+      (∀ ω, 0 ≤ p ω) ∧
+      (∑ ω : Ω, p ω = 1) ∧
+      (∀ ω, Reduction.IsTour G (W ω)) ∧
+      (∀ ω e, W ω e ≤ 2) ∧
+      (∀ e : E, ∑ ω : Ω, p ω * (W ω e : ℝ) = (8 / 9 - 1 / 23040 : ℝ)) :=
+  EightNinths.cubic_uniform_tour_cover_strict_slack.{u} G hreg h3
+
+/-- **26. UNCONDITIONAL Exact `4/3` Metric TSP Ratio at Every `2/3`-Uniform Point**:
+Every finite loopless 3-edge-connected cubic multigraph `G` on `N ≥ 2` vertices admits a bounded
+tour law with exact edge load `8/9` and exact expected cost `(4/3) * ∑ e, c e * (2/3)`. -/
+theorem target_eight_ninths_metric_tsp
+    (N M : ℕ) (G : Multigraph (Fin N) (Fin M))
+    (hN : 2 ≤ N) (hC : G.Cubic) (h3 : G.KEdgeConnected 3) :
+    ∃ ν : Law {W : Fin M → ℕ // G.TourBounded W},
+      (∀ e : Fin M, ν.avg (fun W => (W.1 e : ℝ)) = 8 / 9) ∧
+      (∀ c : Fin M → ℝ, ν.avg (fun W => ∑ e : Fin M, c e * (W.1 e : ℝ)) =
+        (4 / 3 : ℝ) * ∑ e : Fin M, c e * (2 / 3 : ℝ)) :=
+  EightNinths.target_eight_ninths_metric_tsp N M G hN hC h3
+
+/-- **27. UNCONDITIONAL Strict-Slack `4/3 - 1/15360` Metric TSP Ratio at Every `2/3`-Uniform Point**:
+Every finite loopless 3-edge-connected cubic multigraph `G` on `N ≥ 2` vertices admits a bounded
+tour law with exact edge load `8/9 - 1/23040` and exact metric TSP cost ratio `4/3 - 1/15360`
+at the `2/3`-uniform subtour point. -/
+theorem target_strict_slack_metric_tsp
+    (N M : ℕ) (G : Multigraph (Fin N) (Fin M))
+    (hN : 2 ≤ N) (hC : G.Cubic) (h3 : G.KEdgeConnected 3) :
+    ∃ ν : Law {W : Fin M → ℕ // G.TourBounded W},
+      (∀ e : Fin M, ν.avg (fun W => (W.1 e : ℝ)) = 8 / 9 - 1 / 23040) ∧
+      (∀ c : Fin M → ℝ, ν.avg (fun W => ∑ e : Fin M, c e * (W.1 e : ℝ)) =
+        (4 / 3 - 1 / 15360 : ℝ) * ∑ e : Fin M, c e * (2 / 3 : ℝ)) :=
+  EightNinths.target_strict_slack_metric_tsp N M G hN hC h3
+
+/-- **28. UNCONDITIONAL Simultaneous-Deletions Bound (Lemma 9.1)**:
+Discharges `EightNinths.SimultaneousDeletionHypothesis` unconditionally across all universe levels. -/
+theorem simultaneous_deletions_bound.{u} :
+    EightNinths.SimultaneousDeletionHypothesis.{u} :=
+  EightNinths.simultaneousDeletionHypothesis_holds.{u}
 
 /-! ## Additional Verified Nonvacuity & Structural Checkpoints -/
 

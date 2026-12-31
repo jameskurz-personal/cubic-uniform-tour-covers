@@ -6,7 +6,7 @@
 
 1. **Three-edge-cut block decomposition (Section 7.1):** Enumerates all proper 3-edge cuts, confirms laminarity of shores avoiding the root `rho`, constructs the capped blocks `B`, and checks 3-vertex-connectivity and disjoint edge ownership `E(G) = bigsqcup_B E(H_B)`.
 2. **Prescribed 2-factors and square merges (Section 8, Lemmas 8.2 and 8.3, Corollary 8.4):** Implements the recursive 4-port construction of Lemma 8.2 and top-down alternating-square merges avoiding the designated vertex `o`, confirming that each block factor and the spliced global factor omit the prescribed edge, meet every 3- and 4-edge cut, and avoid alternating squares off `o`.
-3. **Global and block-local switching law (Sections 7.3 and 7.4, Table 1, Lemma 7.3):** Enumerates the binary cycle space exactly, checks every Table 1 pattern frequency against `2^(j-k)` (connected exterior) or `1/512` (disconnected exterior), verifies edge marginals `<= 21/32`, checks incoming trace uniformity on every child block (Lemma 7.3), and confirms exact rational equality between the projected global law and the block-local law.
+3. **Global and block-local switching law (Sections 7.3 and 7.4, Table 2, Lemma 7.3):** Enumerates the binary cycle space exactly, checks every Table 2 pattern frequency against `2^(j-k)` (connected exterior) or `1/512` (disconnected exterior), verifies edge marginals `<= 21/32`, checks incoming trace uniformity on every child block (Lemma 7.3), and confirms exact rational equality between the projected global law and the block-local law.
 4. **Dual-tier exact partition verification (Sections 7, 9, 10, Appendix A):**
    - **Exhaustive connected partitions (`n_B <= 12`):** Verifies Lemma 7.1 (Cap identity), Lemma 9.1 (Simultaneous reductions), Lemmas 9.2 to 9.4 (trail gains, heavy-visit loss, degree-4 returns), Proposition 10.1 (group credit at `w` and `w_*`), Lemma 10.2 (root `p >= 3` slack `>= 125/256`), Lemma 10.3 (inherited switch bound across all 4 traces), the child cap-group target `g(Gamma) >= 2*gamma`, and block condition `(R)`.
    - **Exact rational Kruskal primal-dual certificates (all `n_B <= 20`):** Certifies `Pr(e in A) + 2 * bar(y)_e <= w_*` in exact `__int128` arithmetic via quantized convex combinations of Kruskal completions, proving `L_A(P) <= w_* |delta_H P|` simultaneously over all connected partitions (plus all 5 extreme incoming trace distributions `q_inh in {0, (6/25) e_tau}` for adversarial child-block certification).
@@ -29,13 +29,13 @@ Tests `K_2^(3)`, `K_4`, `K_{3,3}`, `Prism_3`, Petersen, `K_4 + Petersen` (both s
 ./verify_switching_law --smoke
 ```
 
-### Full hostile and Table 1 coverage suites (40 families)
+### Full hostile and Table 2 coverage suites (40 families)
 
 ```sh
 ./verify_switching_law --all
 ```
 
-Individual suites can also be run with `--hostile` (38 named families) and `--extra-rows` (dedicated Table 1 rows `(10,0)` connected and `(10,1)`).
+Individual suites can also be run with `--hostile` (38 named families) and `--extra-rows` (dedicated Table 2 rows `(10,0)` connected and `(10,1)`).
 
 ### Reproduce the `n <= 18` cubic sweep
 
@@ -70,11 +70,11 @@ done
 
 ## Summary of the `n <= 18` and 40-family exact run
 
-The author reports exact certificate checks across `33,715` simple 3-edge-connected cubic graphs through order `18` (out of `45,982` connected cubic graphs), with exhaustive connected-partition checks on selected blocks of order at most `12`, plus `40` separate hostile/snark/glued/Table-1 families, recording **0 violations**:
+The author reports exact certificate checks across `33,715` simple 3-edge-connected cubic graphs through order `18` (out of `45,982` connected cubic graphs), with exhaustive connected-partition checks on selected blocks of order at most `12`, plus `40` separate hostile/snark/glued/Table-2 families, recording **0 violations**:
 
 - **Total instances certified:** `86,204` rooted instances `(G, rho, e^*)`, `251,193` block instances (`164,989` child blocks), and `259,778` exact rational Kruskal primal-dual certificates (`251,193` block certificates plus `8,585` adversarial child certificates across all 5 extreme incoming trace distributions).
 - **Exhaustive partitions checked:** `27,985,293` connected partitions in exact `__int128` arithmetic (`4,414,429` child partitions), verifying Lemmas 7.1, 7.3, 8.2, 8.3, 9.1 to 9.4, Proposition 10.1, Lemmas 10.2 and 10.3, and the child cap-group target.
-- **Table 1 coverage:** All `14/14` rows of Table 1 were exercised and verified as both root blocks and adversarial child blocks.
+- **Table 2 coverage:** All `14/14` rows of Table 2 were exercised and verified as both root blocks and adversarial child blocks.
 
 ### Tightest exact rational slacks observed
 

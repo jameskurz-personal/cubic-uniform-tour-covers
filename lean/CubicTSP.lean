@@ -21,3 +21,12 @@ public import CubicTSP.EdgeDeletionAndSplice
 public import CubicTSP.QuarticAtomC
 public import CubicTSP.QuarticExpansionAndTheorem2
 public import CubicTSP.CosetBridge
+public import CubicTSP.EightNinthsDefs
+public import CubicTSP.PrescribedFactor
+public import CubicTSP.EightNinthsGluing
+public import CubicTSP.GroupCubicExpansion
+public import CubicTSP.SwitchesAndTrails
+public import CubicTSP.BudgetAndRootedProof
+public import CubicTSP.SimultaneousDeletions
+public import CubicTSP.EightNinthsBridge
+public import CubicTSP.EightNinthsMain

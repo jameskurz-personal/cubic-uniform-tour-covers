@@ -2,8 +2,9 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the manuscript and the version of the accompanying Lean 4 formalization you used."
 title: "Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points"
-version: "1.0.0"
-date-released: "2026-12-30"
+version: "2.0.0"
+date-released: "2026-12-31"
+doi: "10.5281/zenodo.25826081"
 repository-code: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"
 license: "MIT"
 authors:
@@ -30,8 +31,10 @@ abstract: >-
   perfect matching with 3-edge-connected complement and proves that this implies
   4/3 at every half-integral degree-cut point, of even or odd order, that
   minimizes a metric cost over the subtour polytope. Includes a unified Lean
-  4.37.0 formalization (40,717 lines, 25 files, 245 audited declarations)
-  proving the graph-level tour-cover and cost bounds of Theorems 3.1 and 1.2
+  4.37.0 formalization (72,023 lines, 34 files, 327 audited declarations) with
+  an unconditional end-to-end proof of Theorem 1.1 (exact 8/9 and strict
+  8/9 - 1/23040 / 4/3 - 1/15360 Metric TSP ratio), also proving the graph-level
+  tour-cover and cost bounds of Theorems 3.1 and 1.2
   (including Lemma 3.2, Lemma 4.5, Theorem 4.1, and Lovasz splitting-off),
   asymptotic 11/8 sharpness and the C_{2k}^2 parity obstruction, exact
   multiplicity-2 unused-edge padding at 8/9, the even-order lift given vertex
@@ -65,5 +68,6 @@ preferred-citation:
       email: james.kurz@gmail.com
       orcid: "https://orcid.org/0009-0005-1784-7675"
   year: 2026
-  notes: "Research preprint (CC BY 4.0); Zenodo DOI to be added upon archival release"
+  doi: "10.5281/zenodo.25826081"
+  notes: "Research preprint, version 2 (CC BY 4.0); Hexagon Math 2612.13090"
   url: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"

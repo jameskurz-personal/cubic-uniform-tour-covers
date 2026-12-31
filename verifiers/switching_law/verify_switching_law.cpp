@@ -1192,7 +1192,7 @@ vector<uint64_t> enumerate_cycle_space(const Graph& g) {
     return cyc;
 }
 
-// ===================== Exact Table 1 Trigger Rule (§7.4) =====================
+// ===================== Exact Table 2 Trigger Rule (§7.4) =====================
 struct TriggerRule {
     bool active = false;
     int k = 0;
@@ -1218,7 +1218,7 @@ struct TriggerRule {
     }
 };
 
-// Build Table 1 trigger rule directly from Section 7.4 of the manuscript
+// Build Table 2 trigger rule directly from Section 7.4 of the manuscript
 TriggerRule build_trigger_rule(const Graph& B, uint64_t /*factor_mask*/, const Circuit& D0) {
     TriggerRule tr;
     tr.circuit_edge_mask = D0.edge_mask;
@@ -1363,7 +1363,7 @@ TriggerRule build_trigger_rule(const Graph& B, uint64_t /*factor_mask*/, const C
     return tr;
 }
 
-// Verify available pattern mass in actual cycle space cyc(B) matches Table 1!
+// Verify available pattern mass in actual cycle space cyc(B) matches Table 2!
 void verify_trigger_masses_in_cyc(const vector<uint64_t>& cycB, const TriggerRule& tr) {
     if (!tr.active) return;
     int N = (int)cycB.size();
@@ -2867,7 +2867,7 @@ pair<Graph, uint64_t> make_disconnected_10_block(bool alternating) {
     return {g, fmask};
 }
 
-// Explicit blocks hitting chorded Table 1 rows (7,1), (8,1), (9,2), (10,2)!
+// Explicit blocks hitting chorded Table 2 rows (7,1), (8,1), (9,2), (10,2)!
 // Build a k-cycle with j chords (k - 2j >= 5) connected to a (k - 2j)-cycle (e.g., pentagon or hexagon) in step-2 order!
 pair<Graph, uint64_t> make_chorded_row_block(int k, int j) {
     int ext_n = k - 2 * j; // 5 or 6
@@ -2966,7 +2966,7 @@ void print_stats(const string& title, const AuditStats& st) {
     if (st.min_child_gamma_slack_w < Frac(999, 1))
         cout << "Min child g(Gamma)-2gamma (>=0):    " << st.min_child_gamma_slack_w.str() << " = " << st.min_child_gamma_slack_w.to_double()
              << "  (at w_*: " << st.min_child_gamma_slack_wstar.str() << " = " << st.min_child_gamma_slack_wstar.to_double() << ")\n";
-    cout << "Table 1 rows hit:\n";
+    cout << "Table 2 rows hit:\n";
     for (auto& [k, v] : st.table1_row_hits) cout << "  " << setw(14) << k << ": " << v << "\n";
     cout << "=========================================================\n" << flush;
 }
@@ -2976,7 +2976,7 @@ static void print_usage(const char* prog) {
     cout << "Usage:\n"
          << "  " << prog << " [--smoke]                      Fast (<2s) exact benchmark suite (default)\n"
          << "  " << prog << " --hostile                      Full 38-graph hostile & snark suite\n"
-         << "  " << prog << " --extra-rows                   Dedicated Table 1 rows (10,0)_conn and (10,1)\n"
+         << "  " << prog << " --extra-rows                   Dedicated Table 2 rows (10,0)_conn and (10,1)\n"
          << "  " << prog << " --all                          Both --hostile and --extra-rows (40 families)\n"
          << "  " << prog << " --g6 [n [exh_max_n [all_roots [all_omits [nonham_stress]]]]]\n"
          << "                                 Read graph6 records from stdin (e.g. geng -d3 -D3 -c -q)\n"
@@ -3084,7 +3084,7 @@ int main(int argc, char** argv) {
         AuditStats st;
         cout << "[SUITE HOSTILE] Testing K2^(3), Petersen, K4+Petersen, Petersen+Petersen, K4+Pet+Pet, "
              << "Blanusa 1&2, K4+Blanusa, Flower J3 & J5, Prisms, Mobius ladders, K33-chains, "
-             << "Nested shared-label 3-cut trees, and Table 1 rows (incl. disconnected 10-cycles).\n" << flush;
+             << "Nested shared-label 3-cut trees, and Table 2 rows (incl. disconnected 10-cycles).\n" << flush;
 
         // 0. Check K2^(3) base case (only loopless 3-edge-connected cubic multigraph with parallel edges)
         {
@@ -3237,7 +3237,7 @@ int main(int argc, char** argv) {
             cout << "  [OK] Prisms (k=3..10), Mobius ladders (k=3..10), K33-chains (len 2,3,4, all roots) PASSED!\n" << flush;
         }
 
-        // 8. Dedicated Table 1 row coverage blocks (chorded rows + disconnected-exterior 10-cycle rows)
+        // 8. Dedicated Table 2 row coverage blocks (chorded rows + disconnected-exterior 10-cycle rows)
         {
             vector<pair<int,int>> chorded_rows = {{7,1}, {8,1}, {9,2}, {10,2}};
             for (auto [k, j] : chorded_rows) {
@@ -3268,7 +3268,7 @@ int main(int argc, char** argv) {
                     audit_adversarial_child_block(G, rho, fm, "AdvChild_" + nm, false, st);
                 }
             }
-            cout << "  [OK] Dedicated Table 1 coverage blocks ((7,1), (8,1), (9,2), (10,2), (10,0)_eq, (10,0)_alt) as BOTH root & adversarial child PASSED!\n" << flush;
+            cout << "  [OK] Dedicated Table 2 coverage blocks ((7,1), (8,1), (9,2), (10,2), (10,0)_eq, (10,0)_alt) as BOTH root & adversarial child PASSED!\n" << flush;
         }
 
         print_stats("SUITE HOSTILE SUMMARY", st);

@@ -50,6 +50,7 @@ jobs:
             texlive-latex-recommended \
             texlive-latex-extra \
             texlive-fonts-recommended \
+            lmodern \
             texlive-pictures \
             texlive-bibtex-extra \
             latexmk

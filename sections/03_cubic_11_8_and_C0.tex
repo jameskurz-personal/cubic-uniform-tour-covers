@@ -1,0 +1,466 @@
+\section{Cubic graphs and the uniform law}\label{sec:cubic}
+
+In a cubic graph the nonempty components of an even set are circuits. We bound
+their expected number and derive the ratio $11/8$ for the experiment of the
+introduction.
+
+\begin{theorem}\label{thm:cubic-uniform}
+Let $G$ be a simple $3$-edge-connected cubic graph with $n$ vertices and let $U$
+be a uniform even set. For every $c\ge0$,
+\[
+ \E\,c\cdot\bigl(\one_U+2\cdot\one_{D(U,c)}\bigr)
+ \le\Bigl(\frac{11}{12}-\frac1{2n}\Bigr)\sum_{e\in E}c_e .
+\]
+There is also a random tour $W=\one_U+2\cdot\one_D$ with
+$\E W_e\le\frac{11}{12}-\frac1{2n}$ for all edges $e$. Relative to
+$x=\tfrac23\one_E$ both bounds have ratio $\frac{11}8-\frac3{4n}$.
+\end{theorem}
+
+The main step is the following count. Recall that $C(H)$ is the expected number
+of nonempty components of a uniform even set of $H$.
+
+\begin{lemma}\label{lem:circuit-count}
+Every loopless $3$-edge-connected cubic multigraph $H$ of order $N\ge2$
+satisfies
+\begin{equation}\label{eq:circuit-count}
+ C(H)\le\frac34+\frac{N-2}{16}.
+\end{equation}
+\end{lemma}
+
+We first show how the theorem follows, and then prove the lemma.
+
+\subsection{From circuits to partitions}
+
+\begin{lemma}\label{lem:expansion}
+Let $J$ be a loopless $3$-edge-connected multigraph with $p\ge2$ vertices and $m$
+edges. There is a loopless $3$-edge-connected cubic multigraph $H$ of order
+$2(m-p)$ and a connected partition $P$ of $V(H)$ with $H/P=J$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be a vertex of degree $d\ge4$ and put $R=J-v$. Choose two edges $a,b$ at
+$v$, detach them from $v$, attach them to a new vertex $v'$, and join $v$ to
+$v'$ by a new edge. We show that $a$ and $b$ can be chosen so that the new graph
+is $3$-edge-connected.
+
+A cut that keeps $v$ and $v'$ on one side is a cut of $J$. Consider a cut that
+separates them, and let $Y$ be the set of vertices of $R$ on the side of $v'$. The
+cut contains the edge $vv'$, the edges among $a,b$ whose end in $R$ is outside
+$Y$, the other edges at $v$ whose end in $R$ is in $Y$, and the edges of $R$
+leaving $Y$. We need at least two edges of the last three kinds. If
+$Y=\varnothing$ we find $a$ and $b$. If $Y=V(R)$ we find the $d-2\ge2$ other
+edges at $v$. So let $Y$ be a nonempty proper subset of $V(R)$.
+
+Suppose first that $R$ is disconnected. Choose $a$ and $b$ with ends in
+different components $K_1,K_2$ of $R$. Each $K_i$ receives at least three edges
+from $v$. If $Y$ splits $K_i$, an edge of $K_i$ lies in the cut. If
+$K_i\subseteq Y$, at least two unchosen edges between $v$ and $K_i$ do. If
+$K_i\cap Y=\varnothing$, the chosen edge to $K_i$ does. So $K_1$ and $K_2$
+contribute at least one edge each.
+
+If $R$ is connected and bridgeless, any choice of $a$ and $b$ works, since at
+least two edges of $R$ leave $Y$. Finally, let $R$ be connected with a
+bridge. The tree obtained by contracting the maximal bridgeless connected
+subgraphs of $R$ has at least two leaves. Let $L_1,L_2$ be the vertex sets of
+the corresponding subgraphs. One edge of $R$ leaves $L_i$, so at least two edges
+join $L_i$ to $v$. Let $a$ and $b$ have ends in $L_1$ and $L_2$. We are done
+if two edges of $R$ leave $Y$. If only one does, it is a bridge of $R$, and neither $L_1$ nor $L_2$
+is split. As before, each $L_i$ then contributes an edge at $v$ or $v'$.
+
+The operation reduces the degree of $v$ by one, creates a vertex of degree
+three, and does not change the difference between the numbers of edges and
+vertices. Repeating it, we reach a cubic graph $H$. If $H$ has order $N$, then
+$\tfrac32N-N=m-p$. Contracting the new edges recovers $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-uniform} from
+Lemma~\ref{lem:circuit-count}]
+Let $P$ be a connected partition of $V(G)$ with $p\ge2$ parts, and let $m$ be the
+number of edges of $J=G/P$. Cuts of $J$ are cuts of $G$, so $J$ is
+$3$-edge-connected, and by Lemma~\ref{lem:contraction} the projection of $U$ is
+uniform on $\cyc(J)$. By Lemmas~\ref{lem:expansion}, \ref{lem:monotone}
+and~\ref{lem:circuit-count},
+\[
+ C(J)\le\frac34+\frac{2(m-p)-2}{16}.
+\]
+A vertex of $J$ of degree $d\ge3$ is isolated with probability at most
+$2^{\lfloor d/3\rfloor-d}\le\tfrac14$, by Lemma~\ref{lem:local}(c). The
+components of the projection are its isolated vertices and its nonempty
+components. Since $3p\le2m$,
+\begin{equation}\label{eq:cubic-deficiency}
+ \E\bigl(\kappa(P,U)-1\bigr)
+ \le\frac p4+\frac34+\frac{m-p-1}8-1
+ =\frac{m+p}8-\frac38
+ \le\frac{5m}{24}-\frac38 .
+\end{equation}
+Moreover $m\le|E(G)|=\tfrac32n$, so $\tfrac38\ge\tfrac m{4n}$. Every edge of $G$
+belongs to $U$ with probability $\tfrac12$, whence
+\[
+ L_U(P)=\frac m2+2\,\E\bigl(\kappa(P,U)-1\bigr)
+ \le\Bigl(\frac12+\frac5{12}-\frac1{2n}\Bigr)m
+ =\Bigl(\frac{11}{12}-\frac1{2n}\Bigr)m .
+\]
+Proposition~\ref{prop:test} with $w=\frac{11}{12}-\frac1{2n}$ proves the theorem.
+\end{proof}
+
+\subsection{Counting circuits: small cuts}\label{subsec:small-cuts}
+
+We prove Lemma~\ref{lem:circuit-count} by induction on $N$. The proof occupies
+Sections~\ref{subsec:small-cuts}--\ref{subsec:girth}. We call a cut
+\emph{proper} if both of its shores have at least two vertices. In a cubic graph
+$d(X)\equiv|X|\pmod2$, so the shores of a proper three-edge cut have at least
+three vertices.
+
+For $N=2$ the graph consists of three parallel edges. Its even sets are the
+empty set and the three pairs, and $C(H)=\tfrac34$. Let $N\ge4$. Two vertices
+joined by parallel edges would have at most two edges to the rest of the graph,
+so $H$ is simple. For $N=4$ we have $H=K_4$. Its seven nonempty even sets are
+four triangles and three circuits of length four, and $C(H)=\tfrac78$. Equality
+holds in \eqref{eq:circuit-count} in both cases. From now on $N\ge6$.
+
+\medskip
+\noindent\textbf{Three-edge cuts.}
+Suppose that $H$ has a proper cut $\delta(X)$ with three edges. Both shores are
+connected, because every component of a shore has at least three edges leaving
+it. Let $H_1$ and $H_2$ be obtained from $H$ by contracting $V\setminus X$ and
+$X$, respectively, to a single vertex. They are cubic, loopless and
+$3$-edge-connected. Their orders are smaller than $N$ and add up to $N+2$.
+
+By Lemma~\ref{lem:contraction}, a uniform even set $U$ of $H$ projects to
+uniform even sets of $H_1$ and $H_2$, and $U\cap\delta(X)$ is uniform among the
+four even subsets of $\delta(X)$. If $U\cap\delta(X)=\varnothing$, every circuit
+of $U$ lies in one shore and is a circuit of one of the projections. If two edges
+of the cut are chosen, exactly one circuit of $U$ crosses the cut, and it
+projects to a circuit of $H_1$ and to a circuit of $H_2$. This event has
+probability $\tfrac34$. Therefore
+\begin{equation}\label{eq:three-cut}
+ C(H)=C(H_1)+C(H_2)-\frac34 ,
+\end{equation}
+and induction gives
+$C(H)\le\frac32+\frac{N-2}{16}-\frac34$, which is \eqref{eq:circuit-count}.
+
+We may now assume that every three-edge cut isolates a vertex. In particular
+$H$ has no triangle, since the boundary of a triangle would be a proper
+three-edge cut.
+
+\medskip
+\noindent\textbf{Four-edge cuts.}
+Suppose that $\delta(X)$ is a cut with four edges whose shores both have at
+least three vertices. By parity both have at least four. We record three
+properties of the shore $X$; they hold for the other shore as well.
+
+\emph{The four edges have distinct ends in $X$.} If $v\in X$ is incident with
+two of them, then $\delta(X\setminus\{v\})$ is a proper cut with three edges. If
+$v$ is incident with three, $\delta(X\setminus\{v\})$ has one edge.
+
+\emph{The graph $H[X]$ is connected,} since two components would have at least
+six edges leaving them.
+
+\emph{The graph $H[X]$ is bridgeless.} If a bridge separates $X$ into $Y$ and
+$Z$, then $d(Y)+d(Z)=4+2$, so $d(Y)=d(Z)=3$, and $Y$ is incident with two of the
+four cut edges. Their ends are distinct, so $|Y|\ge2$ and $\delta(Y)$ is a
+proper three-edge cut, a contradiction.
+
+Replace $V\setminus X$ by two adjacent new vertices $y,z$, and attach two of
+the four cut edges to $y$ and two to $z$. Call the resulting cubic graph $H_1$.
+There are three ways to group the cut edges, and we shall choose one
+later. In all cases $H_1$ is $3$-edge-connected. A cut with $y$ and $z$ on the
+same side is a cut of $H$. A cut that separates $y$ from $z$ and splits $X$
+contains $yz$ and at least two edges of the bridgeless graph $H[X]$. A cut that
+separates $y$ from $z$ and does not split $X$ consists of the three edges at
+$y$ or at $z$. Define $H_2$ in the same way from $V\setminus X$. The orders of
+$H_1$ and $H_2$ are at most $N-2$ and add up to $N+4$.
+
+Let $U$ and $U_1$ be uniform even sets of $H$ and $H_1$. Contracting $\{y,z\}$ and
+$X$ in $H_1$, or $V\setminus X$ and $X$ in $H$, we see from
+Lemma~\ref{lem:contraction} that the set $S$ of chosen edges of $\delta(X)$ is in
+both cases uniform among the eight even subsets of $\delta(X)$. Given $S$, the
+restrictions of $U$ and $U_1$ to $H[X]$ have the same distribution. Thus
+circuits contained in $X$ have the same expected number in $H$ and in
+$H_1$. It remains to compare the circuits that use edges of the cut.
+
+If $S=\varnothing$, there are none in either graph. If $|S|=2$, there is one such
+circuit in $H$, one in $H_1$ and one in $H_2$. Let $|S|=4$. The chosen
+edges of $H[X]$ contain two disjoint paths that pair the four cut edges in one
+of three ways. Let $u=(u_1,u_2,u_3)$ be the conditional probabilities of the
+three pairings, and let $u'$ be the corresponding vector for $V\setminus X$. The
+two shores are conditionally independent. There are two circuits through the
+cut if the pairings agree and one otherwise, so their expected number in $H$ is
+$1+u\cdot u'$. In $H_1$ the edge $yz$ is not chosen when $|S|=4$, and the new
+vertices realize the pairing given by the grouping. Choose the grouping that
+corresponds to a largest coordinate of $u$. Then the expected number in $H_1$ is
+$1+\max_iu_i$. Treat $H_2$ in the same way. Altogether
+\begin{equation}\label{eq:four-cut}
+ C(H_1)+C(H_2)-C(H)
+ =\frac68+\frac{1+\max_iu_i+\max_iu'_i-u\cdot u'}8\ \ge\ \frac78,
+\end{equation}
+because $u\cdot u'\le\max_iu_i$. By induction,
+\[
+ C(H)\le\frac32+\frac{(N+4)-4}{16}-\frac78=\frac34+\frac{N-2}{16}.
+\]
+
+From now on every cut with at most four edges has a shore with at most two
+vertices.
+
+\subsection{Counting circuits: short circuits}\label{subsec:short}
+
+Let $B$ now be a shortest circuit of $H$, let $k$ be its length, and assume
+$4\le k\le8$. It has no chord, so each of its vertices is incident with
+exactly one edge outside $B$. We call these $k$ edges the \emph{exits} of $B$.
+
+\medskip
+\noindent\textbf{Deleting an edge.}
+For an edge $f=xy$ of $B$ let $H_f$ be obtained from $H$ by deleting $f$ and
+suppressing the two resulting vertices of degree two. The three neighbors of
+$x$ are distinct and $k\ge4$, so $H_f$ is a loopless cubic graph of order $N-2$.
+
+We claim that it is $3$-edge-connected. Suppose that $H_f$ has a cut with at most
+two edges. Put each of $x$ and $y$ on the side of its remaining neighbor on
+$B$. This gives a cut of $H-f$ with the same number of edges, and hence a
+cut of $H$ with at most three edges. As $H$ is $3$-edge-connected, the latter
+has exactly three edges and contains $f$. Then each shore contains an end of
+$f$ and a vertex of $H_f$, so the cut is proper, a contradiction.
+
+An even set of $H$ that avoids $f$ corresponds to an even set of $H_f$ with
+the same number of circuits. Therefore $C(H_f)$ is the conditional expectation
+of the number of circuits of $U$, given $f\notin U$.
+
+\medskip
+\noindent\textbf{The loss.}
+Let $Z=U\setminus E(B)$. Given $Z$, there are exactly two possibilities for
+$U\cap E(B)$. They are complementary in $E(B)$ and equally likely, since adding
+$B$ exchanges them. For a given edge $f$ exactly one of them avoids $f$. Hence
+conditioning on $f\notin U$ does not change the law of $Z$. Let the two
+possibilities have $a$ and $k-a$ edges, and let $c_1$ and $c_2$ be the
+numbers of circuits of the corresponding even sets. If $f$ is a uniformly random
+edge of $B$, the possibility with $a$ edges avoids it with probability
+$(k-a)/k$. So, given $Z$, the signed decrease in the expected number of circuits
+is
+\begin{equation}\label{eq:loss}
+ \frac{c_1+c_2}2-\frac{(k-a)c_1+ac_2}k
+ =\frac{(2a-k)(c_1-c_2)}{2k}.
+\end{equation}
+
+The number of exits in $Z$ is even. If it is zero, the two possibilities are
+$E(B)$ and $\varnothing$, and \eqref{eq:loss} equals $\tfrac12$. Suppose it is
+$2s>0$. The chosen exits divide $B$ into $2s$ arcs, and each of the two
+possibilities consists of every second arc. Each circuit of $U$ that meets $B$
+contains at least one of the $s$ chosen arcs, so there are between $1$ and $s$ of
+them. The other circuits are the same in both cases. Hence
+\eqref{eq:loss} is at most
+\begin{equation}\label{eq:loss-bound}
+ \frac{|k-2a|}{2k}(s-1).
+\end{equation}
+
+\medskip
+\noindent\textbf{The exits.}
+We show that $H-V(B)$ is connected. If it is not, one of its components $K$ has
+at most $k/2\le4$ exits of $B$. By our assumption on small cuts $K$ has at
+most two vertices. If $K$ is a single vertex, it has three neighbors on $B$,
+two of them at distance at most $\lfloor k/3\rfloor$ along $B$. This gives a
+circuit of length at most $\lfloor k/3\rfloor+2<k$. Otherwise $K$ consists of
+two adjacent vertices with two neighbors each on $B$, and it has exactly four
+exits. Then $k=8$, and the two neighbors of a vertex of $K$ are at distance at
+most four along $B$. This gives a circuit of length at most six. Both cases are
+impossible.
+
+By Lemma~\ref{lem:local}(b) the set of chosen exits is now uniform among the
+$2^{k-1}$ even subsets. We add the bound \eqref{eq:loss-bound} over all subsets
+of size $2s$. Mark one of the $2s$ chosen exits, and list the lengths of the arcs
+in cyclic order from there. There are $k$ positions for the mark, and the number
+of ways in which the first, third, fifth, \dots\ arc have total length $a$ is
+$\binom{a-1}{s-1}\binom{k-a-1}{s-1}$. Every subset is counted $2s$ times. The
+sum is therefore
+\[
+ \frac{s-1}{4s}\sum_{a=s}^{k-s}
+ \binom{a-1}{s-1}\binom{k-a-1}{s-1}\,|k-2a| .
+\]
+Table~\ref{tab:losses} lists these sums. For $2s=2$, and for $2s=8$ when $k=8$,
+they vanish. The entry for $2s=0$ is the loss $\tfrac12$ of the empty subset.
+
+\begin{table}[htbp]
+\centering
+\caption{Upper bounds on losses, summed over the even sets of exits.}
+\label{tab:losses}
+\begin{tabular}{c|ccc|cc}
+$k$ & $2s=0$ & $2s=4$ & $2s=6$ & total & total$/2^{k-1}$\\ \hline
+$4$ & $1/2$ & $0$   & --  & $1/2$  & $1/16$\rule{0pt}{2.6ex}\\
+$5$ & $1/2$ & $1/2$ & --  & $1$    & $1/16$\\
+$6$ & $1/2$ & $3/2$ & $0$ & $2$    & $1/16$\\
+$7$ & $1/2$ & $9/2$ & $1$ & $6$    & $3/32$\\
+$8$ & $1/2$ & $9$   & $4$ & $27/2$ & $27/256$
+\end{tabular}
+\end{table}
+
+All entries of the last column are at most $\tfrac18$. Hence, by induction,
+\[
+ C(H)\le\frac1k\sum_{f\in E(B)}C(H_f)+\frac18
+ \le\frac34+\frac{N-4}{16}+\frac2{16}=\frac34+\frac{N-2}{16}.
+\]
+
+\subsection{Counting circuits: girth at least nine}\label{subsec:girth}
+
+It remains to treat graphs in which every circuit has length at least nine. Here
+we bound $C(H)$ directly. Let $U$ be a uniform even set, and for a vertex $v$ and
+$l\ge9$ let $p_l$ be the probability that $v$ lies on a circuit of $U$ of length
+$l$. We suppress $v$ in the notation. Charging $1/l$ to each vertex of a circuit
+of length $l$, we see that $C(H)$ is the sum of $\sum_lp_l/l$ over all vertices
+$v$.
+
+Let $D$ be a circuit of length $l$ with $9\le l\le14$. It has no chord, since a
+chord would create a circuit of length at most $(l+2)/2\le8$. We claim that every
+component $K$ of $H-V(D)$ is joined to $D$ by at least five edges. Otherwise $K$
+has at most two vertices, by our assumption on small cuts. The edges from $K$ to
+$D$ have distinct ends on $D$ because $D$ is chordless. If $K$ is a single
+vertex, two of its three neighbors on $D$ are at distance at most four along
+$D$, and we find a circuit of length at most six. If $K$ consists of two adjacent
+vertices, four edges join it to $D$, and two of their ends on $D$ are at distance
+at most three. They are joined through $K$ by a path of length at most three, and
+again there is a circuit of length at most six. This proves the claim.
+
+Hence $H-V(D)$ has $j\le\lfloor l/5\rfloor$ components. By
+Lemma~\ref{lem:local}(b) no exit of $D$ is chosen with probability $2^{j-l}$. Given
+this event, $U\cap E(D)$ is $\varnothing$ or $E(D)$ with equal probability, by
+Lemma~\ref{lem:contraction}. So $D$ is a circuit of $U$ with probability
+$2^{j-l-1}$.
+
+At most $\tfrac12\cdot3\cdot2^{l-5}$ circuits of length $l$ pass through $v$.
+Indeed, there are at most $3\cdot2^{l-5}$ paths of length $l-4$ starting at $v$.
+Such a path extends to at most one circuit of length $l$, because two different
+closing paths of length four would contain a circuit of length at most eight.
+Each circuit through $v$ arises twice, once for each direction. Therefore
+\[
+ p_l\le3\cdot2^{l-6}\cdot2^{\lfloor l/5\rfloor-l-1}
+ =3\cdot2^{\lfloor l/5\rfloor-7},
+\]
+which gives $p_9\le\tfrac3{64}$ and $p_l\le\tfrac3{32}$ for $10\le l\le14$.
+Finally $H-v$ is connected, so $v$ is isolated in $U$ with probability
+$\tfrac14$ and $\sum_lp_l=\tfrac34$. It follows that
+\begin{align*}
+ \sum_l\frac{p_l}l
+ &\le\frac1{15}\sum_lp_l+\sum_{l=9}^{14}p_l\Bigl(\frac1l-\frac1{15}\Bigr)\\
+ &\le\frac1{20}+\frac3{64}\Bigl(\frac19-\frac1{15}\Bigr)
+   +\frac3{32}\sum_{l=10}^{14}\Bigl(\frac1l-\frac1{15}\Bigr)
+ =\frac{116183}{1921920}<\frac1{16}.
+\end{align*}
+Summing over the vertices, we get $C(H)\le\tfrac N{16}<\tfrac34+\tfrac{N-2}{16}$.
+This completes the proof of Lemma~\ref{lem:circuit-count}. \qed
+
+\subsection{Prisms}\label{subsec:prisms}
+
+We prove Proposition~\ref{prop:sharp}(a). Let $G=C_k\prism K_2$ with $k\ge3$.
+This is a simple $3$-edge-connected cubic graph with $n=2k$ vertices and $3k$
+edges. We call the $k$ copies of $K_2$ its columns. Consider $r$ consecutive
+columns, where $2\le r\le k-1$. They induce a ladder, and the perimeter $Q$
+of this ladder is a circuit. Four edges leave the ladder. The ladder and its
+complement are connected, so none of the four edges belongs to $U$ with
+probability $2^{1-4}=\tfrac18$. Given this event, $U$ restricts to a uniform
+even set of the ladder, whose cycle space has dimension
+$(3r-2)-2r+1=r-1$. Hence $Q$ is a circuit of $U$ with probability
+$\tfrac18\cdot2^{1-r}=2^{-r-2}$; see Figure~\ref{fig:prism-split-k5}. There are $k$
+choices of the columns for each $r$, and different choices give different
+circuits. So
+\[
+ C(G)\ge k\sum_{r=2}^{k-1}2^{-r-2}=\frac k8-k\,2^{-k-1}.
+\]
+
+\input{sections/fig_prism_split}
+
+Each vertex is isolated with probability $\tfrac14$. For the partition of $V(G)$
+into single vertices we obtain
+\[
+ \E\bigl(\kappa(U)-1\bigr)\ge\frac{2k}4+\frac k8-k\,2^{-k-1}-1 .
+\]
+If $\one_U+2\cdot\one_D$ is a tour, then $|D|\ge\kappa(U)-1$. Its expected total
+multiplicity is thus at least
+\[
+ \frac{3k}2+\frac{5k}4-k\,2^{-k}-2 ,
+\]
+and division by $3k$ gives the bound in Proposition~\ref{prop:sharp}(a). In
+particular the coefficient $\tfrac1{16}$ in Lemma~\ref{lem:circuit-count} is best
+possible, since $k/8=n/16$. For $k\ge4$ the prisms have no proper three-edge
+cuts, so excluding such cuts does not improve it. \qed
+
+\subsection{Prescribed odd vertices}\label{subsec:all-T}
+
+The same bound on edge loads holds when the set of odd vertices is prescribed.
+For $T\subseteq V$ of even size, a \emph{$T$-tour} is a connected spanning
+multiset of edges whose vertices of odd degree are exactly those of $T$.
+
+\begin{lemma}\label{lem:subcubic}
+Let $H$ be a connected graph of maximum degree at most three and let $T$ be a
+set of vertices of even size. If $A$ is uniform on $\join_T(H)$ and $U$ is
+uniform on $\cyc(H)$, then $\E\kappa(A)\le\E\kappa(U)$.
+\end{lemma}
+
+\begin{proof}
+For $F\subseteq E(H)$ let $\nu(F)=|F|-|V(H)|+\kappa(F)$ be the dimension of the
+cycle space of $(V(H),F)$, and let $N(F)$ be the number of circuits contained in
+$F$. The fundamental circuits of a spanning forest are distinct, so
+$N(F)\ge\nu(F)$. Equality holds for $F=U$, because the nonempty components of an
+even set of $H$ are circuits.
+
+Let $B$ be a circuit. Deleting $E(B)$ maps the $T$-joins that contain $B$
+bijectively to the $T$-joins of $H-E(B)$. Their number is zero or equal to the
+number of even sets of $H-E(B)$. Since $|\join_T(H)|=|\cyc(H)|$, it follows that
+$\Pr(B\subseteq A)\le\Pr(B\subseteq U)$, and summation over $B$ gives
+$\E N(A)\le\E N(U)$. An edge that is not a bridge has probability $\tfrac12$ in
+both laws, and a bridge never belongs to $U$. So $\E|A|\ge\E|U|$, and
+\[
+ \E\kappa(A)=|V(H)|-\E|A|+\E\nu(A)
+ \le|V(H)|-\E|U|+\E N(U)=\E\kappa(U).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:all-T}
+Let $G$ be a simple $3$-edge-connected cubic graph with $n$ vertices and let
+$T\subseteq V(G)$ have even size. There is a random $T$-tour
+$W=\one_A+2\cdot\one_D$, with $A$ a uniform $T$-join and all multiplicities at
+most two, such that
+\[
+ \E W_e\le\frac{11}{12}-\frac1{2n}
+ =\Bigl(\frac{11}8-\frac3{4n}\Bigr)\cdot\frac23
+ \qquad\text{for every edge }e .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $P$ be a connected partition of $V(G)$ with $p\ge2$ parts, let $J=G/P$ and
+let $m$ be the number of edges of $J$. By Lemma~\ref{lem:contraction} the
+projection of $A$ is a uniform $T/P$-join of $J$. Take the cubic graph $H$ of
+order $N=2(m-p)$ from Lemma~\ref{lem:expansion}, whose vertex set has a
+connected partition $P'$ with $H/P'=J$. Distinguish one vertex in each part of
+$P'$, and let $T'$ consist of the distinguished vertices of the parts that
+belong to $T/P$. If $A'$ is a uniform $T'$-join of $H$, its projection to $J$ has
+the same law as that of $A$. By Lemmas~\ref{lem:subcubic}
+and~\ref{lem:circuit-count},
+\[
+ \E\kappa(A')\le C(H)+\frac N4\le\frac{5N}{16}+\frac58 ,
+\]
+because every vertex of $H$ is isolated in a uniform even set with
+probability~$\tfrac14$.
+
+The $N-p$ vertices that are not distinguished have even degree in $A'$ and
+connected complement in $H$, so each of them is isolated in $A'$ with probability
+$\tfrac14$ as well, by Lemma~\ref{lem:contraction}. Let $I$ be the random set of
+these isolated vertices. Each component of the projection of $A'$ to $J$ contains
+the image of a distinguished vertex, hence the image of a component of $A'$ that
+is not a vertex of $I$. No component of $A'$ meets two components of the
+projection. Therefore
+\[
+ \kappa(P',A')\le\kappa(A')-|I|
+\]
+in every outcome, even if several vertices of $I$ lie in the same part. Since
+$\E|I|=\tfrac14(N-p)$, taking expectations gives
+\[
+ \E\bigl(\kappa(P,A)-1\bigr)\le\frac{5N}{16}-\frac38-\frac{N-p}4
+ =\frac{m+p}8-\frac38 .
+\]
+This is the bound in \eqref{eq:cubic-deficiency}. The rest of the proof of
+Theorem~\ref{thm:cubic-uniform} applies without change, since every edge of $G$
+belongs to $A$ with probability $\tfrac12$.
+\end{proof}
+
+Corollary~\ref{cor:all-T} bounds the expected load on each edge. For
+$T\ne\varnothing$ it is not a statement about an integrality gap, since we do not
+claim that $\tfrac23\one_E$ is an optimal solution of a relaxation for $T$-tours.

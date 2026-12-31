@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the manuscript and the version of the accompanying Lean 4 formalization you used."
+title: "Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points"
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"
+license: "MIT"
+authors:
+  - family-names: Kurz
+    given-names: James
+    affiliation: Independent Researcher
+    email: james.kurz@gmail.com
+    orcid: "https://orcid.org/0009-0005-1784-7675"
+abstract: >-
+  Proves that every simple 3-edge-connected cubic graph admits an 8/9-uniform
+  tour cover with edge multiplicities in {0, 1, 2}, settling a conjecture
+  going back to Sebő, Benchetrit, and Stehlík (2014) in the formulation of
+  Haddadan, Newman, and Ravi and establishing the four-thirds conjecture at
+  every 2/3-uniform point of the subtour polytope. Also proves that drawing a
+  uniformly random even subgraph and doubling a minimum spanning tree achieves
+  expected cost ratio at most 11/8 - 3/(4n) at 2/3-uniform points of order n
+  (with edge load 11/12 - 1/(2n) extending to every even set of prescribed odd
+  vertices) and at most 11/8 - 5/(8n) at half-integral degree-cut points of
+  order n >= 5 (even or odd). For half-integral s-t paths of order n >= 6,
+  starting with a uniform {s,t}-join gives the factor 11/8 - 5/(8(n-1)) when
+  identifying the endpoints produces a half-integral degree-cut support. Shows
+  that the limit 11/8 is asymptotically sharp for uniform even sampling followed
+  by doubled completion. Conjectures that every even-order quartic atom has a
+  perfect matching with 3-edge-connected complement and proves that this implies
+  4/3 at every half-integral degree-cut point, of even or odd order, that
+  minimizes a metric cost over the subtour polytope. Includes a unified Lean
+  4.37.0 formalization (40,717 lines, 25 files, 245 audited declarations)
+  proving the graph-level tour-cover and cost bounds of Theorems 3.1 and 1.2
+  (including Lemma 3.2, Lemma 4.5, Theorem 4.1, and Lovasz splitting-off),
+  asymptotic 11/8 sharpness and the C_{2k}^2 parity obstruction, exact
+  multiplicity-2 unused-edge padding at 8/9, the even-order lift given vertex
+  potentials, a matching, and a complement cover, and the odd-order root-slack
+  inequality used in Proposition 1.6, the Section 7 block-gluing interface at
+  8/9 and 8/9 - 1/23040, parity-coset domination bounds (including Potts
+  domination for every nonnegative integer q), merged-root path transfer
+  (Lemma 5.1), the exact rational budget ledger, and the Las Vegas
+  multiplicative-weights bound, together with C++ verifiers reporting exact
+  certificate checks of the switching law across 33,715 simple 3-edge-connected
+  cubic graphs through n = 18 (with exhaustive connected-partition checks on
+  selected blocks of order at most 12) and archived run logs for the empirical
+  quartic atom census.
+keywords:
+  - traveling-salesman-problem
+  - four-thirds-conjecture
+  - subtour-polytope
+  - uniform-tour-covers
+  - cubic-graphs
+  - cycle-space
+  - perfect-matchings
+  - lean4
+  - formal-verification
+preferred-citation:
+  type: unpublished
+  title: "Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points"
+  authors:
+    - family-names: Kurz
+      given-names: James
+      affiliation: Independent Researcher
+      email: james.kurz@gmail.com
+      orcid: "https://orcid.org/0009-0005-1784-7675"
+  year: 2026
+  notes: "Research preprint (CC BY 4.0); Zenodo DOI to be added upon archival release"
+  url: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"

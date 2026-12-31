@@ -1,0 +1,51 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{%
+  pdftitle={Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points},
+  pdfauthor={James Kurz}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}            % expectation
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cyc}{\mathcal{C}}         % binary cycle space
+\newcommand{\join}{\mathcal{J}}        % sets with prescribed odd vertices
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\sep}{\mathrm{SEP}}        % subtour polytope
+\newcommand{\prism}{\mathbin{\square}} % Cartesian product
+
+\begin{document}
+
+\input{sections/00_frontmatter}
+\input{sections/01_intro}
+\input{sections/02_even_subgraphs_and_completion}
+\input{sections/03_cubic_11_8_and_C0}
+\input{sections/04_quartic_atoms_and_paths}
+\input{sections/05_gluing_and_law}
+\input{sections/06_prescribed_factor}
+\input{sections/07_deletions_and_switches}
+\input{sections/08_budget_and_rooted_proof}
+\input{sections/09_algorithms_and_appendix}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

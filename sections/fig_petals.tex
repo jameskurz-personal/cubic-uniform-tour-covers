@@ -1,0 +1,80 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+ x=.079\linewidth,y=.94cm,line cap=round,line join=round,font=\small,
+ edge/.style={draw=black!85,line width=.75pt},
+ port/.style={draw=black!62,dash pattern=on 2pt off 1.6pt,line width=.7pt},
+ choice/.style={draw=teal!68!black,line width=1.55pt},
+ heavy/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=5.6pt,line width=.8pt}]
+ \foreach \off/\shortn/\longn in {-4/2/3,0/2/4,4/3/3}{
+   \begin{scope}[shift={(\off,0)}]
+     \node at (0,2.17) {$(\shortn,\longn)$};
+     \coordinate (L) at (-1.46,0);
+     \coordinate (R) at (1.46,0);
+     \draw[edge] (L)--(R);
+     \foreach \sign/\num/\name in {1/\shortn/h,-1/\longn/g}{
+       \coordinate (\name0) at (L);
+       \foreach \j [evaluate=\j as \prev using int(\j-1)] in {1,...,\num}{
+         \pgfmathsetmacro{\ang}{180-180*\j/(\num+1)}
+         \coordinate (\name\j) at ({1.46*cos(\ang)},{\sign*1.27*sin(\ang)});
+         \draw[edge] (\name\prev)--(\name\j);
+         \draw[port] (\name\j)--({1.87*cos(\ang)},{\sign*1.72*sin(\ang)});
+       }
+       \draw[edge] (\name\num)--(R);
+     }
+     \ifnum\shortn=2
+       \draw[choice] (L)--(h1)--(h2);
+     \else
+       \draw[choice] (h1)--(h2)--(h3);
+     \fi
+     \foreach \j in {1,...,\shortn} \fill (h\j) circle (2pt);
+     \foreach \j in {1,...,\longn} \fill (g\j) circle (2pt);
+     \node[heavy] at (L) {};
+     \node[heavy] at (R) {};
+     \node at (-.84,-.29) {$x_1$};
+     \node at (.84,-.29) {$x_2$};
+   \end{scope}
+ }
+ \draw[black!25] (-5.64,-2.05)--(5.64,-2.05);
+ \node at (0,-2.55) {Suppression at a shared exit};
+ \begin{scope}[shift={(-3.11,-3.75)}]
+   \foreach \sg in {-1,1}{
+     \coordinate (a\sg) at (.58*\sg,0);
+     \coordinate (b\sg) at (1.62*\sg,0);
+     \coordinate (x\sg) at (.58*\sg,-1.04);
+     \coordinate (y\sg) at (1.62*\sg,-1.04);
+     \draw[edge] (a\sg)--(x\sg)--(y\sg)--(b\sg);
+     \draw[port] (b\sg)--(2.16*\sg,.38);
+     \draw[edge] (x\sg)--(.77*\sg,-1.49) (y\sg)--(1.43*\sg,-1.49);
+     \draw[choice] (a\sg)--(b\sg);
+     \draw[line width=.9pt] (1.1*\sg-.10,-.15)--(1.1*\sg+.10,.15);
+     \node[heavy] at (x\sg) {};
+     \node[heavy] at (y\sg) {};
+   }
+   \draw[port] (a-1)--(a1);
+   \node[above] at (0,0) {$e$};
+   \foreach \v/\lab in {a-1/a,b-1/b,a1/{a'},b1/{b'}}{
+     \fill (\v) circle (2pt);
+     \node[above=2pt] at (\v) {$\lab$};
+   }
+ \end{scope}
+ \draw[->,line width=.75pt] (-.61,-4.3)--(.61,-4.3);
+ \begin{scope}[shift={(3.11,-4.79)}]
+   \draw[port] (-.58,0)--(.58,0) node[midway,above] {$e$};
+   \foreach \sg in {-1,1}{
+     \draw[edge] (.58*\sg,0)--(1.62*\sg,0);
+     \draw[edge] (.58*\sg,0)--(.77*\sg,-.45) (1.62*\sg,0)--(1.43*\sg,-.45);
+     \draw[port] (1.62*\sg,0)--(2.16*\sg,1.42);
+     \node[heavy] at (.58*\sg,0) {};
+     \node[heavy] at (1.62*\sg,0) {};
+   }
+ \end{scope}
+\end{tikzpicture}
+\caption{The three petal shapes after splitting the heavy vertex into
+$x_1,x_2$. Filled vertices are light. Dashed edges are exits.
+In each marked petal group delete one of the two bold edges, each
+with probability $1/2$. Below, deleting $ab$ and $a'b'$ and suppressing their four ends
+shortens the path through $e$ to one edge. The two long paths continue
+below the drawing.}
+\label{fig:petal-suppression}
+\end{figure}

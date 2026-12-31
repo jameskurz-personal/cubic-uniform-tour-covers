@@ -1,0 +1,223 @@
+\section{A factor with a prescribed omission}\label{sec:prescribed}
+
+Kaiser and \v{S}krekovski~\cite{KaiserSkrekovski} proved that two
+specified incident edges of a bridgeless cubic graph extend to a
+factor meeting all minimal cuts of sizes three and four
+(Corollary~4.5 in the authors' preprint). At a cubic vertex this
+prescribes the omitted edge. Boyd, Iwata and
+Takazawa~\cite[Theorems~2.3 and~5.4]{BIT} give the omitted-edge
+formulation and a cubic-time algorithm.
+In a $3$-edge-connected graph a cut of size at most four is minimal,
+since a disconnected shore needs at least six exits. We give the
+four-port argument of their \S5 in the form needed here, including
+the choice that handles all crossing cuts at once.
+
+\begin{lemma}\label{lem:matching}
+A connected bridgeless loopless cubic multigraph has a distribution of
+perfect matchings giving every edge probability $1/3$. In particular
+one can require any specified edge.
+\end{lemma}
+
+\begin{proof}
+We prove the perfect matching case of Edmonds' polytope
+theorem~\cite{Edmonds1965}.
+On any loopless multigraph of positive even order consider
+\[
+ x\ge0,\qquad x(\delta(v))=1\quad(v\in V),\qquad
+ x(\delta(S))\ge1\quad(|S|\text{ odd}).
+\]
+Every perfect matching satisfies these constraints. Conversely it
+suffices to decompose an extreme point $x$. Indeed the polytope is
+bounded, and extending a segment in the minimal face of a nonextreme
+point to its two ends reduces the assertion to faces of smaller dimension.
+
+Induct on the order, the two-vertex case being a simplex whenever
+feasible. If an odd cut is tight with at least three vertices on either
+side, contract each shore in turn. The new vertex has sum one. An odd
+set lifts to an odd set because the contracted shore has odd order.
+Decompose the two projected vectors by induction. Each matching uses
+one crossing label and the two distributions on this label agree,
+with masses $x_e$. Choose the common label first, then sample the two
+matchings conditionally. Joining them and keeping that label once gives
+the desired decomposition.
+
+Otherwise all nontrivial odd inequalities are strict. The unoriented
+incidence columns of the positive support must be independent. A
+dependence would give a nonzero perturbation on this support preserving
+the vertex equations, feasible in both directions for sufficiently small
+magnitude since the remaining strict inequalities are finite in number.
+A leaf of the support forces an isolated edge of weight one. Each
+remaining component has minimum degree two and, by column independence,
+at most as many edges as vertices. It is a circuit. An even circuit
+gives an alternating dependence, and an odd one has zero weight across
+an odd cut. Thus only the unit edges remain.
+
+Finally the constant vector $1/3$ is feasible on the given cubic graph.
+An odd shore has odd boundary and a bridge is excluded, so its boundary
+has size at least three. The decomposition proves both assertions.
+\end{proof}
+
+\begin{lemma}[Prescribed factor]\label{lem:prescribed}
+Let $H$ be a loopless $3$-edge-connected cubic multigraph and $e^*$ any
+edge. There is a factor omitting $e^*$ and meeting every three-edge and
+four-edge cut of $H$.
+\end{lemma}
+
+\begin{proof}
+Induct on $|V(H)|$. At order two take the other two labels. At larger
+orders the graph is simple. A useful equivalent test for a factor is
+that contracting its circuits gives either a single vertex or a
+$5$-edge-connected graph. Indeed a missed cut is precisely a cut of
+this contraction.
+
+\smallskip
+\noindent\emph{A proper three-edge cut.}
+Cap both shores as in Section~\ref{sec:gluing}. First solve the side
+retaining $e^*$, either side if it is a cut label. On the other side
+prescribe the unused cut label. Splice the factors along the two common
+labels. To check the contraction test, orient a cut of the new circuit
+quotient away from the spliced circuit. Its chosen shore consists of
+old quotient vertices on one or both sides, avoiding the two cap
+circuits. With just one nonempty side the old boundary is unchanged.
+With two, the sum of the two old boundaries is at least ten and can
+lose at most two, since only the unused cut label can replace two
+counted incidences by an internal edge. The prescription is preserved.
+
+\smallskip
+\noindent\emph{A minimal four-edge shore.}
+We may now assume that all three-edge cuts isolate a vertex. A
+four-edge cut with a two-vertex shore is met automatically, since the
+edge inside that shore cannot supply both factor incidences at either
+end. Call a four-edge cut \emph{large} if both shores have at least three
+vertices. If there is none, complement
+a perfect matching containing $e^*$ by Lemma~\ref{lem:matching}.
+
+Fix one end $v$ of $e^*$. Among shores of large four-edge cuts avoiding $v$
+choose an inclusion-minimal one $Y$, and write $X=V(H)\setminus Y$.
+Both shores have even order at least four. On either side the four
+attachments are distinct, for removing a repeated endpoint would leave
+a nonsingleton shore with boundary at most three. Each shore is
+connected. A bridge in it would require at least two ports on either
+side of the bridge, hence exactly two each. Their distinct ends would
+give a proper three-edge cut. Thus both shores are bridgeless.
+
+Cap either shore by two adjacent vertices, assigning two ports to
+each in any order. The resulting smaller cubic graph is
+$3$-edge-connected. A cut separating the two cap vertices and splitting
+the retained shore uses their link and at least two internal edges of
+the shore. If it separates only the cap vertices it costs three.
+A cut keeping them together lifts to $H$.
+
+\smallskip
+\noindent\emph{The four ports.}
+On the four labels make an auxiliary graph, joining two if they are
+the exact boundary trace of some edge choice having degree two
+everywhere on $Y$. Given distinct $i,j$, group them on one cap vertex
+of the capped $Y$. Complement a matching containing $j$. The factor
+uses $i$, the cap link and one of the other two ports. Thus $i$ has
+a partner different from any specified $j$, and the missing pairs
+form a matching. The available pairs therefore contain a square.
+If $H[Y]$ itself is a square, use its cyclic order. Deleting the edge
+between two consecutive ports leaves a spanning path with precisely
+those ends.
+
+Cap $X$ with opposite labels of the auxiliary square together. Apply
+induction to this graph, still omitting $e^*$, which survives since
+$v\in X$. The factor meets the cut of the cap pair. If the link is
+used, exactly two labels are active, one from each opposite pair, so
+they form an available pair. If the link is unused, all four labels
+are active. This trace is realizable on $Y$ by complementing a perfect
+matching containing the link of its cap. Glue the chosen traces,
+keeping the internal edges of $X$ unchanged.
+
+When $H[Y]$ is a square, use the spanning path above for two active
+labels. For four, the exterior paths pair the four active ends.
+Take a perfect matching of the square different from that pairing.
+Two distinct pairings on four points give a single circuit on joining.
+Thus in either case all of $Y$ belongs to one factor circuit.
+
+\smallskip
+\noindent\emph{Checking every cut.}
+A cut with $Y$ on one side descends to the capped exterior with its
+labels unchanged. A shore of a large four-edge cut strictly inside $Y$ violates
+minimality. It remains to consider a large four-edge cut crossing
+$Y$. The four nonempty corners have boundary at least three, and the
+boundaries of either pair of opposite corners sum to at most eight,
+by submodularity applied also after complementing one shore. A corner
+of boundary three is a singleton. Its two adjacent corners then have
+odd order at least three, since the original shores have even order
+at least four. Both would have boundary at least five, violating their
+opposite-pair inequality. This also rules out any boundary above four,
+as its opposite would have boundary at most three.
+
+Thus every corner has boundary four. The two corners inside $Y$ are
+pairs by minimality, each inducing an edge. Now $|Y|=4$ and each
+vertex has one port, so $H[Y]$ is a square. The choice just made puts
+its four vertices on a single circuit and meets every cut splitting
+them simultaneously. This completes the induction.
+\end{proof}
+
+\begin{lemma}[Square merges]\label{lem:squares}
+In a block with designated vertex $o$, one can arrange that no square
+avoiding $o$ alternates between edges on two distinct factor circuits
+and two edges outside the factor. The procedure preserves all required
+cut intersections and the prescribed omission at $o$, and takes
+$O(n^3)$ time on $n$ vertices.
+\end{lemma}
+
+\begin{proof}
+Whenever such a square occurs, remove its two factor edges and add
+the other two. This joins two disjoint paths into one circuit and
+coarsens the circuit partition. Every cut missed afterwards was missed
+beforehand, and the incidences at $o$ are unchanged. The circuit count
+decreases by one. Relabel the circuits after each merge and scan pairs
+of factor edges, testing the two possible cross connections in constant
+time using the cubic adjacency lists. Each scan costs $O(n^2)$ and
+there are at most $n$ scans including the last one.
+\end{proof}
+
+In particular, in a partition of a block into at least three parts, a
+square on degree-three parts avoiding the part of $o$ cannot alternate
+between two distinct projected factor components and two nonfactor
+edges. Each such part is a singleton, since a larger one would exhibit
+a proper three-edge cut. Edges in different projected components must
+belong to different original circuits, so the square would survive
+as a forbidden merge in the block.
+
+The same conclusion holds before splitting into blocks. We record the
+argument to clarify how the prescription interacts with shared labels.
+
+\begin{corollary}\label{cor:global-squares}
+The spliced factor $F$ meets every three-edge and four-edge cut of $G$.
+For any connected partition of $G$, no square on degree-three parts
+avoiding the part of $\rho$ alternates between two edges in distinct
+projected factor components and two edges outside $F$.
+\end{corollary}
+
+\begin{proof}
+Apply the circuit contraction argument in the three-edge step of
+Lemma~\ref{lem:prescribed} at each splice. In particular each three-edge
+cut has exactly two factor labels and these lie on the same circuit.
+
+Suppose there is such a square, on four parts $A_1,\ldots,A_4$ in
+cyclic order. Each part is a singleton or a descendant shore in the
+tree rooted at $\rho$. Let $S$ be the smallest node containing all
+four. Its children meeting the four parts are either contained in one
+of them or contain whole parts, by laminarity. No child can contain
+just two parts. Opposite parts require four crossing edges. For
+consecutive parts the two square edges leaving the pair are either
+both nonfactor edges or factor edges of different circuits. Neither
+is possible at a three-edge cut.
+
+Distinct nested three-edge shores $A\subsetneq B$ share at most one
+boundary label, since
+$d(B\setminus A)=6-2|\delta(A)\cap\delta(B)|\ge3$.
+A child containing just one part strictly would share the two square
+labels at that part with its cut. A child containing three parts would
+give the same contradiction for its complement and the remaining part,
+since the complement also contains $\rho$. Thus the four parts appear
+as four separate vertices of the block of $S$, all avoiding its
+designated vertex. The two factor edges are on distinct local circuits
+because splicing never splits a circuit. This contradicts
+Lemma~\ref{lem:squares}.
+\end{proof}

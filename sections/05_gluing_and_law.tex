@@ -1,0 +1,294 @@
+\section{Completion across three-edge cuts}\label{sec:gluing}
+
+Fix a simple $3$-edge-connected cubic graph $G$. On one shore of a
+three-edge cut, contract the opposite shore to a vertex $u$. Whenever
+$u$ is a part by itself, its three labels account for exactly two units
+of the partition cost. We shall complete the shore with $u$ removed.
+At the target $8/9$ this requires a saving of $3(8/9)-2=2/3$ in the
+capped graph.
+
+\subsection{Blocks and labels}\label{subsec:ownership}
+
+Recall that $d(S)=|\delta(S)|$ and that a cut is proper if both
+shores have at least two vertices. Each shore of a three-edge cut is connected, since each
+component needs three exits. By cubicity $d(S)\equiv |S|\pmod 2$,
+so both shores of a proper three-edge cut have at least three vertices.
+The cut is a matching. Removing a repeated endpoint from its shore would
+leave a nonempty set with at most two exits.
+
+Fix a vertex $\rho$ and take the shore avoiding $\rho$ of each proper
+three-edge cut. These shores are laminar. Indeed, if $S,T$ cross
+(all four corners are nonempty), counting edges gives
+\[
+ d(S\cap T)+d(S\cup T)\le 6,\qquad
+ d(S\setminus T)+d(T\setminus S)\le 6
+\]
+with equality throughout, since every summand is at least three. The
+disjoint sets $S\cap T$ and $S\setminus T$ then have odd order, forcing
+their union $S$ to have even order, a contradiction.
+
+Adjoin $V(G)$ and order the sets by inclusion, with $V(G)$ at the root.
+For a node $S$ contract each child shore to one vertex and, if $S\ne V(G)$,
+contract the complement of $S$ to a vertex $u$. Discard loops throughout
+and keep the original labels. Call the resulting graph $B$ a \emph{block}
+and $u$ its \emph{cap}. Equivalently, split successively along proper
+three-edge cuts, capping both sides. Each split preserves cubicity and
+$3$-edge-connectivity by lifting cuts, and gives two graphs of order at
+least four. Laminarity ensures that every other proper three-edge
+cut persists on one side of the split. Indeed the shore contracted there lies wholly on one side
+of the other cut, and a shore reduced to a singleton cap would give the
+very cut just split. Conversely a proper three-edge cut left in a block
+would lift to a proper three-edge cut between successive levels of the
+inclusion tree. Thus the blocks have no such cut. Parallel edges in a
+block would leave at most two exits at their pair of ends.
+
+Every block remains connected on deletion of one or two vertices.
+One deleted vertex can supply three edges to only one component.
+For two vertices $v,w$, two or more components would require all six
+incidences. Then $v,w$ are nonadjacent and there are two components,
+each receiving three edges. Neither can receive all three from the
+same vertex, by connectivity. If a component $K$ receives two from $v$,
+then $d(K\cup\{v\})=3+3-4=2$, a contradiction.
+
+Let $H_B=B$ at the root and $H_B=B-u$ elsewhere. An edge belongs to
+the highest block in which its label appears. Indeed, descend from the
+root while both ends lie in the same child shore. Where this stops, the
+label joins distinct vertices of $H_B$. Every lower occurrence is incident
+with a cap. In particular,
+\begin{equation}\label{eq:ownership}
+ E(G)=\bigsqcup_B E(H_B).
+\end{equation}
+For example, let $S$ be a child of the root and $T$ a child of $S$.
+If $e=xy$ joins $x\in T$ to $y\notin S$, then $e$ belongs to the
+root. It also joins the image of $T$ to $u_S$ in the block of $S$,
+and the image of $x$ to $u_T$ in the block of $T$. The two cuts see
+the very same bit of any edge set. See Figure~\ref{fig:ownership-petersen}(a).
+
+\input{sections/fig_ownership}
+
+\subsection{The cap identity}
+
+We use the notation of Sections~\ref{subsec:parity} and~\ref{subsec:kruskal}.
+Recall that, for a connected partition $P$, $\delta P$ is the set of crossing labels, $\kappa(P,A)$ is the number of
+components of the projection of $A$, including isolated vertices, and
+\[
+ \ell_P(A)=|A\cap\delta P|+2(\kappa(P,A)-1),\qquad
+ L_A(P)=\E\ell_P(A).
+\]
+For a child block, let $P$ partition $B-u$ and put
+$P^+=P\cup\{\{u\}\}$. Write $\ell_{\rm in}(A)$ for the expression on
+$P$ with the restriction to $B-u$, which may have odd degrees.
+
+\begin{lemma}[Cap identity]\label{lem:cap}
+For every even set $A$ of $B$,
+\begin{equation}\label{eq:cap}
+ \ell_{\rm in}(A)=\ell_{P^+}(A)-2 .
+\end{equation}
+Consequently, for at least two inner parts the condition
+$\E\ell_{\rm in}(A)\le w|\delta_{B-u}P|$ is equivalent to
+\begin{equation}\label{eq:rooted}
+ w|\delta_B P^+|-L_A(P^+)\ \ge\ 3w-2.
+\end{equation}
+For one inner part the inner cost vanishes.
+\end{lemma}
+
+\begin{proof}
+The cap has degree zero or two in the projected even set. In the first
+case deleting it removes one component. In the second case start an
+Euler circuit of its component at $u$ and remove the first and last
+edges. The remaining walk connects all other vertices of the component,
+possibly just one. Thus two edges disappear and the component count
+stays fixed. Both cases give \eqref{eq:cap}; see
+Figure~\ref{fig:cap-identity}. All three cap labels cross
+$P^+$, giving \eqref{eq:rooted}.
+\end{proof}
+
+\input{sections/fig_cap_identity}
+
+\begin{lemma}[Rooted completion]\label{lem:gluing}
+Let $A$ be one random even set of $G$ with $\Pr(e\in A)\le w$ for every
+label. Denote its block projections by $A_B$. Suppose at the root
+$L_{A_B}(P)\le w|\delta P|$ for every connected partition, and
+in each child \eqref{eq:rooted} holds for $A_B$ whenever there are at
+least two inner parts. For any nonnegative prices $c$ one can complete
+$A$ to a tour $W$ with multiplicities at most two and
+$\E[c\cdot W]\le w\sum_e c_e$. There is also a single distribution
+of such tours, with the given law of $A$, for which every mean multiplicity is
+at most $w$.
+\end{lemma}
+
+\begin{proof}
+In $H_B$ first contract the components of $A_B\cap E(H_B)$, isolated
+vertices included. Run Kruskal's algorithm on the resulting graph,
+taking only edges joining distinct current components, and denote the
+tree labels by $T_B$. This order applies also at price zero. For example,
+with a free Hamiltonian circuit in $K_4$, a redundant free connector edge
+on that circuit would have multiplicity three after doubling.
+
+Put $W=\one_A+2\sum_B\one_{T_B}$, identifying sets with their incidence
+vectors. By \eqref{eq:ownership} the additions are disjoint and avoid
+$A$. Parity is unchanged. Starting at the leaves, the restriction of
+$W$ to each shore is connected and spanning. Indeed its graph on $H_B$
+is connected, and replacing each child vertex by the connected interior
+already constructed joins all the attachment points there. This argument
+uses no path through $u$. At the root it proves connectivity of $W$.
+
+In $H_B$ let $P_s$ consist of the components formed by prices at most
+$s$, and set $A_0=A_B\cap E(H_B)$. After processing through $s$,
+Kruskal has precisely $\kappa(P_s,A_0)-1$ edges still to take, since
+all base edges were contracted at the outset. Charging $A_0$ at its
+true prices gives local cost
+\[
+ \int_0^\infty \left(\ell_{P_s}(A_0)+
+   |\{e\in A_0\setminus\delta P_s:c_e>s\}|\right)\,ds .
+\]
+Every crossing edge has price above $s$. The first term has expectation
+at most $w|\delta P_s|$ by the root hypothesis or Lemma~\ref{lem:cap}.
+Each remaining expensive label contributes at most $w$ in expectation.
+Integration and \eqref{eq:ownership} prove the price bound.
+
+For the last assertion we argue as in Proposition~\ref{prop:test}(b).
+Assign to every value of $A$ a probability distribution on the families
+$(T_B)_B$ of spanning trees of the contracted graphs $H_B$, and let $K$
+be the set of mean vectors of $W$ obtained in this way. By the second
+paragraph of the proof every such $W$ is a tour with multiplicities at
+most two. The set $K$ is a weighted Minkowski sum of finitely many
+polytopes, so $K+\R^{E(G)}_{\ge0}$ is closed and convex. If $w\one$ were
+not in it, some vector $c$ would satisfy $w\sum_ec_e<c\cdot y$ for all
+$y$ in this sum. The orthant forces $c\ge0$, and the completion at prices
+$c$ has its mean in $K$. This contradicts the price bound. Hence some
+$y\in K$ satisfies $y\le w\one$.
+\end{proof}
+
+\subsection{One factor and one even set}\label{subsec:law}
+
+By a \emph{factor} we mean a $2$-factor, that is, a spanning $2$-regular
+subgraph. In each block choose a
+factor $F_B$ meeting every cut of size three or four. At the root let
+$o=\rho$ and, to start the construction, omit any one edge at $o$. In any other block let $o=u$ and prescribe omission at $u$ of
+the label omitted at the corresponding vertex by the parent factor.
+Lemma~\ref{lem:prescribed} permits this choice. Before passing to the
+children, merge circuits along alternating squares avoiding $o$ as in
+Lemma~\ref{lem:squares}, until no such merge remains.
+
+The two used labels agree at every decomposition cut. Erasing the two cap vertices
+at a join and joining the exposed paths with those labels splices two
+circuits into one. All other circuits persist. This gives a global
+factor $F$. Each circuit $D$ of $F$ thus occupies a connected subtree,
+with one circuit in each occupied block. In its highest block, called
+its \emph{top}, its projection $D^0$ avoids the parent cap if there is
+one. In every lower block it projects to the unique factor circuit
+$D_u$ through the cap.
+
+We take $w=8/9$, so the right side of \eqref{eq:rooted} is $2/3$.
+Set $a=7/25$ and take
+\begin{equation}\label{eq:mixture}
+ A=\begin{cases}
+ U' &\text{with probability }1/(1+a)=25/32,\\
+ F  &\text{with probability }a/(1+a)=7/32.
+ \end{cases}
+\end{equation}
+Here $U$ is uniform on all even sets of $G$, including the empty set.
+For each $D$ read the bits of the \emph{original} $U$ on $D^0$ and
+make one decision by Table~\ref{tab:triggers}. Toggle every chosen $D$
+in full, by symmetric difference, to obtain $U'$. A Hamiltonian block
+factor initiates no switch. A switch decided above it still passes
+through it.
+
+The facts about $U$ and its projections used below are those of
+Lemmas~\ref{lem:routing}--\ref{lem:local}.
+
+\subsection{Trigger probabilities}\label{subsec:triggers}
+
+Let $k=|D^0|$ and let $j$ count its chords in the top block. Every
+nonempty proper union of local factor circuits has at least five exits,
+since its cut misses the factor. For a non-Hamiltonian factor this gives
+$k-2j\ge5$, and every component of the exterior $B-V(D^0)$ has at least
+five exits. For $k\le10$ the exterior is therefore connected except
+possibly when $k=10$ and $j=0$.
+
+\begin{table}[htbp]
+\centering
+\caption{Unconditional trigger masses on a non-Hamiltonian top.
+$P_i$ is the total mass of the indicated patterns with $i$ selected
+edges. The last column is the available mass of each permitted pattern.}
+\label{tab:triggers}
+\small
+\begin{tabular}{cccrrrc}
+\hline
+$k$ & $j$ & $\Delta$ & $P_1$ & $P_0$ & $P_2$ & mass\\
+\hline
+$5$ & $0$ & $5$ & $3/50$ & $0$ & $0$ & $1/32$\\
+$6$ & $0$ & $6$ & $47/1000$ & $0$ & $0$ & $1/64$\\
+$7$ & $0$ & $7$ & $1/25$ & $0$ & $0$ & $1/128$\\
+$7$ & $1$ & $3$ & $1/40$ & $1/64$ & $0$ & $1/64$\\
+$8$ & $0$ & $8$ & $1/40$ & $0$ & $0$ & $1/256$\\
+$8$ & $1$ & $4$ & $1/40$ & $0$ & $0$ & $1/128$\\
+$9$ & $0$ & $9$ & $7/500$ & $0$ & $0$ & $1/512$\\
+$9$ & $1$ & $5$ & $7/500$ & $0$ & $0$ & $1/256$\\
+$9$ & $2$ & $1$ & $7/1000$ & $7/1000$ & $0$ & $1/128$\\
+$10$ (connected exterior) & $0$ & $10$ & $3/500$ & $0$ & $0$ & $1/1024$\\
+$10$ & $1$ & $6$ & $3/500$ & $0$ & $0$ & $1/512$\\
+$10$ & $2$ & $2$ & $3/500$ & $0$ & $0$ & $1/256$\\
+\hline
+$10$ (equal neighbors) & $0$ & $2$ & $2/512$ & $1/512$ & $0$ & $1/512$\\
+$10$ (alternating) & $0$ & $0$ & $0$ & $0$ & $4/512$ & $1/512$\\
+\hline
+\end{tabular}
+\end{table}
+
+In the connected case take exactly $\Delta=k-4j$ singleton positions
+among the edges with neither end on a chord. At most $4j$ positions are
+excluded. Fix these choices before sampling. Successive circuit bits
+determine the third bit at each vertex by their sum modulo two. This
+map onto even transition vectors has kernel of size two. A chord equates
+its two endpoint transitions. The $j$ equations are independent even
+on the even subspace, since they use disjoint pairs and some coordinate
+is unpaired. The remaining transitions extend through the connected
+exterior with equal numbers of completions. Thus each feasible pattern
+has mass $2^{j-k}$. The empty pattern and the chosen singletons are
+feasible.
+
+In the disconnected case the two exterior components receive five exits
+each. Write their names in circular order at the ten vertices. Even
+transition sum towards the first component is one further independent
+equation, and ensures even sum towards the second. The mass is $1/512$.
+If any neighbors have equal names, there are at least two such adjacencies,
+since the number of changes is even. Use two of their singleton edges
+and the empty pattern. Otherwise the names alternate. Use four distinct
+pairs of consecutive edges. The two nonzero transitions of each pair
+are two positions apart, hence have the same name. In both cases use
+the entire mass of each chosen pattern.
+
+For a singleton divide $P_1/\Delta$ by the available mass to obtain the
+conditional acceptance probability, and for the empty pattern divide
+$P_0$ by that mass. The two numerators are at most the last column in
+every applicable row. Use independent coins for thinning. All unlisted
+patterns and lengths have probability zero of triggering. Every switch
+has probability at most $3/50$. Since a label belongs to at most one
+factor circuit,
+\begin{equation}\label{eq:base-marginal}
+ \Pr(e\in A)\le \frac{1/2+3/50+a}{1+a}=\frac{21}{32}<w .
+\end{equation}
+
+\begin{lemma}[Incoming trace]\label{lem:trace}
+In a lower block occupied by $D$, condition on the event that $D$ is
+triggered and on the three original bits at $u$. Whenever this event
+has positive probability the projection $U_B$ is uniform among even
+sets with that trace.
+\end{lemma}
+
+\begin{proof}
+Let $S$ be the full shore of the block before contracting its children.
+Given the boundary bits, parity completion inside $S$ is independent
+of completion in its complement. No top decision for $D$ reads an edge
+internal to $S$. A label shared by several cuts is already fixed if it
+appears at $u$. The extra coins are independent. Contracting the child
+shores now gives equal fibers for every completion of the stated trace.
+\end{proof}
+
+It remains to construct the factors and check the two partition
+inequalities. The main distinction will be between switches decided
+in the block under study and the single possible switch inherited from
+above. The latter requires a separate estimate even when its projection
+is a pentagon.

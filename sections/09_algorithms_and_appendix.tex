@@ -1,0 +1,271 @@
+\section{Constructing tours}\label{sec:algorithms}
+
+For a given nonnegative rational price vector $c$, the construction
+uses the original graph and its capped blocks. No partition needs to
+be guessed. All choices among equally eligible trigger positions can
+be fixed by an ordering of the labels.
+
+\medskip
+\noindent\fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\small
+\textbf{A tour for fixed prices}
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item Split along the proper three-edge cuts. Choose factors from the
+root down by Lemma~\ref{lem:prescribed}, finishing the square merges
+in each parent before prescribing the omitted labels in the children.
+Splice the factors to form $F$.
+\item With probability $7/32$ take $A=F$ and go to step 4. Otherwise
+draw one uniform even set $U$ of $G$ by assigning independent fair bits
+off a spanning tree and completing parity on the tree.
+\item For each circuit of $F$ read its top pattern in the original $U$.
+Apply Table~\ref{tab:triggers} once there, skipping Hamiltonian tops.
+Toggle all triggered circuits in full to obtain $A$.
+\item In the root block and in each child with its cap removed, contract
+the components of the local restriction of $A$. Take a Kruskal tree
+at prices $c$ in each quotient. Return $A$ with two copies of every
+tree label added.
+\end{enumerate}
+\end{minipage}}
+\medskip
+
+For example, at an eligible pentagon each singleton pattern has mass
+$1/32$. Accept it with probability $48/125$, giving total probability
+$5(1/32)(48/125)=3/50$. A rational coin of probability $p/q$ can be
+tossed exactly by drawing $\lceil\log_2 q\rceil$ fair bits as an integer,
+retrying if it is at least $q$, and accepting below $p$. Fewer than two
+trials suffice in expectation for $q>1$. With the implementation below, the
+experiment including this thinning runs in expected polynomial time with fair
+bits.
+
+For a direct polynomial implementation, test sets of three or four
+edges for disconnection and check the shore sizes. The matching calls
+in Section~\ref{sec:prescribed} use the polynomial general matching
+algorithm of Edmonds~\cite{Edmonds1965}.
+Force a matching edge by removing its ends and restoring it after
+matching the rest. The four-port construction needs only a constant
+number of matching calls to store witnesses, followed by recursion
+on the capped exterior alone. For a three-edge split the two values
+of $|V|-2$ sum to the old value. In the four-edge recursion this
+positive integer strictly decreases. All proper splits have children
+of order at least four, and the two-vertex base is immediate. Thus the
+number of leaves and the number of one-child steps are both linear
+in the original order. Lemma~\ref{lem:squares} handles the merges.
+All remaining graph operations and rational price comparisons are
+polynomial. The cubic expansions, group marks, random deletions and
+component counts of Section~\ref{sec:deletions} enter only the proof.
+
+Lemma~\ref{lem:gluing} gives
+\[
+ \E[c\cdot W]\le \tfrac89\sum_e c_e
+        =\tfrac43\,c\cdot x,\qquad x=\tfrac23\one .
+\]
+This compares the returned tour with the specified fractional point.
+If $x$ is an optimal subtour solution for metric costs, shortcutting an
+Euler tour gives the corresponding bound relative to the relaxation.
+For arbitrary prices $c\cdot x$ can exceed the optimum, for instance
+when the edges of a Hamiltonian circuit are free and the other edges have
+positive prices. Also, the choice of connecting trees depends on $c$.
+Obtaining one efficiently sampled law for all coordinates requires a
+further argument.
+
+\appendix
+\section{Strict slack and a simultaneous sampler}\label{app:slack}
+
+\subsection{The same law at a smaller target}
+
+Set
+\[
+ \delta=\frac1{23040},\qquad w_*=\frac89-\delta,\qquad
+ \epsilon=(1+a)\delta=\frac1{18000}.
+\]
+Keep all choices in \eqref{eq:mixture} and Table~\ref{tab:triggers}.
+In \eqref{eq:sigma} we lose exactly $\epsilon m$ and hence need only
+replace each vertex term by $\beta_*(d,r)=\beta(d,r)-\epsilon d/2$.
+In particular
+\[
+ K_*=\frac{6979}{18000},\qquad
+ \gamma_*=\gamma-\frac{3\epsilon}{2}=\frac{619}{12000},\qquad
+ \beta_{4*}=\beta_4-2\epsilon=\frac{1939}{9000}.
+\]
+We have $21/32<w_*$ and $2<3w_*$, so the edge and small-cut tests
+still hold.
+
+\smallskip
+\noindent\emph{Pure groups.}
+Subtract $k/12000$ in \eqref{eq:pure-table}, using $11\gamma_*$
+for all lengths at least eleven. The following are the exact lower
+bounds on the \emph{excess} over $14/25$.
+\[
+ \begin{array}{l|r@{\qquad}l|r}
+ 5&7/2400&6&0\\
+ 7,\ j=0&13/12000&7,\ j=1&101/24000\\
+ 8&1/375&9&9/4000\\
+ 10,\ \text{connected}&23/6000&10,\ \text{disconnected}&13/4800\\
+ k\ge11&89/12000&&
+ \end{array}
+\]
+In particular the hexagon uses all the available credit,
+\[
+ 6\cdot\frac{619}{12000}+\frac1{16}
+     +4\cdot\frac{47}{1000}=\frac{14}{25}.
+\]
+
+\smallskip
+\noindent\emph{Heavy groups.}
+For $f=0$ the bound is $5K_*/2-1/8=6079/7200>14/25$.
+At positive factor degree the new residual requirement is
+$D_*=2a-5\gamma_*=29/96$. The coefficients in
+\eqref{eq:large-heavy} become
+\[
+ K_*-a-\lambda=1201/18000,\qquad
+ (a+\lambda)/2-\gamma_*=1307/12000.
+\]
+Both are positive, so the same four cases suffice. With
+$H_*=\beta_*-\lambda f/2-\gamma_*r$ the bounds are
+\[
+\begin{array}{l|l|c}
+ (d,r)&\text{calculation}&H_*\ \text{at least}\\ \hline
+ (4,0)&\beta_{4*}-2\lambda&1201/9000\\
+ (4,2)&\beta_{4*}+a-\lambda-2\gamma_*&6323/18000\\
+ (5,1)&1/8+(5/2)(1201/18000)+1307/12000&7213/18000\\
+ (6,0)&1/8+3(1201/18000)&1951/6000
+\end{array}
+\]
+The last two rows bound all odd and even degrees at least five,
+respectively. Each of the last three rows exceeds $D_*$ and all are
+positive, including for the one-group test.
+
+When every heavy vertex has $d=f=4$, three residuals give
+$1201/3000>D_*$. Two heavy vertices with six or more lights give
+at least $6\gamma_*+2H_*(4,0)=83/144>14/25$. With five lights and
+two heavy vertices the excess before losses is
+\[
+ 5\gamma_*+2\beta_{4*}-2a
+ =\frac{233}{1800}-\frac{23}{36000}
+ =\frac{4637}{36000}>\frac{123}{1000}.
+\]
+For one heavy vertex the gain estimate is unchanged. The bounds for
+$z\ge7$, $z=6$ and $z=5$ are, respectively,
+\[
+ 7\gamma_*+\beta_{4*}=\frac{4151}{7200},\qquad
+ 6\gamma_*+\beta_{4*}+\frac18=\frac{11699}{18000},\qquad
+ 5\gamma_*+\beta_{4*}+\frac18=\frac{21541}{36000}.
+\]
+All exceed $14/25$. The root constant and the allowance for its one
+unmarked group are unchanged.
+
+\smallskip
+\noindent\emph{The child.}
+The required contribution from the reserved group is now
+\[
+ (1+a)(3w_*-2)-\tfrac34=\tfrac{31}{300}-3\epsilon=2\gamma_* .
+\]
+An inherited light retains $\gamma_*-3/100=259/12000$. A pure group
+therefore gives at least $4(259/12000)+3/100=349/3000$.
+For a heavy vertex, after charging $3f/100$, the respective bounds are
+\[
+\begin{array}{l|l}
+ d=f=4&\beta_{4*}-12/100=859/9000\\
+ d=4,\ f=2&\beta_{4*}+a-6/100=3919/9000\\
+ d\ge5&1/8+(K_*-a-3/50)(5/2)=1759/7200 .
+\end{array}
+\]
+The smallest, together with the cap and the refund, gives
+$859/9000+259/12000+3/100=5293/36000$. Both child bounds exceed
+$2\gamma_*$. This verifies every term affected by the change of target.
+
+It follows from Lemma~\ref{lem:gluing} that the fixed-price experiment
+has expected cost at most $w_*\sum_e c_e$, and by separation there is a
+simultaneous law at $w_*$. Relative to the specified point the ratio is
+\begin{equation}\label{eq:strict-ratio}
+ \frac32w_*=\frac43-\frac1{15360}.
+\end{equation}
+
+\subsection{Constructing a list with certified means}\label{subsec:list}
+
+Let $M=|E(G)|$, $w=8/9$, and set
+\[
+ b=w-\delta/2,\qquad \eta=\delta/8,\qquad
+ T=\min\{2^j:j\in\mathbb Z_{\ge0},\ 2^j\ge4M/\eta^2\}.
+\]
+At any nonzero nonnegative rational price vector $r$ run independent
+trials of the fixed-price experiment until
+$r\cdot W\le b\sum_e r_e$. Markov's inequality gives
+\[
+ \Pr\{r\cdot W\le b\textstyle\sum_e r_e\}
+ \ge1-\frac{w_*}{b}=\frac{\delta}{2b}.
+\]
+At zero prices take the first trial. Thus the expected number of
+trials is bounded independently of the encoding of $r$.
+
+Start with $r_{1,e}=1$ for every edge. In round $s=1,\ldots,T$ take
+a tour $W_s$ meeting this test at $r_s$, and put
+\[
+ r_{s+1,e}=r_{s,e}(1+\eta W_{s,e}).
+\]
+The total weight increases by a factor at most $1+\eta b$ per round.
+For any edge $e$, $\log(1+x)\ge x-x^2/2$ for $x\ge0$ (differentiate),
+and $0\le W_{s,e}\le2$. Hence
+\[
+ \eta\sum_{s=1}^T W_{s,e}-2\eta^2 T
+ \le\log r_{T+1,e}
+ \le\log\Bigl(\sum_f r_{T+1,f}\Bigr)
+ \le\log M+\eta bT .
+\]
+Since $\log M\le M$, every accepted list satisfies simultaneously
+\begin{equation}\label{eq:empirical}
+ \frac1T\sum_{s=1}^T W_{s,e}
+ \le b+2\eta+\frac{\log M}{\eta T}
+ \le b+2\eta+\eta/4
+ =w-\frac{7\delta}{32}<\frac89 .
+\end{equation}
+
+All factors in the update have a common constant denominator. At round
+$s$ one may store weights with a common denominator raised to the power
+$s-1$, so each numerator and denominator has $O(s)$ bits. Sums require
+only $O(\log M)$ further bits. For externally supplied prices one may
+first clear denominators with their product, whose bit length is at
+most the sum of their bit lengths. Thresholds, comparisons and updates are
+exact. Since $T<8M/\eta^2$, the expected total bit complexity and output
+length are polynomial. Each trial uses fresh randomness conditional on
+the current weights. The success bound ensures almost sure termination
+and the deterministic calculation \eqref{eq:empirical} certifies every
+output list. One may check the certificate simply by summing its columns.
+An independent uniform index into this list uses $\log_2 T$ fair bits and
+samples the desired distribution. This Las Vegas construction certifies the
+$8/9$ target. The smaller $w_*$ supplies slack for the acceptance test
+and the weight updates. The constants in the running time are large.
+
+\subsection{Equality on every edge}\label{subsec:list-equality}
+
+The list can be padded so that every mean is exactly $\tfrac89$, still with all
+multiplicities in $\{0,1,2\}$. As in the introduction, copies are added
+only to unused edges. Repeat each tour of the list $18$ times. For an edge $e$
+let $S_e=\sum_sW_{s,e}$, and let $Z_e$ be the number of indices $s\le T$ with
+$W_{s,e}=0$. In the repeated list choose $8T-9S_e$ of the $18Z_e$ tours that do
+not use $e$, and add two copies of $e$ to each of them. This is possible. The
+number $8T-9S_e$ is not negative by \eqref{eq:empirical}. Moreover
+$S_e+2Z_e\ge T$, since every $s$ contributes at least one to the left side, and
+hence $18Z_e\ge9T-9S_e\ge8T-9S_e$. The new multiplicities of $e$ add up to
+\[
+ 18S_e+2(8T-9S_e)=16T=\tfrac89\cdot18T .
+\]
+The choices for different edges do not interfere, and connectivity and parity
+are preserved. To sample the padded list, draw an index $s\le T$ as before and
+choose an independent uniform index among the $18$ copies by drawing five bits
+and retrying values at least $18$. This takes $32/18$ trials in expectation.
+
+\section*{Authorship and verification}
+James Kurz, Independent Researcher (ORCID 0009-0005-1784-7675), is the sole
+author and is responsible for the content. AI tools were used extensively in
+this work, to develop arguments, to check cases and arithmetic, and to draft the
+text. The proofs were checked during preparation. These checks largely used
+similar tools and do not constitute independent peer review.
+The accompanying Lean~4 library verifies selected results, including the cubic
+and quartic baseline bounds. The local switching argument of
+Theorem~\ref{thm:main} remains outside the formalization. The computations in
+Section~\ref{subsec:evidence} concern Conjecture~\ref{conj:matching} and the
+prescribed unmatched vertex property of Lemma~\ref{lem:near-perfect}. No proof
+relies on them. The running-time
+bounds are theoretical. The sampler has not been implemented or tested.

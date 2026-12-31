@@ -1,0 +1,295 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+
+A \emph{tour} of a graph $G=(V,E)$ is a connected spanning multiset of its
+edges in which every vertex has even degree. Write $W_e$ for the number of
+copies of $e$ in a tour $W$. An Euler circuit of $W$ visits every vertex, so
+for a metric cost $c$ it can be shortcut to a Hamiltonian cycle of cost at
+most $c\cdot W$. The \emph{subtour polytope} $\sep(n)$ consists of the vectors
+$x\ge0$ on the edges of the complete graph on a set $V$ of $n\ge 3$ vertices
+that satisfy
+\[
+ x(\delta(v))=2\quad(v\in V),\qquad
+ x(\delta(S))\ge 2\quad(\varnothing\ne S\subsetneq V).
+\]
+Here $\delta(S)$ is the set of edges with exactly one end in $S$. The
+constraint for a pair $\{u,v\}$ gives $x_{uv}\le1$ when $n\ge3$.
+The four-thirds conjecture asserts that a shortest Hamiltonian cycle costs at
+most $4/3$ times the minimum of $c\cdot x$ over $\sep(n)$, for every metric
+$c$. Goemans~\cite{Goemans1995} and Carr and Vempala~\cite{CarrVempala2004}
+gave an equivalent form without costs: for each $x\in\sep(n)$ the vector
+$\tfrac43x$ dominates a convex combination of tours in the support of $x$.
+Wolsey~\cite{Wolsey1980} proved this with $3/2$ in place of $4/3$. Karlin,
+Klein and Oveis Gharan~\cite{KKOgap} improved the constant to $3/2-\varepsilon$
+for a small $\varepsilon>0$.
+
+A point $x\in\sep(n)$ is \emph{$2/3$-uniform} if every coordinate is a multiple
+of $2/3$. Since $x_e\le1$, the coordinates are $0$ and $2/3$, the degree
+constraints make the support cubic, and the cut constraints say that it is
+$3$-edge-connected. Thus the $2/3$-uniform points are the vectors
+$\tfrac23\one_E$ with $(V,E)$ a simple $3$-edge-connected cubic graph.
+Following Boyd and Seb\H{o}~\cite{BoydSebo} and Haddadan, Newman and
+Ravi~\cite{HNR}, we say that $G$ has an \emph{$\alpha$-uniform tour cover} if
+the vector $\alpha\one_E$ dominates a convex combination of tours of $G$. In
+other words, some random tour satisfies $\E W_e\le\alpha$ for all edges at
+once. Every $3$-edge-connected cubic graph has a $1$-uniform tour cover. In
+joint work with Benchetrit and Stehl\'{\i}k, Seb\H{o}~\cite{SBS} asked whether
+the bound $1$ can be improved and pointed out the value
+$\tfrac89=\tfrac43\cdot\tfrac23$ predicted by the four-thirds conjecture; see
+also~\cite{BoydSebo}. Haddadan, Newman and Ravi state the cubic $8/9$ assertion
+explicitly as \cite[Conjecture~2]{HNR}. Haddadan
+and Newman~\cite[Conjecture~4]{HN} give it the form
+$\tfrac43x\in\mathrm{TSP}(K_n)$ for every $2/3$-uniform point $x$, where
+$\mathrm{TSP}(K_n)$ is the convex hull of the tours of $K_n$. We prove it.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a simple $3$-edge-connected cubic graph. There is a random tour $W$
+of $G$ with $W_e\in\{0,1,2\}$ and
+\[
+ \E W_e\le \tfrac89\qquad\text{for every }e\in E(G).
+\]
+\end{theorem}
+
+The Haddadan--Newman formulation asks for $\E W_e=\tfrac89$ rather than
+$\E W_e\le\tfrac89$, and equality can be reached without raising any
+multiplicity above two, by adding copies only of unused edges. Let $W$ be as in
+Theorem~\ref{thm:main} and put $\mu_e=\E W_e$. Then
+\[
+ \mu_e+2\Pr(W_e=0)=2-\Pr(W_e=1)\ge1>\tfrac89 ,
+\]
+so $\Pr(W_e=0)>0$ and
+$q_e=(\tfrac89-\mu_e)/\bigl(2\Pr(W_e=0)\bigr)$ lies in $[0,1]$. Given $W$, add
+two copies of each edge $e$ with $W_e=0$, independently with probability $q_e$.
+Parity and connectivity are unaffected, all multiplicities remain in
+$\{0,1,2\}$, and every mean is exactly $\tfrac89$. Nor is anything lost by the
+bound of two on the multiplicities. Pairs of copies can be removed from larger
+multiplicities, and this leaves the parities and the support unchanged.
+
+It does not matter either whether parallel edges are allowed. A loopless
+$3$-edge-connected cubic multigraph with at least four vertices is simple,
+because a parallel pair leaves at most two edges around its ends. The
+remaining case is two vertices joined by three edges. There a uniformly
+chosen pair of the three edges is a tour with all means equal to $2/3$.
+
+Previous bounds of this kind are $18/19$ by Haddadan, Newman and
+Ravi~\cite[Theorem~1]{HNR} and $17/18$ by Haddadan and
+Newman~\cite[Theorem~1.5]{HN}. In an earlier preprint~\cite{KurzCovers} the author
+obtained $14/15$, and $8/9$ for bipartite graphs, under the hypothesis that the
+nontrivial four-edge cuts are laminar after splitting along the nontrivial
+three-edge cuts. Theorem~\ref{thm:main} removes that hypothesis and the
+restriction to bipartite graphs. The construction in~\cite{KurzCovers} is
+deterministic and the present one is not.
+
+\subsection{The experiment}
+
+The proof grew out of the following experiment, which makes sense in any
+connected graph $G$ with nonnegative edge costs $c$. An edge set is
+\emph{even} if it has even degree at every vertex.
+\begin{enumerate}
+\item[(1)] Draw a uniformly random even set $U\subseteq E(G)$.
+\item[(2)] Contract the components of $(V,U)$, take a minimum-cost spanning
+tree $D$ of the resulting graph, and output $W=\one_U+2\cdot\one_D$.
+\end{enumerate}
+The empty set is even, and an isolated vertex of $(V,U)$ is a component.
+Doubling $D$ preserves parity, so $W$ is a tour. No edge of $U$ joins two
+components, so its multiplicities are at most two. The even sets form the
+binary cycle space, and step (1) amounts to adding fundamental circuits
+according to independent fair coins. The experiment therefore runs in
+polynomial time.
+
+On simple $3$-edge-connected cubic graphs of order $n$ the two lines have
+expected cost at most
+$\bigl(\tfrac{11}8-\tfrac3{4n}\bigr)c\cdot x$ at $x=\tfrac23\one_E$. This is
+Theorem~\ref{thm:cubic-uniform}. Its proof contains the bound on the number of
+circuits in a uniform even set on which Theorem~\ref{thm:main} rests. The
+experiment also applies to half-integral points. We say that $x\in\sep(n)$ is a
+\emph{degree-cut point} if $x(\delta(S))=2$ holds only when $|S|=1$ or
+$|S|=n-1$.
+
+\begin{theorem}\label{thm:quartic}
+Let $n\ge5$ and let $x\in\sep(n)$ be a half-integral degree-cut point. For
+every nonnegative cost $c$ the experiment, run on the support of $x$, returns
+a tour of expected cost at most
+$\bigl(\tfrac{11}8-\tfrac5{8n}\bigr)c\cdot x$. Moreover, there is a random
+tour $W=\one_U+2\cdot\one_D$ with $U$ uniform and
+\[
+ \E W_e\le\Bigl(\frac{11}8-\frac5{8n}\Bigr)x_e
+ \qquad\text{for every edge }e.
+\]
+\end{theorem}
+
+The parity of $n$ plays no role. For even $n$, Haddadan and
+Newman~\cite[Theorem~1.7]{HN} proved $31/21$ on this class. Klein and
+Taziki~\cite[Theorem~1.2]{KleinTaziki} proved $1.4671$ for even $n$ and
+$1.4671+O(1/n)$ for odd $n$. An earlier preprint of the author~\cite{KurzDegree}
+gave $187/128$ for both parities. Wu and Peng~\cite{WuPeng2026} obtained
+$5841/4000=1.46025$, with a further saving of $8569/(12000n)$ for odd $n$, and
+$13/9$ when the support is bipartite. Theorem~\ref{thm:quartic} improves these
+numerical guarantees.
+
+A similar argument handles paths, with a different starting law. Fix distinct $s,t\in V$. The path relaxation
+consists of the vectors $x\ge0$ with $x(\delta(s))=x(\delta(t))=1$, with
+$x(\delta(v))=2$ for the other vertices, and with $x(\delta(S))\ge1$ or
+$x(\delta(S))\ge2$ for $\varnothing\ne S\subsetneq V$, according as $S$
+separates $s$ from $t$ or not. An \emph{$s$-$t$ tour} is a connected spanning
+multiset of edges whose vertices of odd degree are exactly $s$ and $t$. For a
+metric cost it can be shortcut to a Hamiltonian $s$-$t$ path. The experiment
+above always returns a multiset without odd vertices, so it never produces an
+$s$-$t$ tour. In step (1) we therefore draw a uniform \emph{$\{s,t\}$-join},
+that is, a uniformly random edge set whose vertices of odd degree are exactly
+$s$ and $t$. Step (2) is unchanged.
+
+\begin{theorem}\label{thm:path}
+Let $n\ge6$ and let $x$ be a half-integral point of the $s$-$t$ path
+relaxation such that
+\begin{equation}\label{eq:path-condition}
+ x(\delta(X))\ge3\qquad
+ \text{for all }X\subseteq V\setminus\{s,t\}\text{ with }2\le|X|\le n-3 .
+\end{equation}
+There is a random $s$-$t$ tour $W$ in the support of $x$, with multiplicities
+at most two, such that
+\[
+ \E W_e\le\Bigl(\frac{11}8-\frac5{8(n-1)}\Bigr)x_e
+ \qquad\text{for every edge }e .
+\]
+For a given nonnegative cost, an $s$-$t$ tour whose expected cost is at most
+the same multiple of $c\cdot x$ can be sampled in polynomial time.
+\end{theorem}
+
+The pair $\{s,t\}$ is tight at every point of the path relaxation, since
+$x(\delta(\{s,t\}))=2-2x_{st}\ge2$. Condition~\eqref{eq:path-condition}
+excludes all other nontrivial tight sets that do not separate $s$ from $t$. It
+says that identifying $s$ and $t$ turns $2x$ into a degree-cut support. Without
+a condition of this kind the integrality gap of the path relaxation is at
+least $3/2$; see~\cite{SeboVanZuylen}.
+
+For uniform even sampling followed by doubled completion the constant $11/8$ is
+asymptotically best possible. Let $C_k\prism K_2$ be the prism over a circuit of length $k$, and
+let $C_n^2$ be the graph on $\mathbb Z/n$ in which $i$ is adjacent to $i\pm1$
+and $i\pm2$.
+
+\begin{proposition}\label{prop:sharp}
+Let $W=\one_U+2\cdot\one_D$ be a random tour of $G$ in which $U$ is a uniform
+even set and $D$ is any random edge set, possibly depending on $U$.
+\begin{enumerate}
+\item[(a)] If $G=C_k\prism K_2$ with $k\ge3$, then the average of $\E W_e$
+over the edges is at least $\tfrac{11}{12}-\tfrac2{3k}-\tfrac13 2^{-k}$.
+\item[(b)] If $G=C_n^2$ with $n\ge7$, then the average of $\E W_e$ over the
+edges is at least $\tfrac{11}{16}-\tfrac1n$.
+\end{enumerate}
+\end{proposition}
+
+The lower bounds, divided by $\tfrac23$ and $\tfrac12$ respectively, tend to
+$11/8$. Together with Theorems~\ref{thm:cubic-uniform} and~\ref{thm:quartic} they
+show asymptotic sharpness for uniform even sampling followed by doubled
+completion. For unit prices the tree in step (2) has the least possible size
+given $U$, and the ratios of the experiment converge to $11/8$ on both
+families. Other choices of $D$ can do worse. All these graphs are
+Hamiltonian, and for Hamiltonian cubic graphs better bounds are known; see
+Section~\ref{subsec:scope}.
+
+The proposition restricts the uniform law only. To pass from $11/8$
+to $4/3$ in the cubic case we toggle suitable short circuits of a fixed
+$2$-factor, mix the resulting set with the $2$-factor itself, and complete the
+two sides of a three-edge cut separately. A circuit can pass through several
+blocks of the resulting decomposition. Its toggle must be decided once, while
+the connecting trees must stay inside their own shores. The estimates leave a
+little room. The ratio they give at $\tfrac23\one_E$ is
+$\tfrac43-\tfrac1{15360}$, for given prices and also simultaneously on all
+edges; see~\eqref{eq:strict-ratio}. The explicit list of tours constructed in
+Section~\ref{subsec:list} is certified only at the target $\tfrac89$.
+
+\subsection{Matchings with highly connected complement}
+
+At a half-integral degree-cut point of order $n\ge5$ the graph with edge set
+$\{e:x_e=\tfrac12\}$ is simple and $4$-regular, and every cut with at least two vertices on both sides has at
+least six edges. We call such a graph a \emph{quartic atom}. If a perfect
+matching is deleted from a quartic atom, a cubic graph remains, and
+Theorem~\ref{thm:main} applies to it as soon as it is $3$-edge-connected.
+
+\begin{conjecture}\label{conj:matching}
+Every quartic atom $H$ of even order has a perfect matching $M$ such that
+$H-M$ is $3$-edge-connected.
+\end{conjecture}
+
+\begin{proposition}\label{prop:reduction}
+Suppose that Conjecture~\ref{conj:matching} holds. Let $x\in\sep(n)$ be a
+half-integral degree-cut point, where $n$ may be even or odd, and suppose that
+$x$ minimizes $c\cdot x$ over $\sep(n)$ for a metric $c$. Then some Hamiltonian
+cycle costs at most $\tfrac43\,c\cdot x$.
+\end{proposition}
+
+For $n=3$ the point $x$ is itself a Hamiltonian cycle, so let $n\ge5$; there is
+no such point with $n=4$. If $n$ is even, the proof uses the conjecture only for
+the support of $x$ itself. If $n$ is odd, the support has no perfect matching. We then apply the
+conjecture to an auxiliary atom of order $4n+4$, and use the slack that the
+proof of Theorem~\ref{thm:main} leaves in one block. We have checked the
+conjecture by computer on all $1{,}409$ quartic atoms of even order at most
+$12$, up to isomorphism, and on further atoms of larger order.
+Section~\ref{sec:matching} gives the details. It also explains why the
+hypothesis on cuts cannot be weakened to $4$-edge-connectivity, and why one
+cannot ask for a distribution on such matchings that contains every edge with
+probability $\tfrac14$. The latter is due to Wu and
+Peng~\cite[Proposition~1.6(iv)]{WuPeng2026}, with the square of the circuit of
+length ten as a smallest example of even order. In a companion study of
+general half-integral subtour points with nontrivial $4$-edge
+cuts~\cite{Kur26HalfInt}, the same matching-complement conjecture (even in the
+weaker form asking only for a bridgeless
+complement~\cite[Conjecture~6.8]{Kur26HalfInt}) yields an edgewise $10/7$ tour
+bound at every half-integral point, with no optimality assumption on the
+point~\cite[Theorem~1.7]{Kur26HalfInt}.
+
+\subsection{Scope}\label{subsec:scope}
+
+The ratios above are measured against $c\cdot x$. In the cubic case
+Theorem~\ref{thm:main} yields a tour of cost at most
+$\tfrac43\cdot\tfrac23\sum_ec_e$. This is a bound on the integrality gap for
+metrics that are minimized over $\sep(n)$ at $\tfrac23\one_E$. It is not a
+$4/3$-approximation for arbitrary edge costs on a cubic graph, where the
+relaxation may have a much cheaper optimum.
+
+Better constants are known in special cases. For unit costs, after earlier work
+in~\cite{BSSS,CorreaLarreSoto,DunikLukotka}, Dvo\v{r}\'ak,
+Kr\'al' and Mohar~\cite{DKM} find a spanning closed walk of length at most
+$\tfrac97n-1$ in every simple $2$-connected cubic graph. If $G$ is
+Hamiltonian, Boyd and Seb\H{o}~\cite{BoydSebo} have a $6/7$-uniform tour cover,
+and Haddadan and Newman~\cite[Theorem~1.5]{HN} obtain the factor $87/68$, that
+is, a $29/34$-uniform one. Both are stronger than Theorem~\ref{thm:main} on
+Hamiltonian graphs.
+
+Theorem~\ref{thm:quartic} concerns degree-cut points only and says nothing
+about half-integral points with further tight sets. The general half-integral
+problem is studied in
+\cite{KKOhalf,GuptaEtAl,KleinTaziki,KurzHalf,WuPeng2026}. For half-integral
+cycle-cut instances Jin, Klein and Williamson~\cite{JKW2025} prove $4/3$.
+Bhattacharjee~\cite{Bhattacharjee} proves $4/3$ for every half-integral point
+$x$ for which the edges of $2x$ decompose into closed trails of length at most
+four. This covers some degree-cut points and is stronger than
+Theorem~\ref{thm:quartic} there. Lu~\cite{Lu} proves $4/3$ for the
+shortest-path metrics of connected simple $4$-regular graphs. In that work the
+quartic graph defines the metric. Here it is the support of the fractional
+point, and the costs are arbitrary.
+
+\subsection{Organization}
+
+Section~\ref{sec:even} collects what we need about random even sets and proves
+the partition test for doubled completions.
+Section~\ref{sec:cubic} bounds the number of circuits in a uniform even set of
+a cubic graph, proves the bound $\tfrac{11}8-\tfrac3{4n}$, treats prisms, and
+extends the bound on edge loads to an arbitrary set of prescribed odd vertices.
+Theorem~\ref{thm:quartic} is proved in Section~\ref{sec:quartic} and
+Theorem~\ref{thm:path} in Section~\ref{sec:path}. Section~\ref{sec:matching}
+discusses Conjecture~\ref{conj:matching} and proves
+Proposition~\ref{prop:reduction}, using one estimate from
+Section~\ref{sec:budget} for odd orders. The remaining sections prove
+Theorem~\ref{thm:main} and do not depend on
+Sections~\ref{sec:quartic}--\ref{sec:matching}. Section~\ref{sec:gluing} reduces it to an inequality
+for partitions in the blocks obtained by splitting along three-edge cuts,
+and defines the random even set. Section~\ref{sec:prescribed} constructs the
+$2$-factors that this law uses. Section~\ref{sec:deletions} estimates the effect
+of deleting and switching short circuits, and Section~\ref{sec:budget}
+combines the estimates. Section~\ref{sec:algorithms} turns the proof into a
+randomized algorithm for given prices, and Appendix~\ref{app:slack} constructs a
+simultaneous distribution. A reader interested mainly in the cubic theorem can
+omit Sections~\ref{sec:quartic}--\ref{sec:matching}.

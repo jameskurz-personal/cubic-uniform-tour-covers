@@ -1,0 +1,149 @@
+# Continuous integration for cubic-uniform-tour-covers:
+#   hygiene  Static OPSEC/hygiene gate, citation integrity, YAML validation, and Lean source checks
+#   latex    Clean TeX Live (latexmk) build of main.tex -> main.pdf with zero warnings and zero overfull boxes
+#   lean     Lean 4.37.0 + Mathlib v4.37.0 build and standard-axiom Audit.lean check
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Static hygiene, citations, and Lean source checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run hygiene and OPSEC gatekeeper
+        shell: bash
+        run: bash scripts/verify_opsec_and_hygiene.sh
+
+  latex:
+    name: LaTeX manuscript build (TeX Live / latexmk)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install TeX Live and latexmk
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-pictures \
+            texlive-bibtex-extra \
+            latexmk
+      - name: Build main.pdf cleanly with latexmk and check logs
+        shell: bash
+        run: |
+          set -euo pipefail
+          TMP="$(mktemp -d)"
+          cp main.tex references.bib "$TMP/"
+          cp -r sections "$TMP/sections"
+          cd "$TMP"
+          latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error main.tex
+          test -s main.pdf
+          if grep -E "LaTeX Warning:|Package .* Warning:|Overfull \\\\hbox|Overfull \\\\vbox|Undefined control sequence|Fatal error" main.log; then
+            echo "LaTeX warnings, errors, or overfull boxes detected in main.log" >&2
+            exit 1
+          fi
+          if test -f main.blg && grep -E "Warning--|error message" main.blg; then
+            echo "BibTeX warnings or errors detected in main.blg" >&2
+            exit 1
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/build-artifacts"
+          cp main.pdf "$GITHUB_WORKSPACE/build-artifacts/main.pdf"
+          test -s "$GITHUB_WORKSPACE/build-artifacts/main.pdf"
+          echo "LaTeX build succeeded with zero warnings and zero overfull boxes."
+      - name: Upload compiled PDF artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscript-pdf
+          path: build-artifacts/main.pdf
+          if-no-files-found: error
+
+  lean:
+    name: Lean 4.37.0 verification and axiom audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install elan
+        shell: bash
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit unified Lean 4.37.0 package
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake exe cache get || true
+          lake build
+          lake env lean Audit.lean | tee audit.out
+          python3 - <<'PY'
+          from collections import Counter
+          import re
+          import sys
+          from pathlib import Path
+
+          audit_src = Path("Audit.lean").read_text(encoding="utf-8")
+          requested = re.findall(r"^\s*#print\s+axioms\s+(\S+)", audit_src, re.M)
+          if len(requested) != 245:
+              print(f"Expected 245 '#print axioms' requests in Audit.lean, found {len(requested)}", file=sys.stderr)
+              sys.exit(1)
+
+          text = Path("audit.out").read_text(encoding="utf-8")
+          if re.search(r"\b(sorryAx|ofReduceBool|Lean\.trustCompiler)\b", text):
+              print("Forbidden axiom (sorryAx / ofReduceBool / Lean.trustCompiler) detected", file=sys.stderr)
+              sys.exit(1)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          dep_entries = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text, re.S)
+          empty_entries = re.findall(r"'([^']+)' does not depend on any axioms", text)
+          reported_names = [name for name, _ in dep_entries] + list(empty_entries)
+          if Counter(reported_names) != Counter(requested):
+              missing = Counter(requested) - Counter(reported_names)
+              extra = Counter(reported_names) - Counter(requested)
+              print(
+                  f"Audit report mismatch: expected {len(requested)} declarations, got {len(reported_names)} "
+                  f"(missing={dict(missing)}, extra={dict(extra)})",
+                  file=sys.stderr,
+              )
+              sys.exit(1)
+          bad = []
+          for name, ax_str in dep_entries:
+              axs = [a.strip() for a in ax_str.split(",") if a.strip()]
+              if set(axs) - allowed:
+                  bad.append((name, axs))
+          if bad:
+              print(f"Unexpected non-standard axioms: {bad}", file=sys.stderr)
+              sys.exit(1)
+          print(
+              f"Verified all {len(reported_names)}/{len(requested)} audited declarations "
+              f"({len(empty_entries)} axiom-free) strictly under {sorted(allowed)}."
+          )
+          PY
+          rm -f audit.out

@@ -1,0 +1,881 @@
+\section{Quartic atoms}\label{sec:quartic}
+
+As before, a cut is \emph{proper} if both of its shores have at least two
+vertices. A \emph{quartic atom} is a simple connected $4$-regular graph with at
+least five vertices in which every proper cut has at least six edges. All cuts of a $4$-regular graph are even, so a connected simple
+$4$-regular graph is an atom exactly when it is $4$-edge-connected and has no
+proper four-edge cut.
+
+Atoms are the supports of the points in Theorem~\ref{thm:quartic}. Let $n\ge5$,
+let $x\in\sep(n)$ be a half-integral degree-cut point, and let $H$ have $2x_e$
+copies of each edge $e$. Then $H$ is $4$-regular, and $d_H(X)=2x(\delta(X))$ is
+even, at least $4$, and greater than $4$ for proper cuts. An edge with
+$x_e=1$ would give $x(\delta(\{u,v\}))=2$ for its ends $u,v$. So $H$ is simple
+and $x=\tfrac12\one_{E(H)}$. By Proposition~\ref{prop:test}, applied with
+$w=\frac{11}{16}-\frac5{16n}$, Theorem~\ref{thm:quartic} follows from
+the following statement.
+
+\begin{theorem}\label{thm:atom-test}
+Let $H$ be a quartic atom of order $n$ and let $U$ be a uniform even set. For
+every connected partition $P$ of $V(H)$ with at least two parts,
+\begin{equation}\label{eq:atom-deficiency}
+ \E\bigl(\kappa(P,U)-1\bigr)
+ \le\Bigl(\frac3{32}-\frac5{32n}\Bigr)|\delta P| .
+\end{equation}
+Equivalently, $L_U(P)\le\bigl(\frac{11}{16}-\frac5{16n}\bigr)|\delta P|$.
+\end{theorem}
+
+The two forms agree because every edge lies in $U$ with probability $\tfrac12$.
+As in the cubic case we first bound the number of nonempty components, this time
+through the deletion of a single edge.
+
+\subsection{Deleting one edge}
+
+\begin{lemma}\label{lem:delete}
+Let $G$ be a connected loopless multigraph and let $xy$ be an edge without
+parallel copies. Suppose that $R=G-\{x,y\}$ is nonempty and connected and that
+$x$ and $y$ are incident with $a\ge1$ and $b\ge1$ edges, respectively, other than
+$xy$. Then
+\begin{equation}\label{eq:delete}
+ C(G)\le C(G-xy)+2^{1-a-b}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\Sigma$ be the space of all $Z\subseteq E(G)\setminus\{xy\}$ that have even
+degree at every vertex of $R$. Summing these degrees shows that the number of
+edges of $Z$ between $\{x,y\}$ and $R$ is even, so $x$ and $y$ have the same
+parity in $Z$. Hence $U\mapsto U\setminus\{xy\}$ is an isomorphism from
+$\cyc(G)$ to $\Sigma$. Let $\Sigma'=\cyc(G-xy)$. This is the subspace of all
+$Z\in\Sigma$ that have even degree at $x$. It has index exactly two: since
+$a,b\ge1$ and $R$ is connected, there is a path from $x$ to $y$ through $R$, and
+its edge set lies in $\Sigma$ but not in $\Sigma'$.
+
+We compare uniform elements of $\Sigma$ and $\Sigma'$, and treat nonempty
+components inside $R$ separately from those that contain $x$ or $y$.
+
+Let $K$ be the edge set of a nonempty connected even subgraph of $R$. It is the
+edge set of a component of $U$ exactly when $Z$ contains $K$ and no other edge
+incident with a vertex of $K$. Note that $K\in\Sigma'$. The elements $Z\in\Sigma$
+with this property form a coset $K+\Sigma_K$ of a subspace $\Sigma_K$, and those
+in $\Sigma'$ form the coset $K+(\Sigma_K\cap\Sigma')$. Since
+\[
+ \frac{|\Sigma_K|}{|\Sigma_K\cap\Sigma'|}
+ =\frac{|\Sigma_K+\Sigma'|}{|\Sigma'|}\le\frac{|\Sigma|}{|\Sigma'|},
+\]
+the probability of the event under $\Sigma'$ is at least its probability under
+$\Sigma$. Summing over $K$, we conclude that the expected number of nonempty
+components inside $R$ is at least as large in $G-xy$ as in $G$.
+
+Now consider the nonempty components containing $x$ or $y$. Call the edges
+between $\{x,y\}$ and $R$ ports. If no port is chosen, then $xy\notin U$ and there
+is no such component. Otherwise there are one or two. If there are two, $x$ and
+$y$ lie in different components, so $xy\notin U$ and $Z\in\Sigma'$. Let $q$ be the
+probability of this event under $\Sigma'$. Its probability under $\Sigma$ is
+$q/2$. By Lemma~\ref{lem:contraction}, applied to the connected sets $\{x,y\}$
+and $V(R)$ in $G$ and to $\{x\}$, $\{y\}$, $V(R)$ in $G-xy$, no port is chosen
+with probability $2^{1-a-b}$ under $\Sigma$ and $2^{2-a-b}$ under $\Sigma'$. The
+expected numbers of the components in question are therefore
+\[
+ 1-2^{1-a-b}+\tfrac q2\quad\text{in }G,\qquad
+ 1-2^{2-a-b}+q\quad\text{in }G-xy .
+\]
+The first exceeds the second by at most $2^{1-a-b}$.
+\end{proof}
+
+We shall also use that suppressing a vertex of degree two with two distinct
+neighbors does not change $C$. In an atom $H$ the graph $H-\{u,v\}$ is connected
+for every edge $uv$, since each of its components would have at least four of the
+six edges leaving $\{u,v\}$. The lemma with $a=b=3$ gives
+\begin{equation}\label{eq:delete33}
+ C(H)\le C(H-uv)+\tfrac1{32}.
+\end{equation}
+
+\subsection{Smoothing a vertex}
+
+Let $v$ be a vertex of an atom $H$ of order at least six. A \emph{smoothing} at
+$v$ deletes $v$ and joins its four neighbors by two disjoint new edges.
+There are three smoothings at $v$. One of them is \emph{admissible} if the
+result is an atom.
+
+\begin{lemma}\label{lem:twin}
+If no smoothing at $v$ is admissible, then $v$ has a neighbor $t$ that is
+adjacent to the other three neighbors of $v$.
+\end{lemma}
+
+\begin{proof}
+Let $R=H-v$, and call the neighbors of $v$ terminals. A smoothing produces a
+$4$-regular graph of order at least five. If all its proper cuts have
+at least six edges, it is simple and connected, since a parallel pair and a
+union of components both give proper cuts with at most four edges.
+So a smoothing that is not admissible has a proper cut with at most four
+edges. Let $Y$ be a shore of such a cut, let $e_R(Y)$ be the number of edges of
+$R$ leaving $Y$, and let $\tau$ be the number of terminals in $Y$. In $H$ we have
+$d(Y)=e_R(Y)+\tau\ge6$ and $d(V(R)\setminus Y)=e_R(Y)+4-\tau\ge6$. As
+$e_R(Y)\le4$, this forces $\tau=2$ and $e_R(Y)=4$, and no new edge crosses the cut.
+Thus $Y$ contains both ends of one of the new edges and neither end of the other.
+
+Suppose now that no smoothing at $v$ is admissible. Fix a terminal $t_0$. For the
+three smoothings we obtain sets $Y_1,Y_2,Y_3$ as above, and we may assume that
+$t_0\notin Y_i$ for each $i$. Label a vertex $z$ of $R$ by the vector in
+$\{0,1\}^3$ whose $i$th coordinate is $1$ if and only if $z\in Y_i$. The
+terminal $t_0$ is labeled $000$. The other terminals are labeled $011$, $101$
+and $110$, because $Y_i$ contains exactly the two terminals that are not joined to
+$t_0$ in the $i$th smoothing. Count each edge of $R$ with the Hamming
+distance of the labels of its ends. The total is
+\[
+ e_R(Y_1)+e_R(Y_2)+e_R(Y_3)=12 .
+\]
+
+For a label $\sigma$ let $X_\sigma$ be the set of vertices labeled $\sigma$. If
+$\sigma$ has an even number of ones, $X_\sigma$ contains exactly one terminal,
+so $d(X_\sigma)-1$ edges of $R$ leave $X_\sigma$. This number is $3$ if
+$X_\sigma$ is a single vertex and at least $5$ otherwise. We add these numbers
+over the four even labels. An edge between two of the four sets is counted
+twice and has Hamming distance two. An edge leaving such a set to a set with an
+odd label is counted once and has distance at least one. Hence
+the sum is at most $12$. It is also at least $4\cdot3$. So equality holds
+throughout. Each $X_\sigma$ with $\sigma$ even is a single terminal, no edge
+joins two different sets with odd labels, and every edge between a terminal
+and a set with an odd label $\sigma$ has distance one.
+
+Let $X_\sigma\ne\varnothing$ with $\sigma$ odd. All edges leaving $X_\sigma$ go to
+terminals whose labels are at distance one from $\sigma$. There are three such
+terminals. The fourth, whose label is complementary to $\sigma$, has no
+neighbor in $X_\sigma$. As $H$ is simple and $4$-regular, $X_\sigma$ is not a
+single vertex, and therefore $d(X_\sigma)\ge6$. The terminals send
+only $12$ edge ends into $R$, so at most two of the sets with odd labels are
+nonempty.
+
+If all of them are empty, $H$ has order five, contrary to assumption. Suppose
+two are nonempty, say $X$ and $X'$. Then $d(X)=d(X')=6$ and there are no edges
+between terminals. The terminal $t$ that has no neighbor in $X$ sends its three
+edges in $R$ to $X'$, and $d(X'\cup\{t\})=6-3+1=4$. This is a proper cut of $H$, a
+contradiction. So exactly one set $X_\sigma$ with odd $\sigma$ is nonempty. The
+terminal that has no neighbor in it is adjacent to $v$ and to the three other
+terminals.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+Let $uv$ be an edge of an atom $H$ of order $n\ge6$ such that no smoothing at
+$u$ and no smoothing at $v$ is admissible. Then $u$ and $v$ have three common
+neighbors, no two of which are adjacent. Deleting $u$ and $v$ and
+joining these three vertices by a triangle produces an atom $H'$ of order $n-2$
+with
+\begin{equation}\label{eq:exceptional}
+ C(H-uv)\le C(H')+\tfrac1{16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Structure.}
+An atom of order at least six contains no $K_4$, since four mutually adjacent
+vertices would have only four edges leaving them. For a vertex $z$ let $N[z]$
+consist of $z$ and its neighbors. By Lemma~\ref{lem:twin} there are a
+neighbor $u'$ of $u$ with $N[u']=N[u]$ and a neighbor $v'$ of $v$ with
+$N[v']=N[v]$. We show that $N[u]=N[v]$. This is clear if $u'=v$, $v'=u$ or
+$u'=v'$. Otherwise $u,u',v,v'$ are four different vertices. Here $u'$ is adjacent
+to $v$ because $v\in N[u]=N[u']$, and $v'$ is adjacent to $u$ and $u'$ because
+both belong to $N[v]=N[v']$. The four vertices form a $K_4$, which is
+impossible. So $N[u]=N[v]$, and $u$ and $v$ have three common neighbors
+$a_1,a_2,a_3$. No two of these are adjacent, since together with $u$ and $v$
+they would form a $K_4$.
+
+\emph{The new graph.}
+Let $R=H-\{u,v,a_1,a_2,a_3\}$. Each $a_i$ is joined to $R$ by two edges, which
+we call its ports. Thus six edges leave $R$. In particular $R$ is nonempty, and it
+is connected, since each component has at least four edges leaving it. A single
+vertex has only four, so $R$ has at least two vertices and $n-2\ge5$. The graph
+$H'$ is simple and $4$-regular. Consider a proper cut of $H'$. If
+$a_1,a_2,a_3$ are on one side, put $u$ and $v$ on that side. We get a proper
+cut of $H$ with the same number of edges. If one $a_i$ is separated from the
+other two, two edges of the triangle cross. Put $u$ and $v$ on the side of the
+other two. Then the two edges $ua_i$ and $va_i$ cross, and again we have a proper
+cut of $H$ of the same size. So $H'$ is an atom.
+
+\emph{Comparison.}
+The graphs $H-uv$ and $H'$ consist of the same graph $M$, formed by $R$, the
+vertices $a_1,a_2,a_3$ and the six ports, together with a gadget on
+$a_1,a_2,a_3$. The gadget is the complete bipartite graph with sides $\{u,v\}$
+and $\{a_1,a_2,a_3\}$ in the first case and a triangle in the second. Take a
+uniform even set of either graph and let $Z$ be its intersection with $M$. The
+set $Z$ can be any subset of $E(M)$ with even degree at every vertex of $R$. Then
+the number of $a_i$ of odd degree in $Z$ is $0$ or $2$. The remaining edges form a
+join in the gadget with these odd vertices, and the number of joins does not
+depend on $Z$. By Lemma~\ref{lem:routing} there are four joins in the bipartite
+gadget and two in the triangle. So $Z$ is uniform and has the same law in both
+graphs. Given $Z$, the join is uniform.
+
+Components inside $R$ depend only on $Z$. We compare the expected numbers, given
+$Z$, of nonempty components that meet the gadget. By Lemma~\ref{lem:contraction}
+the set of chosen ports is uniform among the $32$ even subsets of the six ports.
+We classify these subsets by the numbers of chosen ports at the three
+vertices $a_i$. Suppose that the vertices $a_i$ with chosen ports lie in $k$
+different components of $Z$. The two odd vertices, if there are any, lie in the
+same component of $Z$ by parity.
+
+If $Z$ has no odd vertex among the $a_i$, the joins in the triangle are
+$\varnothing$ and the whole triangle. The joins in the bipartite gadget are
+$\varnothing$ and the three circuits of length four, each of which passes through
+$u$, $v$ and two of the $a_i$. If $a_i$ and $a_j$ are odd and $a_h$ is not, the
+triangle has the joins $\{a_ia_j\}$ and $\{a_ia_h,a_ha_j\}$. In the bipartite
+gadget two joins are paths of length two from $a_i$ to $a_j$, and two are paths
+of length four that also pass through $a_h$. The expected numbers of nonempty
+components meeting the gadget are as follows.
+\begin{center}
+\begin{tabular}{c|c|cc|c}
+chosen ports & subsets & triangle & bipartite & increase\\ \hline
+$0,0,0$ & $1$  & $1/2$ & $3/4$ & $1/4$\rule{0pt}{2.6ex}\\
+$2,0,0$ & $3$  & $1$ & $5/4$ & $1/4$\\
+$1,1,0$ & $12$ & $1$ & $1$ & $0$\\
+$2,2,0$ & $3$  & $(k+1)/2$ & $(3k+1)/4$ & $(k-1)/4\le1/4$\\
+$2,1,1$ & $12$ & $(k+1)/2$ & $(k+1)/2$ & $0$\\
+$2,2,2$ & $1$  & $(k+1)/2$ & $1,\ 3/2,\ 9/4$ for $k=1,2,3$ & $\le1/4$
+\end{tabular}
+\end{center}
+In the second row the only join that adds a component is the circuit
+through the two vertices without chosen ports. In the fourth row, of the three
+circuits of the bipartite gadget only the one through the two vertices with
+chosen ports can merge their components. In the last row the whole
+triangle merges everything. A circuit of the bipartite gadget merges the
+components of two of the $a_i$. For $k=2$ it reduces the number of
+components in two cases out of three, so the mean is
+$\tfrac14(2+2+1+1)=\tfrac32$. For $k=3$ it always does, and the mean is
+$\tfrac14(3+2+2+2)=\tfrac94$.
+
+The mean increase from the triangle to the bipartite gadget is at most
+$\tfrac1{32}(1+3+3+1)\cdot\tfrac14=\tfrac1{16}$.
+\end{proof}
+
+\begin{lemma}\label{lem:quartic-count}
+For every atom $H$ of order $n$ and every edge $e$ of $H$,
+\begin{equation}\label{eq:quartic-count}
+ C(H-e)\le\frac n{16}+\frac{21}{32},\qquad
+ C(H)\le\frac n{16}+\frac{11}{16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second inequality follows from the first by \eqref{eq:delete33}. We prove
+the first by induction on $n$. For $n=5$ we have $H=K_5$. Two nonempty even
+sets without a common vertex would need six vertices, so every nonempty even
+set of $K_5-e$ has one nonempty component. The cycle space of $K_5-e$ has
+dimension $9-5+1=5$, and $C(K_5-e)=\tfrac{31}{32}$. This is the asserted bound.
+
+Let $n\ge6$ and $e=uv$. Suppose that some smoothing at $u$ is admissible. Let $x$
+be the neighbor of $u$ that it joins to $v$, and let $y,z$ be the other two
+neighbors. Apply Lemma~\ref{lem:delete} to the edge $ux$ of $H-uv$. The graph
+$H-\{u,x\}$ is connected, $u$ is incident with $a=2$ further edges and $x$ with
+$b=3$. Hence
+\[
+ C(H-uv)\le C(H-uv-ux)+\tfrac1{16}.
+\]
+In $H-uv-ux$ the vertex $u$ has degree two and distinct neighbors $y,z$.
+Suppressing it yields the smoothed atom, which has order $n-1$, without its new
+edge $vx$. By induction
+\[
+ C(H-uv)\le\frac{n-1}{16}+\frac{21}{32}+\frac1{16}=\frac n{16}+\frac{21}{32}.
+\]
+The case of an admissible smoothing at $v$ is the same. If there is none at
+either end, Lemma~\ref{lem:exceptional} and the second inequality for $H'$ give
+\[
+ C(H-uv)\le\frac{n-2}{16}+\frac{11}{16}+\frac1{16}
+ =\frac n{16}+\frac{20}{32}.\qedhere
+\]
+\end{proof}
+
+\subsection{Quotients of atoms}
+
+Quotients of an atom can have vertices of large degree. We expand them.
+
+\begin{lemma}[Lov\'asz~\cite{Lovasz1976}]\label{lem:splitting}
+Let $J$ be a loopless multigraph with all degrees even, let $v$ be a vertex, and
+put $R=V(J)\setminus\{v\}$. Suppose that $d(X)\ge4$ for every nonempty proper
+subset $X$ of $R$. Then the edges at $v$ can be grouped into pairs such that the
+following holds. If $v$ is deleted and for each pair the two ends in $R$ are
+joined by a new edge, then every cut of the resulting graph on $R$ has at least
+four edges.
+\end{lemma}
+
+\begin{proof}
+We choose the pairs one at a time, replacing the two edges $va,vb$ of a pair by
+an edge $ab$, or by nothing if $a=b$. All degrees remain even. For $X\subseteq R$
+the number $d(X)$ decreases by two if $a,b\in X$ and does not change otherwise.
+It is enough to find, for a given edge $va$, a second edge $vb$ such that
+$d(X)\ge4$ remains true for all nonempty proper subsets $X$ of $R$. Call such
+a set $X$ tight if $d(X)=4$. The choice of $vb$ fails only if some tight set
+contains $a$ and $b$.
+
+If no tight set contains $a$, any other edge at $v$ will do. Otherwise let
+$X$ be a maximal tight set containing $a$. Not all edges at $v$ end in $X$, since
+otherwise $d(R\setminus X)=d(X)-d(v)<4$. Let $vb$ be an edge with $b\notin X$, and
+suppose that a tight set $Y$ contains $a$ and $b$. By the maximality of $X$,
+neither of $X$ and $Y$ contains the other. The edge $va$ joins $X\cap Y$ to the
+complement of $X\cup Y$, so
+\[
+ 8=d(X)+d(Y)\ge d(X\setminus Y)+d(Y\setminus X)+2\ge4+4+2,
+\]
+a contradiction. When no edges are left at $v$, the numbers $d(X)$ are the cut
+sizes in the graph on $R$.
+\end{proof}
+
+\begin{lemma}\label{lem:quartic-expansion}
+Let $P$ be a connected partition of an atom $H$ with at least three parts and let
+$J=H/P$. Let $s$ be the number of vertices of $J$ of degree four and let
+$d_1,\dots,d_h$ be the other degrees. Then $d_i\ge6$ for all $i$, and $J$ is
+obtained from an atom of order
+\[
+ s+\tfrac12(d_1+\dots+d_h)
+\]
+by contracting the parts of a connected partition.
+\end{lemma}
+
+\begin{proof}
+All degrees of $J$ are even and all its cuts are cuts of $H$. Hence $J$
+has the following property.
+\begin{equation}\label{eq:singleton-cuts}
+ \parbox{.82\linewidth}{Every cut has at least four edges, and every cut with
+ exactly four edges has a shore consisting of one vertex of degree four.}
+\end{equation}
+Let $v$ be a vertex of degree $d\ge6$, let $R$ be the set of the other vertices,
+and pair the edges at $v$ as in Lemma~\ref{lem:splitting}. Replace $v$ by a
+circuit $Q$ of length $d/2\ge3$, and attach the two edges of each pair to one
+vertex of $Q$, using every vertex of $Q$ for one pair. The new vertices have
+degree four. We show that \eqref{eq:singleton-cuts} still holds.
+
+A cut that does not split $Q$ is a cut of the old graph, and if it has four edges
+its shore of one vertex is not $v$. Next, let a cut split both $Q$ and $R$. At
+least two edges of $Q$ cross. The other crossing edges are at least as many as in
+the cut induced on $R$ in the graph of Lemma~\ref{lem:splitting}. Indeed, if the
+two ends of a pair are separated, one of the two edges of the pair crosses. So
+the cut has at least six edges. Finally, let a cut split $Q$ but not $R$, and let
+$k$ vertices of $Q$ lie on the side opposite to $R$. Then $2k$ edges
+between $Q$ and $R$ cross and at least two edges of $Q$. The total is at least
+$2k+2$, which exceeds four unless $k=1$.
+
+Treat all vertices of degree at least six in this way. The result is a $4$-regular
+multigraph $H^*$ with property \eqref{eq:singleton-cuts}, of order
+$s+\frac12\sum d_i$. The order is at least five. If $h=0$, then all parts
+of $P$ are single vertices and $H^*=H$. If $h=1$, then $s\ge2$ and the order is at
+least $2+3$. If $h\ge2$, it is at least six. Proper cuts of $H^*$ have at
+least six edges. Two parallel edges would give a proper cut with at most four, so
+$H^*$ is simple, and it is an atom. Contracting the circuits $Q$ yields $J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:atom-test}]
+Let $J=H/P$, let $p$ be the number of its vertices and $m=|\delta P|$ the
+number of its edges. The projection of $U$ is uniform on $\cyc(J)$. Put
+$\beta=\frac3{32}-\frac5{32n}$ and note that $\beta\ge\frac1{16}$, since $n\ge5$.
+
+If $p=2$, the graph $J$ consists of $m\ge4$ parallel edges, and $\kappa(P,U)-1$ is
+$1$ if no edge is chosen and $0$ otherwise. Its expectation is
+$2^{1-m}\le\tfrac18<\tfrac4{16}\le\beta m$.
+
+Let $p\ge3$, and let $s$ and $d_1,\dots,d_h$ be as in
+Lemma~\ref{lem:quartic-expansion}. By Lemmas~\ref{lem:monotone},
+\ref{lem:quartic-count} and~\ref{lem:quartic-expansion},
+\[
+ C(J)\le\frac s{16}+\sum_{i=1}^h\frac{d_i}{32}+\frac{11}{16}.
+\]
+By Lemma~\ref{lem:local}(c) a vertex of degree $d$ is isolated with probability at
+most $2^{\lfloor d/4\rfloor-d}$. This is $\tfrac18$ for $d=4$ and at most
+$\tfrac1{32}$ for $d\ge6$. Therefore
+\[
+ \E\bigl(\kappa(P,U)-1\bigr)
+ \le\frac{3s}{16}+\sum_{i=1}^h\frac{d_i+1}{32}-\frac5{16}
+ \le\frac3{64}\Bigl(4s+\sum_{i=1}^hd_i\Bigr)-\frac5{16}
+ =\frac{3m}{32}-\frac5{16}.
+\]
+The second inequality uses $2(d_i+1)\le3d_i$. Finally $m\le|E(H)|=2n$ gives
+$\frac5{16}\ge\frac{5m}{32n}$, and \eqref{eq:atom-deficiency} follows.
+\end{proof}
+
+This proves Theorem~\ref{thm:quartic}. The bound $\frac{3m}{32}-\frac5{16}$ is not
+valid for $p=2$ and $m=4$, which is why two parts were treated separately.
+
+\subsection{Squares of circuits}\label{subsec:squares}
+
+We prove Proposition~\ref{prop:sharp}(b). Let $n\ge7$ and $G=C_n^2$. Call the
+edges $\{i,i+1\}$ and $\{i,i+2\}$ short and long, respectively.
+
+First, $G$ is an atom. Let $X$ be a shore of a proper cut. The number of short
+edges in the cut is even and positive. If it is two, $X$ and its complement are
+intervals with at least two vertices each, and four long edges cross. If it is
+four, at least two long edges cross. Indeed the long edges form one or two
+circuits, so an even number cross. If none did, membership in $X$ would be
+invariant under $i\mapsto i+2$, so $n$ would be even, $X$ would consist of
+the vertices of one parity, and all $n\ge8$ short edges would cross. If at least
+six short edges cross, there is nothing to prove.
+
+Let $x_i$ and $y_i$ be the indicators of the events that the long edge
+$\{i,i+2\}$ and the short edge $\{i,i+1\}$ belong to an even set. Three edges pass
+over the gap between $i$ and $i+1$, namely $\{i,i+1\}$, $\{i-1,i+1\}$ and
+$\{i,i+2\}$. The parity condition at $i$ says that
+$y_{i-1}+x_{i-2}+x_{i-1}=y_i+x_{i-1}+x_i$ modulo $2$. In other words, the
+number of chosen edges over a gap has the same parity $z$ for all gaps. So a
+uniform even set is given by independent fair bits $x_0,\dots,x_{n-1}$ and $z$ and
+the rule
+\[
+ y_i\equiv z+x_{i-1}+x_i\pmod 2 .
+\]
+
+Let $z=0$. We say that $i$ is a \emph{start} if $x_{i-2}=x_{i-1}=0$ and $x_i=1$.
+In that case $y_{i-1}=0$, so no chosen edge passes over the gap between $i-1$ and
+$i$. The long edge $\{i,i+2\}$ is chosen. Suppose that there are $g\ge2$ starts.
+The gaps preceding them divide the vertices into $g$ intervals. No chosen edge
+joins different intervals, and the interval beginning at a start $i$ contains
+both ends of the chosen edge $\{i,i+2\}$. Hence there are at least $g$ nonempty components. This
+is also true for $g\le1$. Since $z=0$ has probability $\tfrac12$ and each
+$i$ is then a start with probability $\tfrac18$, we get $C(G)\ge\tfrac n{16}$.
+
+Every vertex is isolated with probability $\tfrac18$, by
+Lemma~\ref{lem:local}(b) and the connectedness of $G-i$. Hence
+$\E(\kappa(U)-1)\ge\frac n8+\frac n{16}-1$, and a tour $\one_U+2\cdot\one_D$ has
+expected total multiplicity at least $n+\frac{3n}8-2$. Division by the number $2n$
+of edges gives $\frac{11}{16}-\frac1n$. \qed
+
+\section{Paths}\label{sec:path}
+
+Let $x$ be as in Theorem~\ref{thm:path}. Since $n\ge3$, the set $\{s,t\}$ is a
+proper subset of $V$ that does not separate $s$ from $t$, and
+$2\le x(\delta(\{s,t\}))=2-2x_{st}$. So $x_{st}=0$. Let $G$ be the multigraph with
+$2x_e$ copies of each edge $e$. The vertices $s$ and $t$ have degree two in $G$ and
+all others have degree four. Every cut has at least two edges, so $G$ is
+connected and bridgeless.
+
+Let $G^*$ be obtained from $G$ by identifying $s$ and $t$ to a vertex $r$. No
+loop arises, and the edges of $G$ and $G^*$ correspond. The graph $G^*$ is
+$4$-regular of order $n-1\ge5$. Its cuts are the cuts of $G$ that do not separate
+$s$ from $t$, and they have at least four edges. The shore of a proper cut of
+$G^*$ that does not contain $r$ is a set $X\subseteq V\setminus\{s,t\}$ with
+$2\le|X|\le n-3$. Thus \eqref{eq:path-condition} says that proper cuts of $G^*$
+have at least six edges. Since a parallel pair would produce a proper cut with
+at most four edges, $G^*$ is a quartic atom. In particular $G$ is simple and
+$x=\tfrac12\one_{E(G)}$. The condition cannot hold for $n=5$, because no simple
+$4$-regular graph has four vertices. The smallest example has $n=6$. It arises
+from $K_5$ by splitting one vertex into two vertices of degree two; see
+Figure~\ref{fig:prism-split-k5}. In general, splitting a vertex of an atom into $s$
+and $t$, with two edges each, always gives a point as in Theorem~\ref{thm:path}. The
+only thing to check is that a cut separating $s$ from $t$ has at least two edges.
+Its size is even, and it is not zero because $G^*-r$ is connected.
+
+The random tour of Theorem~\ref{thm:path} starts from a uniform $\{s,t\}$-join
+of $G$ in place of a uniform even set. The completion by a doubled tree is the
+same as before.
+
+\begin{lemma}\label{lem:merge}
+Let $J$ be a connected loopless multigraph with distinct vertices $a$ and $b$.
+Let $J^*$ be obtained by identifying $a$ and $b$ and discarding loops. If $A$ is
+uniform on $\join_{\{a,b\}}(J)$ and $U$ is uniform on $\cyc(J^*)$, then
+$\E\kappa(A)\le\E\kappa(U)$.
+\end{lemma}
+
+\begin{proof}
+By parity $a$ and $b$ lie in the same component of $(V(J),A)$. Let $r$ denote the
+vertex of $J^*$ obtained from $a$ and $b$. Then $\kappa(A)$ is one more than the
+number of components of $A$ that avoid $a$ and $b$, and $\kappa(U)$ is one more
+than the number of components of $U$ that avoid $r$.
+
+Consider a nonempty set $X\subseteq V(J)\setminus\{a,b\}$ and a set $F$ of edges
+of $J[X]$ such that $(X,F)$ is connected and all its degrees are even. For
+$|X|=1$ this means $F=\varnothing$. Every component that avoids $a,b$ or $r$ has
+this form. We compare the probabilities that $(X,F)$ is a component of $A$ and
+of $U$. Let $J$ have $p$ vertices and $m$ edges, let $m_0$ be the number of edges
+between $a$ and $b$, and let $J-X$ have $p'$ vertices, $m'$ edges and $q'$
+components.
+
+The sets $A\in\join_{\{a,b\}}(J)$ with component $(X,F)$ correspond to the
+$\{a,b\}$-joins of $J-X$. If $a$ and $b$ lie in different components of $J-X$,
+there are none. If they lie in the same component, there are
+$2^{m'-p'+q'}$, and
+\[
+ \Pr\bigl((X,F)\text{ is a component of }A\bigr)
+ =2^{(m'-p'+q')-(m-p+1)} .
+\]
+In this case $J^*-X$ is obtained from $J-X$ by identifying $a$ and $b$ and
+deleting $m_0$ loops. It has $m'-m_0$ edges, $p'-1$ vertices and $q'$
+components, whereas $J^*$ has $m-m_0$ edges and $p-1$ vertices. So
+\[
+ \Pr\bigl((X,F)\text{ is a component of }U\bigr)
+ =2^{(m'-m_0-p'+1+q')-(m-m_0-p+2)},
+\]
+which is the same number. Summing over all pairs $(X,F)$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+Put $w=\frac{11}{16}-\frac5{16(n-1)}$. Since $n-1\ge5$, we have $w\ge\tfrac58$. Let
+$A$ be a uniform $\{s,t\}$-join of $G$ and let $U$ be a uniform even set of $G^*$.
+Every edge belongs to $A$ with probability $\tfrac12<w$. We verify
+\eqref{eq:test} for a connected partition $P$ of $V(G)$ with at least two parts.
+Let $m=|\delta P|$.
+
+\emph{The vertices $s$ and $t$ lie in the same part.} Then $P$ induces a connected
+partition $P^*$ of $V(G^*)$ with $G/P=G^*/P^*$. By Lemma~\ref{lem:contraction} the
+projection of $A$ is a uniform even set of this graph, and so is the projection
+of $U$. By Theorem~\ref{thm:atom-test} for $G^*$, whose order is $n-1$,
+\[
+ L_A(P)=L_U(P^*)\le wm .
+\]
+
+\emph{They lie in different parts $S\ni s$ and $T\ni t$.} Let $P^*$ be the
+partition of $V(G^*)$ in which $S$ and $T$ are replaced by the part arising from
+$S\cup T$. This part is connected through $r$. The graph $G^*/P^*$ is
+obtained from $J=G/P$ by identifying $S$ and $T$ and discarding the $m_0$
+edges between them. By Lemma~\ref{lem:contraction} the projections of $A$ and $U$
+are a uniform $\{S,T\}$-join of $J$ and a uniform even set of $G^*/P^*$.
+Lemma~\ref{lem:merge} gives
+\[
+ L_A(P)=\frac m2+2\,\E\bigl(\kappa(P,A)-1\bigr)
+ \le\frac{m_0}2+\frac{m-m_0}2+2\,\E\bigl(\kappa(P^*,U)-1\bigr)
+ =\frac{m_0}2+L_U(P^*).
+\]
+If $P^*$ has at least two parts, $L_U(P^*)\le w(m-m_0)$ by
+Theorem~\ref{thm:atom-test}. If $P=\{S,T\}$, then $P^*$ has one part, $m=m_0$ and
+$L_U(P^*)=0$, so the same inequality holds. As $w\ge\tfrac12$, we obtain
+$L_A(P)\le wm$ in all cases.
+
+Proposition~\ref{prop:test}, applied to the uniform $\{s,t\}$-join $A$, now
+yields both assertions. In (a) and in (b) the multiset
+$W=\one_A+2\cdot\one_D$ is connected and spanning, and its vertices of
+odd degree are $s$ and $t$. The set $A$ can be sampled in polynomial time by
+Lemma~\ref{lem:routing}. The bound $w$ equals
+$\bigl(\frac{11}8-\frac5{8(n-1)}\bigr)x_e$ for every edge $e$ of $G$.
+\end{proof}
+
+If $x$ minimizes a metric cost $c$ over the path relaxation, an Euler trail of
+$W$ from $s$ to $t$ can be shortcut to a Hamiltonian $s$-$t$ path. So the
+integrality ratio at such a point is at most $\frac{11}8-\frac5{8(n-1)}$. There is
+no corresponding statement for points with coordinates $0$ and $\tfrac23$, since
+these cannot satisfy $x(\delta(s))=1$.
+
+\section{Perfect matchings in quartic atoms}\label{sec:matching}
+
+This section concerns Conjecture~\ref{conj:matching}. We first prove
+Proposition~\ref{prop:reduction}. A single matching suffices because an optimal
+half-integral degree-cut point has a dual solution supported on vertices. Call a
+matching $M$ of a graph $H$ \emph{good} if $H-M$ is $3$-edge-connected.
+
+\subsection{Vertex potentials}
+
+\begin{lemma}\label{lem:potential}
+Let $H$ be a quartic atom of order $n$, and let $c$ be a metric for which
+$x=\tfrac12\one_{E(H)}$ minimizes $c\cdot x$ over $\sep(n)$. There is a vector
+$\pi\in\R^V$ such that
+\begin{enumerate}
+\item[(i)] $\pi_u+\pi_v\le c_{uv}$ whenever $u\ne v$, with equality if
+$uv\in E(H)$;
+\item[(ii)] $\pi_v\ge0$ for all $v$;
+\item[(iii)] $c\cdot x=2\sum_v\pi_v$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the description of $\sep(n)$ the cut constraints for single vertices and for
+their complements follow from the degree equations, so we omit them. The dual of
+the resulting linear program is to maximize
+$2\sum_v\pi_v+2\sum_Sy_S$ subject to $y\ge0$ and
+\[
+ \pi_u+\pi_v+\sum_{S:\,uv\in\delta(S)}y_S\le c_{uv}
+ \qquad\text{whenever }u\ne v,
+\]
+where $S$ ranges over the sets with $2\le|S|\le n-2$. Take an optimal
+dual solution. Since $H$ is an atom, $x(\delta(S))\ge3>2$ for all these sets,
+and complementary slackness gives $y=0$. It also gives equality for the pairs
+with $x_{uv}>0$. This proves (i). Statement (iii) is equality of the optimal
+values.
+
+For (ii), let $a$ and $b$ be two neighbors of $v$ in $H$. They are distinct
+because $H$ is simple. By (i) and the triangle inequality,
+\[
+ \pi_a+\pi_b\le c_{ab}\le c_{av}+c_{vb}=\pi_a+\pi_b+2\pi_v .\qedhere
+\]
+\end{proof}
+
+The proof does not depend on whether $H$ is bipartite. If $H$ is not bipartite,
+the equations in (i) for the edges of $H$ determine $\pi$. If it is bipartite,
+they determine $\pi$ only up to adding a constant on one side of the bipartition
+and subtracting it on the other. The inequalities for pairs on the same side then
+restrict the constant, and every choice that satisfies them is nonnegative.
+
+\subsection{Odd orders}\label{subsec:odd}
+
+A matching of an atom $H$ of odd order misses at least one vertex. If $N$ misses
+only $v$, then $v$ has degree four in $H-N$ and all other vertices have degree
+three. With $\pi$ as in Lemma~\ref{lem:potential} the edges of $H-N$ cost
+$3\sum_u\pi_u+\pi_v$ in total. A bound of $\tfrac89$ per edge would exceed
+$\tfrac43\,c\cdot x$ by $\tfrac89\pi_v$, so for $\pi_v>0$
+Theorem~\ref{thm:main} alone does not suffice. We shall gain the missing amount
+inside its proof. First we find the matching.
+
+\begin{lemma}\label{lem:near-perfect}
+Suppose that Conjecture~\ref{conj:matching} holds. Let $H$ be a quartic atom of
+odd order $n$ and let $v$ be any vertex of $H$. Then $H$ has a good matching that
+misses only $v$.
+\end{lemma}
+
+\begin{proof}
+\emph{The ring.}
+Let $u$ be a neighbor of $v$ and let $B=H-\{u,v\}$. The order $n-2$ of $B$ is
+odd and at least three. Three edges join $u$ to $B$ and three edges join $v$ to
+$B$. We call them the $u$-ports and the $v$-ports of $B$. Ports of the same type
+have distinct ends in $B$. For $H=K_5$ the block $B$ is a triangle with one port of
+each type at every vertex. Let $T$ denote this triangle.
+
+Take copies $B_1,\dots,B_4$ of $B$ and $T_1,\dots,T_4$ of $T$, and arrange them in
+the cyclic order $B_1,T_1,B_2,T_2,B_3,T_3,B_4,T_4$. Let the $u$-ports of $B_1$ and
+$B_2$ face $T_1$, let those of $B_3$ and $B_4$ face $T_3$, and let the $v$-ports
+face $T_2$ and $T_4$. Each vertex of a triangle has one port in each direction.
+Join the three ports on the two sides of each of the eight interfaces by a
+bijection. The resulting graph $R$ is simple and $4$-regular, and its order
+$4(n-2)+12=4n+4$ is even.
+
+\emph{The ring is an atom.}
+We show that a cut of $R$ with at most four edges isolates a vertex. Suppose the
+cut splits one of the eight blocks into $X$ and $Y$. If both have at least two
+vertices, then adding the bounds $d(X)\ge6$ and $d(Y)\ge6$ in the atom from which
+the block was obtained, and subtracting the six ports, we find that at least three
+edges join $X$ to $Y$. If $X$ is a single vertex, at least two edges join it to
+$Y$, with equality only if $X$ has a port in each direction. So at most two
+blocks are split.
+
+If two blocks are split, each contributes exactly two edges, and no edge between
+different blocks crosses. One of the two neighbors in the ring of a split block
+is not split. The block has ports to this neighbor on both sides of the cut, so
+one of them crosses, a contradiction. If one block is split, at most two edges
+of the cut lie outside it. An interface between two blocks on different sides
+contributes three edges, so the other seven blocks lie on one side. The other
+side is a set $X$ of vertices of the split block, and the cut has as many edges as
+$\delta(X)$ in the corresponding atom, whose two deleted vertices are not in $X$.
+Hence $|X|=1$. If no block is split, at least two interfaces cross, which gives
+six edges. This proves that $R$ is a quartic atom.
+
+\emph{The matching.}
+By the conjecture $R$ has a good perfect matching $M$. Since $T_1$ has three
+vertices, an odd number of edges of $M$ leave it. So one of $B_1$ and $B_2$ has a
+$u$-port in $M$. Call this copy $C$. In the same way one of $B_3$ and $B_4$, say
+$C'$, has a $u$-port in $M$. The two neighbors of $C$ in the ring are triangles.
+Consider the cuts that have these two triangles on opposite sides, each wholly
+on one side. Such a cut may divide $C$ or leave it entirely on one side. Let
+$\tau(C)$ be the least number of edges of $R-M$ with an end in $C$ that cross a
+cut of this kind, and define $\tau(C')$ in the same way. Removing $C$ and
+$C'$ from the ring leaves two arcs, one containing $T_2$ and the other $T_4$. Put
+the two arcs on different sides, and divide $C$ and $C'$ so as to attain the two
+minima. No edge joins $C$ to $C'$, so this is a cut of $R-M$ with
+$\tau(C)+\tau(C')$ edges. The sum is at least three, and we may assume that
+$\tau(C)\ge2$.
+
+If all of $C$ is put on the side of one neighbor, only the ports to the other
+neighbor can cross, and at least two of these three must do so. So at most one
+port of each type of $C$ is in $M$. The number of ports of $C$ in $M$ is odd, because $C$ has odd order. Since a $u$-port
+is in $M$, it is the only one. Identify $C$ with $B$ and let $N$ consist of the
+edges of $M$ inside $C$ and the edge of $H$ at $u$ that corresponds to this port.
+Then $N$ is a matching of $H$ that misses only $v$.
+
+It remains to check the cuts of $H-N$. If $u$ and $v$ are on the same side, put
+all vertices of $R$ outside $C$ on that side. This gives a cut of $R-M$ of the same
+size, which is at least three. If $u$ and $v$ are on different sides, the edge
+$uv$ crosses, and it does not belong to $N$. At least $\tau(C)\ge2$ other edges
+cross. So $H-N$ is $3$-edge-connected.
+\end{proof}
+
+In particular, an atom of odd order $n$ with a vertex $v$ for which there is no
+such matching would yield a counterexample to Conjecture~\ref{conj:matching} of
+order $4n+4$.
+
+\begin{lemma}\label{lem:split-four}
+Let $G$ be a $3$-edge-connected graph with a vertex $v$ of degree four. Replace $v$
+by two adjacent vertices and attach two of the four edges at $v$ to each of them.
+For at least two of the three ways to do this the new graph is
+$3$-edge-connected.
+\end{lemma}
+
+\begin{proof}
+Each component of $G-v$ receives at least three edges from $v$, so $G-v$ is
+connected. A cut of the new graph that keeps the two new vertices together is a
+cut of $G$. A cut that separates them and does not split $G-v$ consists of the new
+edge and two others. A cut that separates them and splits $G-v$ contains the
+new edge and at least one edge of $G-v$. If it has only two edges, then the
+latter is a bridge of $G-v$ and no edge at the new vertices, other than the one
+joining them, crosses. So the bridge divides the four edges at $v$ according to
+the chosen pairs. Suppose that this happens for two different choices. The two bridges
+of $G-v$ are then different, and the second lies inside one of the two sides of the
+first. The other side of the first is connected and avoids the second bridge, so
+it is contained in a side of the second. Each side of either bridge receives
+two of the four edges at $v$. Hence the two choices have a pair in common and
+coincide, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:reduction}]
+If $n=3$, then $x$ is the incidence vector of a triangle, which is a Hamiltonian
+cycle. There is no half-integral degree-cut point with $n=4$. Indeed $x_{uv}=1$
+would give $x(\delta(\{u,v\}))=2$, and if all coordinates are at most $\tfrac12$,
+then $x(\delta(v))\le\tfrac32$. So let $n\ge5$. Then $x=\tfrac12\one_{E(H)}$ for a
+quartic atom $H$, as explained at the beginning of Section~\ref{sec:quartic}. Let
+$\pi$ be as in Lemma~\ref{lem:potential}.
+
+\emph{Even order.}
+Let $M$ be a good perfect matching of $H$. The graph $G=H-M$ is a simple
+$3$-edge-connected cubic graph with vertex set $V$. By Theorem~\ref{thm:main} and
+$c\ge0$ it has a random tour $W$ with
+\[
+ \E\,c\cdot W\le\frac89\sum_{uv\in E(G)}(\pi_u+\pi_v)
+ =\frac89\cdot3\sum_u\pi_u=\frac43\,c\cdot x .
+\]
+Some tour in the support costs no more than the mean, and it can be shortcut to a
+Hamiltonian cycle.
+
+\emph{Odd order.}
+Let $v$ be a vertex at which $\pi$ attains its minimum, and put $\mu=\pi_v\ge0$. Take a
+good matching $N$ that misses only $v$ from Lemma~\ref{lem:near-perfect}, and
+split $v$ in $H-N$ into two adjacent vertices as in Lemma~\ref{lem:split-four}. The
+result is a $3$-edge-connected cubic graph $G'$ of order $n+1\ge6$. It is loopless,
+hence simple. Define prices $c'$ on $G'$ as follows. The new edge $f$ has price
+$c'_f=0$, and every other edge $e$ keeps its cost in $H$ as its price $c'_e$. The
+sum of these prices is $3\sum_u\pi_u+\mu$, and $c'_e\ge2\mu$ for every edge $e\ne f$.
+
+Run the construction in the proof of Theorem~\ref{thm:main} on $G'$ at the
+prices $c'$, with any choice of the vertex $\rho$ in
+Section~\ref{subsec:ownership}. Let $B$ now denote the root block. For $s\ge0$ let
+$P_s$ be the partition of $B$ into the components formed by its edges with
+$c'_e\le s$, let $E_s=\{e\in E(B):c'_e>s\}$, and let
+\[
+ \sigma(s)=\tfrac89\,|\delta P_s|-L_{A_B}(P_s)
+\]
+be the slack of the root block at $P_s$. We have $\delta P_s\subseteq E_s$. In the
+proof of Lemma~\ref{lem:gluing} the expected cost of the root block is the
+integral over $s$ of
+\[
+ L_{A_B}(P_s)+\sum_{e\in E_s\setminus\delta P_s}\Pr(e\in A_B)
+ \le\tfrac89\,|E_s|-\sigma(s).
+\]
+Every other block is estimated separately, by at most $\tfrac89$ times the
+prices of the edges it owns, and no such estimate uses the slack of the root. Integrating and
+summing over the blocks, we find that the random tour $W'$ of $G'$ satisfies
+\[
+ \E\,c'\cdot W'\le\frac89\Bigl(3\sum_u\pi_u+\mu\Bigr)
+ -\int_0^\infty\sigma(s)\,ds .
+\]
+By Lemma~\ref{lem:root-slack} the integrand is never negative. For $0\le s<2\mu$ all
+parts of $P_s$ are single vertices, except that the ends of $f$ form one part if
+$f$ is an edge of the root block. A block has at least four vertices, so $P_s$ has at
+least three parts, and $\sigma(s)\ge\frac{125}{256}$ by the same lemma. Therefore
+\[
+ \E\,c'\cdot W'\le\frac83\sum_u\pi_u+\frac89\mu-\frac{125}{128}\mu
+ =\frac43\,c\cdot x-\frac{101}{1152}\mu .
+\]
+Contract $f$ and discard its copies. This turns $W'$ into a connected spanning
+multiset of edges of $H$. Its cost under $c$ is $c'\cdot W'$, because $c'_f=0$.
+The new degree of $v$ is the sum of the
+degrees of the two ends of $f$ minus twice the multiplicity of $f$, so all degrees
+are even. As before, some tour costs at most the mean and can be shortcut to a
+Hamiltonian cycle.
+\end{proof}
+
+The proof uses Lemma~\ref{lem:root-slack} from Section~\ref{sec:budget}. Neither that
+lemma nor the proof of Theorem~\ref{thm:main} depends on the present section. In the
+odd case the vertex $v$, and with it the matching and the law of the tour, depends on
+the cost.
+
+\subsection{A single matching or a distribution}\label{subsec:marginals}
+
+By Lemma~\ref{lem:potential}(i)--(ii) the costs on $E(H)$ are induced by nonnegative vertex weights.
+In contrast to Theorems~\ref{thm:main} and~\ref{thm:quartic},
+Proposition~\ref{prop:reduction} makes no statement about individual edges, and it
+requires that $x$ be optimal for $c$. A random matching would give more. If
+$\tfrac14\one_{E(H)}$ were a convex combination of good perfect
+matchings, then choosing $M$ accordingly and applying
+Theorem~\ref{thm:main} to $H-M$ would give
+$\E W_e\le\tfrac34\cdot\tfrac89=\tfrac43x_e$ for all edges, without any
+assumption on the costs. Such a convex combination need not exist. Wu and
+Peng~\cite{WuPeng2026} showed that $C_{10}^2$ is a smallest counterexample of even
+order. There the least probability of an edge is at most $\tfrac15$ for every
+distribution on good perfect matchings, and this value is attained. More
+generally, Wu and Peng~\cite[Proposition~1.6(iv)]{WuPeng2026} determine the
+largest possible minimum deletion marginal on $C_n^2$ for good matchings of size
+$\lfloor n/2\rfloor$, $n\ge5$. We give the even-order specialization of their
+two-gap argument.
+
+\begin{proposition}[Wu and Peng]\label{prop:no-uniform}
+Let $k\ge5$. If $M$ is a good perfect matching of $C_{2k}^2$, then $M$ contains at most one of the $k$ edges
+$\{2i,2i+2\}$. Hence no probability distribution on such matchings contains
+every edge with probability $\tfrac14$.
+\end{proposition}
+
+\begin{proof}
+Let $\{2i,2i+2\}\in M$. The other neighbors of $2i+1$ are $2i-1$ and $2i+3$, so $M$
+contains $\{2i+1,2i+3\}$ or $\{2i-1,2i+1\}$. In the first case $M$ contains two of
+the three edges that pass over the gap between $2i+1$ and $2i+2$. In the second case
+the same holds for the gap between $2i$ and $2i+1$. If $M$ contained two of the $k$
+edges in question, they would have no common vertex, and they would lead to
+different gaps. Deleting $M$ would leave one edge over each of these gaps. The
+vertices between the two gaps would then be separated from the others by
+a cut with at most two edges. For the last statement, the $k$ probabilities add up
+to at most $1<\tfrac k4$.
+\end{proof}
+
+So Conjecture~\ref{conj:matching} asks for one matching only, and this is why
+Proposition~\ref{prop:reduction} is a statement about optimal points.
+
+\subsection{Evidence and limits}\label{subsec:evidence}
+
+Two observations support Conjecture~\ref{conj:matching}. First, suppose that the
+edge set of $H$ decomposes into triangles, as it does when $H$ is the line graph of
+a cubic graph. Then every perfect matching has the required property. A cut
+contains either no edge or exactly two edges of a triangle, and in the latter case
+the two edges share a vertex and at most one of them is in $M$. So $H-M$ retains
+at least half of the edges of every cut of $H$, hence at least three edges of
+every proper cut.
+
+Second, we have tested the conjecture by computer, using the graph generators that
+accompany \texttt{nauty}~\cite{nauty}. For odd orders we tested the conclusion of
+Lemma~\ref{lem:near-perfect} directly, at every vertex $v$. The tests are
+exhaustive through order $12$. Up to isomorphism there are $1{,}653$ atoms of
+order at most $12$, of which $1{,}409$ have even order and $244$ have odd order.
+These numbers agree with the published census in \cite[Table~3]{Bhattacharjee},
+and every one of these atoms passed its test.
+
+The numbers for larger orders come from our own runs only. The conjecture held for the
+$81{,}305$ atoms of order $14$ that we generated, for $123$ bipartite atoms of
+order $16$ (with archived log) and $1{,}952$ further author-reported bipartite
+instances of order $18$ (without an archived log here; $2{,}075$ bipartite
+instances in all), for $36$ structured even-order graphs up to order $216$ and
+$100$ random even-order atoms of orders $16$ to $40$, and for the $600$-vertex
+$120$-cell logged separately. For odd orders, the conclusion of
+Lemma~\ref{lem:near-perfect} held at every vertex of all $765{,}609$ atoms
+through order $15$ ($244$ through order $11$, plus $765{,}365$ of orders $13$
+and $15$ that we generated). On $33$ additional odd-order instances up to order
+$225$, every tested vertex passed: all vertices were tested on $22$ instances
+and $15$ vertices on each of the other $11$. Counting the structured and
+separately logged runs alongside the census graphs, this makes $84{,}926$
+even-order test instances and $765{,}642$ odd-order test instances without a
+counterexample (some structured examples repeat census graphs).
+
+The directory \texttt{verifiers/atom\_census/} of the repository that accompanies
+this paper contains \texttt{C++} source for both tests, for graphs with at most
+$30$ vertices, together with archived run logs in \texttt{verifiers/atom\_census/logs/}
+covering the $82{,}714$ even-order ($n \le 14$) and $765{,}609$ odd-order ($n \le 15$)
+censuses, the $123$ bipartite atoms of order $16$, and the structured, random,
+and $600$-vertex summary log. No proof in this paper uses these computations.
+
+The hypothesis that proper cuts have at least six edges cannot be weakened to
+$4$-edge-connectivity. By a theorem of Mattiolo and
+Steffen~\cite[Theorem~1.2]{MattioloSteffen2022}, there are infinitely many
+$4$-edge-connected $4$-regular graphs of even order, some of them simple, without
+two disjoint perfect matchings. If a perfect matching $M$ of such a graph $H$ were
+good, then the cubic graph $H-M$ would have a perfect
+matching by Petersen's theorem~\cite{Petersen}, and this matching would be
+disjoint from $M$. For related questions on disjoint perfect matchings in highly
+edge-connected regular graphs see~\cite{Thomassen2020,MaMattioloSteffenWolf2024}.
+The example also limits the available methods. Matchings
+$M$ as in the conjecture are the integral solutions $y=\one_M$ of the system that
+consists of Edmonds' inequalities~\cite{Edmonds1965} for the perfect matching
+polytope and of
+\[
+ y(\delta(S))\le d(S)-3\qquad(\varnothing\ne S\subsetneq V).
+\]
+For every $4$-edge-connected
+$4$-regular graph $H$ of even order the vector $\tfrac14\one_{E(H)}$ satisfies
+this system, because $\tfrac14d\le d-3$ for $d\ge4$. The graphs of Mattiolo and Steffen show that the
+system may nevertheless have no integral solution. A proof of the conjecture
+therefore has to use the absence of proper four-edge cuts in more than the
+feasibility of this system.

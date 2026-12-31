@@ -1,0 +1,227 @@
+\section{Even sets and joint completion}\label{sec:even}
+
+Graphs are finite. Parallel edges are allowed and carry distinct labels. Loops
+are excluded, and any loops created by a contraction are discarded. We write
+$d(X)=|\delta(X)|$. A partition $P$ of $V(G)$ is \emph{connected} if each of its
+parts induces a connected subgraph. In that case $G/P$ denotes the graph
+obtained by contracting the parts, and $\delta P$ denotes its edge set, that is,
+the set of edges of $G$ joining different parts. The facts about uniform even
+sets in Section~\ref{subsec:parity} are standard; see Grimmett and
+Janson~\cite{GrimmettJanson}, who study random even subgraphs in greater
+generality. We give the short proofs because the later arguments use the
+fibers of the projections as well as their images.
+
+\subsection{Uniform even sets}\label{subsec:parity}
+
+Let $G=(V,E)$ be connected. For $A\subseteq E$ let $\odd(A)$ be the set of
+vertices of odd degree in $(V,A)$. For $T\subseteq V$ put
+\[
+ \join_T(G)=\{A\subseteq E:\odd(A)=T\},\qquad \cyc(G)=\join_\varnothing(G).
+\]
+With symmetric difference as addition, $\cyc(G)$ is a vector space over
+$\F_2$, the binary cycle space. The members of $\join_T(G)$ are the
+\emph{$T$-joins} of $G$.
+
+\begin{lemma}[Parity routing]\label{lem:routing}
+Let $S$ be a spanning tree of $G$ and let $|T|$ be even. For every
+$Z\subseteq E\setminus S$ there is exactly one $T$-join $A$ with
+$A\setminus S=Z$. In particular
+\[
+ |\join_T(G)|=2^{|E|-|V|+1}
+\]
+for every $T$ of even size.
+\end{lemma}
+
+\begin{proof}
+We have to find $Y\subseteq S$ with $\odd(Y)=T'$, where $T'$ is the symmetric
+difference of $T$ and $\odd(Z)$ and has even size. At a leaf of $S$ the
+requirement decides whether the leaf edge belongs to $Y$. Delete the leaf,
+correct the requirement at its neighbor, and continue. The last vertex
+imposes no further condition because $|T'|$ is even.
+\end{proof}
+
+If a graph is not connected, a $T$-join exists precisely when each component
+contains an even number of vertices of $T$, and the lemma applies to the
+components separately.
+
+\begin{lemma}[Contraction]\label{lem:contraction}
+Let $P$ be a connected partition of $V$, let $|T|$ be even, and let $T/P$ be the
+set of parts that contain an odd number of vertices of $T$. If $A$ is uniform
+on $\join_T(G)$, then $A\cap\delta P$ is uniform on $\join_{T/P}(G/P)$. Given
+$A\cap\delta P$, the sets $A\cap E(G[X])$, $X\in P$, are independent, and each
+is uniform among the subsets of $E(G[X])$ that give the vertices of $X$ the
+required parities.
+\end{lemma}
+
+\begin{proof}
+Adding degrees over a part shows that $A\cap\delta P$ is a $T/P$-join of $G/P$.
+Conversely, fix $B\in\join_{T/P}(G/P)$. The completions of $B$ to a $T$-join
+of $G$ are chosen independently in the parts. In $G[X]$ one needs a
+$T_X$-join, where $T_X$ is the symmetric difference of $T\cap X$ and the set of
+vertices of $X$ incident with an odd number of edges of $B$. The size of $T_X$
+is even by the choice of $B$. By Lemma~\ref{lem:routing} there are
+$2^{|E(G[X])|-|X|+1}$ such joins, a number that does not depend on $B$. Thus
+all fibers of $A\mapsto A\cap\delta P$ have the same size, and both assertions
+follow.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $G$ be connected.
+\begin{enumerate}
+\item[(a)] If $e$ is not a bridge, then a uniform $T$-join contains $e$ with
+probability $\tfrac12$, for every $T$ of even size.
+\item[(b)] Let $X\subsetneq V$ be nonempty with $G[X]$ connected, and let $j$ be
+the number of components of $G-X$. If $U$ is uniform on $\cyc(G)$, then
+$U\cap\delta(X)$ is uniform among the subsets of $\delta(X)$ with an even
+number of edges to each component of $G-X$. In particular,
+\[
+ \Pr\bigl(U\cap\delta(X)=\varnothing\bigr)=2^{\,j-d(X)} .
+\]
+\item[(c)] If $G$ is $k$-edge-connected and $v$ is a vertex of degree $d$, then
+$v$ is isolated in $(V,U)$ with probability at most
+$2^{\lfloor d/k\rfloor-d}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), adding a circuit through $e$ is an involution of $\join_T(G)$ that
+changes the status of $e$. For (b), contract $X$ and the components of $G-X$. The
+quotient consists of $j$ bundles of parallel edges at one vertex. Its even
+sets are those with an even number of edges in each bundle, and
+Lemma~\ref{lem:contraction} says that $U\cap\delta(X)$ is uniform among them.
+Every bundle is nonempty, so there are $2^{d(X)-j}$ such sets. In (c) each
+component of $G-v$ receives at least $k$ edges from $v$, whence
+$j\le\lfloor d/k\rfloor$.
+\end{proof}
+
+For a graph $G$ let $C(G)$ be the expected number of components of $(V,U)$ that
+contain an edge, where $U$ is uniform on $\cyc(G)$. Isolated vertices do not
+contribute to $C(G)$. We call these components \emph{nonempty}.
+
+\begin{lemma}\label{lem:monotone}
+If $P$ is a connected partition of $V(G)$, then $C(G/P)\le C(G)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:contraction} we may take $U\cap\delta P$ as the uniform even
+set of $G/P$. The image in $G/P$ of a component of $(V,U)$ is connected. For
+each nonempty component of the projection choose a component of $(V,U)$
+containing one of its edges. Distinct nonempty components of the projection
+require distinct source components.
+\end{proof}
+
+\subsection{Completion at given prices}\label{subsec:kruskal}
+
+For $A\subseteq E$ and a connected partition $P$ let $\kappa(P,A)$ be the number
+of components of the graph with vertex set $P$ and edge set $A\cap\delta P$,
+isolated vertices included. Write $\kappa(A)$ for the number of components of
+$(V,A)$. Define
+\[
+ \ell_P(A)=|A\cap\delta P|+2\bigl(\kappa(P,A)-1\bigr)
+\]
+and, for a random edge set $A$, put $L_A(P)=\E\,\ell_P(A)$.
+
+Let $c\ge0$ be a vector of edge prices. Given $A$, contract the components of
+$(V,A)$, discard loops, and run Kruskal's algorithm~\cite{Kruskal} on the
+resulting connected graph. Let $D=D(A,c)$ be the spanning tree obtained,
+regarded as a subset of $E$. Then $A\cup D$ is connected and spanning, $A$ and
+$D$ are disjoint, and $W=\one_A+2\cdot\one_D$ has the same odd vertices as $A$.
+
+The contraction comes first even if some prices vanish. Were one to
+add a cheapest edge set making $A$ connected, ties at price zero could add an
+edge of $A$ itself, which would then have multiplicity three. Because $D$ is a
+spanning tree of the contracted graph, all multiplicities of $W$ lie in
+$\{0,1,2\}$.
+
+\begin{lemma}\label{lem:kruskal}
+For $t\ge0$ let $P_t$ be the partition of $V$ into the components of
+$(V,\{e:c_e\le t\})$. Then
+\[
+ c(D)=\int_0^\infty\bigl(\kappa(P_t,A)-1\bigr)\,dt .
+\]
+\end{lemma}
+
+\begin{proof}
+After all edges of price at most $t$ have been examined, the current
+components are those of $(V,A\cup\{e:c_e\le t\})$. Their number is
+$\kappa(P_t,A)$. Kruskal's algorithm therefore still has to choose exactly
+$\kappa(P_t,A)-1$ edges, so this is the number of edges of $D$ with price
+greater than $t$. Integrate over $t$.
+\end{proof}
+
+\subsection{The partition test}\label{subsec:test}
+
+\begin{proposition}\label{prop:test}
+Let $A$ be a random edge set in a connected graph $G=(V,E)$, and let $w$ be a
+number with $\Pr(e\in A)\le w$ for every edge $e$. Suppose that
+\begin{equation}\label{eq:test}
+ L_A(P)\le w\,|\delta P|
+ \qquad\text{for every connected partition $P$ with at least two parts.}
+\end{equation}
+\begin{enumerate}
+\item[(a)] For every $c\ge0$ the set $W=\one_A+2\cdot\one_{D(A,c)}$
+satisfies $\E\,c\cdot W\le w\sum_{e}c_e$.
+\item[(b)] There is a joint distribution of $A$ and a random set $D$, with the
+given marginal distribution of $A$, such that $D$ is always a spanning tree of
+the graph obtained by contracting the components of $(V,A)$ and
+$W=\one_A+2\cdot\one_D$ satisfies $\E W_e\le w$ for every edge $e$.
+\end{enumerate}
+Conversely, a joint distribution as in \textup{(b)} exists only if
+\eqref{eq:test} holds.
+\end{proposition}
+
+\begin{proof}
+Put $b_e=\tfrac12\bigl(w-\Pr(e\in A)\bigr)\ge0$. Subtracting
+$\E|A\cap\delta P|$ from both sides of \eqref{eq:test} gives
+\begin{equation}\label{eq:deficiency}
+ \E\bigl(\kappa(P,A)-1\bigr)\le b(\delta P).
+\end{equation}
+This holds trivially when $P$ has one part. Apply it to the partitions $P_t$
+of Lemma~\ref{lem:kruskal}. An edge of $\delta P_t$ has price greater than $t$,
+and $b\ge0$, so
+\[
+ \E\,c(D(A,c))\le\int_0^\infty b(\delta P_t)\,dt
+ \le\int_0^\infty\sum_{e:\,c_e>t}b_e\,dt=\sum_eb_ec_e .
+\]
+Adding the expected price of $A$ to twice this bound proves (a).
+
+For (b), assign to every value of $A$ a probability distribution on the
+spanning trees $D$ of the corresponding contracted graph, and let $K$ be the set
+of vectors $(\E W_e)_{e\in E}$ obtained in this way. It is a weighted
+Minkowski sum of finitely many polytopes, hence compact and convex, and
+$K+\R^E_{\ge0}$ is closed and convex. Suppose that $w\one_E$ does not belong to
+this sum. Then there is a vector $c$ with
+\[
+ w\sum_ec_e<c\cdot y\qquad\text{for all }y\in K+\R^E_{\ge0}.
+\]
+The orthant forces $c\ge0$. This contradicts (a), since the law of
+$\one_A+2\cdot\one_{D(A,c)}$ has its mean in $K$. Hence some $y\in K$ satisfies
+$y\le w\one_E$.
+
+For the converse, the edges of $D$ that lie in $\delta P$ must connect the
+$\kappa(P,A)$ components of $A\cap\delta P$. Therefore
+$W(\delta P)\ge\ell_P(A)$, and taking expectations gives \eqref{eq:test}.
+\end{proof}
+
+Parts (a) and (b) are different statements. In (a) the prices are given, the
+tree depends on them, and the proof is an algorithm once $A$ can be sampled. In
+(b) one distribution serves all prices, but separation only shows that it
+exists.
+
+The proposition combines known facts. For a fixed set $A$, the inequalities
+\eqref{eq:deficiency} describe the dominant of a spanning tree polytope. This
+goes back to Edmonds' work on the greedy algorithm~\cite{EdmondsGreedy} and to
+Fulkerson's theory of blocking polyhedra~\cite{Fulkerson}. Averaging over $A$
+replaces these dominants by a weighted sum, as in Edmonds' theorem on sums of
+polymatroids~\cite{EdmondsSubmodular}. The conversion of price bounds into a
+convex combination is used in the same way by Carr and
+Vempala~\cite{CarrVempala2004}. We have included the proof because the
+integral in Lemma~\ref{lem:kruskal} will be needed again in
+Section~\ref{sec:gluing}.
+
+If $A$ is even, the sets $W$ in Proposition~\ref{prop:test} are tours. If
+$\odd(A)=\{s,t\}$, they are $s$-$t$ tours. A uniform even set is the
+symmetric difference of a random selection of the fundamental circuits of a
+spanning tree, each selected with probability $\tfrac12$ independently of the
+others. Adding a fixed $T$-join yields a uniform $T$-join. Consequently the
+procedure in (a) runs in polynomial time for these laws and rational prices.

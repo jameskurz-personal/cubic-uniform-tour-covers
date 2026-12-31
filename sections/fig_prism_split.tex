@@ -1,0 +1,58 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+ x=.079\linewidth,y=.94cm,line cap=round,line join=round,font=\small,
+ ink/.style={draw=black!63,line width=.6pt},
+ selected/.style={draw=teal!68!black,line width=1.4pt},
+ exit/.style={draw=black!75,dash pattern=on 2pt off 2pt,line width=.65pt}]
+ \begin{scope}[shift={(-3,0)}]
+   \node at (0,2.66) {(a) \enspace Prism on eight columns};
+   \foreach \i in {0,...,7}{
+     \coordinate (u\i) at ({157.5-45*\i}:2.13);
+     \coordinate (v\i) at ({157.5-45*\i}:1.09);
+     \draw[ink] (u\i)--(v\i);
+   }
+   \foreach \v in {u,v}{
+     \draw[ink] (\v4)--(\v5)--(\v6)--(\v7);
+     \draw[exit] (\v7)--(\v0) (\v3)--(\v4);
+     \draw[selected] (\v0)--(\v1)--(\v2)--(\v3);
+   }
+   \draw[selected] (u0)--(v0) (u3)--(v3);
+   \foreach \i in {0,...,7}{
+     \fill (u\i) circle (2pt);
+     \fill (v\i) circle (2pt);
+   }
+   \node at (0,-2.55) {$r=4,\qquad 2^{-r-2}=1/64$};
+ \end{scope}
+ \draw[black!25] (0,-2.76)--(0,2.83);
+ \begin{scope}[shift={(3,0)}]
+   \node at (0,2.66) {(b) \enspace Splitting a vertex of $K_5$};
+   \coordinate (s) at (-2.36,0);
+   \coordinate (t) at (2.36,0);
+   \coordinate (a) at (-1.04,1.36);
+   \coordinate (b) at (-1.04,-1.36);
+   \coordinate (c) at (1.04,1.36);
+   \coordinate (d) at (1.04,-1.36);
+   \draw[ink] (s)--(b)--(d) (a)--(c)--(t) (a)--(d);
+   \draw[selected,preaction={draw=white,line width=3.8pt}] (b)--(c);
+   \draw[selected] (s)--(a)--(b) (c)--(d)--(t);
+   \foreach \v in {a,b,c,d}{
+     \fill (\v) circle (2.2pt);
+   }
+   \foreach \v in {a,c} \node[above=2pt] at (\v) {$\v$};
+   \foreach \v in {b,d} \node[below=2pt] at (\v) {$\v$};
+   \foreach \v in {s,t}{
+     \draw[fill=white,line width=.95pt] (\v) circle (3pt);
+     \node[above=3pt] at (\v) {$\v$};
+   }
+   \node at (0,-2.55) {$s\,a\,b\,c\,d\,t$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Two tests for uniform sampling. In (a), on the prism over $C_k$, $k\ge3$,
+the perimeter of $r$ consecutive columns, $2\le r<k$, occurs as a
+component with probability $2^{-r-2}$. Its four exits are dashed.
+Counting these components gives the asymptotic $11/8$ obstruction for
+uniform even sampling with doubled completion. In (b) all ten edges
+have $x_e=1/2$, and the bold path is one possible $\{s,t\}$-join.}
+\label{fig:prism-split-k5}
+\end{figure}

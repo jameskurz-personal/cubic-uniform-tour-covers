@@ -1,0 +1,77 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+ x=.079\linewidth,y=.92cm,line join=round,line cap=round,font=\small,
+ hi/.style={draw=teal!68!black,line width=1.3pt},
+ base/.style={draw=black!72,line width=.6pt},
+ sep/.style={draw=black!60,dash pattern=on 3pt off 2pt},
+ capvertex/.style={draw=black,fill=white,circle,inner sep=0pt,minimum size=6pt,line width=.8pt}]
+ \node at (0,3.12) {(a) \enspace Two nested shores, one common label};
+ \foreach \x/\tag in {-2.19/{\delta(S)},2.19/{\delta(T)}}{
+   \draw[sep] (\x,-.06)--(\x,2.39);
+   \node[above] at (\x,2.35) {$\tag$};
+ }
+ \foreach \d in {-1,1}{
+   \draw[base] (0,.23)--(3.26*\d,.23)--(4.65*\d,.88)
+            --(3.26*\d,1.53)--(0,1.53);
+   \draw[base] (3.26*\d,.23)--(3.26*\d,1.53);
+ }
+ \draw[base] (0,.23)--(0,1.53);
+ \draw[hi] (-4.65,.88) .. controls (-4.65,2.06) and (-3.65,2.06) ..
+ (-2.9,2.06)--(2.9,2.06) .. controls (3.65,2.06) and (4.65,2.06) .. (4.65,.88);
+ \node[above,text=teal!68!black] at (0,2.06) {$e$};
+ \foreach \d in {-1,1}{
+   \foreach \y in {.23,1.53} \fill (3.26*\d,\y) circle (2pt);
+   \fill (4.65*\d,.88) circle (2pt);
+ }
+ \foreach \y in {.23,1.53} \fill (0,\y) circle (2pt);
+ \node at (-3.96,-.34) {$V\setminus S$};
+ \node at (0,-.34) {$S\setminus T$};
+ \node at (3.96,-.34) {$T$};
+ \node at (-3.96,-.96) {Root owns $e$};
+ \node at (0,-.96) {Cap copy};
+ \node at (3.96,-.96) {Cap copy};
+ \draw[->] (-2.39,-.96)--(-1.44,-.96);
+ \draw[->] (1.44,-.96)--(2.39,-.96);
+ \draw[black!25] (-5.6,-1.51)--(5.6,-1.51);
+ \node at (0,-2.04) {(b) \enspace A Hamiltonian root and a reserved child circuit};
+ \begin{scope}[shift={(-3.15,-4.2)}]
+   \coordinate (r) at (1.52,0);
+   \coordinate (a) at (0,1.42);
+   \coordinate (b) at (-1.52,0);
+   \coordinate (c) at (0,-1.42);
+   \draw[base] (a)--(c);
+   \draw[base,preaction={draw=white,line width=3.1pt}] (r)--(b);
+   \draw[hi] (r)--(a)--(b)--(c)--cycle;
+   \foreach \v in {a,b,c} \fill (\v) circle (2pt);
+   \node[capvertex] at (r) {};
+   \node[above right] at (r) {$r$};
+   \node at (0,-2.06) {$K_4$ root};
+ \end{scope}
+ \node[align=center,font=\footnotesize] at (0,-4.2) {splice at\\$r$ and $u$};
+ \begin{scope}[shift={(3.18,-4.2)}]
+   \foreach \i in {0,...,4}{
+     \coordinate (o\i) at ({180-72*\i}:1.74);
+     \coordinate (i\i) at ({180-72*\i}:.88);
+     \draw[base] (o\i)--(i\i);
+   }
+   \draw[hi] (o0)--(o1)--(o2)--(o3)--(o4)--cycle;
+   \foreach \i/\j in {0/2,2/4,4/1,1/3,3/0}
+     \draw[black,line width=1pt,preaction={draw=white,line width=3.1pt}] (i\i)--(i\j);
+   \foreach \i in {0,...,4}{
+     \fill (i\i) circle (1.85pt);
+     \fill (o\i) circle (2pt);
+   }
+   \node[capvertex] at (o0) {};
+   \node[above left] at (o0) {$u$};
+   \node at (0,-2.06) {Petersen child};
+ \end{scope}
+\end{tikzpicture}
+\caption{Ownership and switch eligibility. In (a) the left block owns $e$
+even though both lower blocks see it. In (b) remove the open vertices
+and match the two highlighted incidences on each side, then the two
+remaining incidences. The root square spans its block, so the outer
+pentagon inherits no toggle. Reserve its group for the cap estimate.
+Even with a fictitious bonus it earns only \mbox{$5(31/600)+1/8=23/60<14/25$}.}
+\label{fig:ownership-petersen}
+\end{figure}

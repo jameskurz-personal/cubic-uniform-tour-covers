@@ -1,0 +1,77 @@
+=== DISSECTING n=10 AND n=14 CONJ 2.2* COUNTEREXAMPLES ===
+n=10 counterexample I[|aGKRcW isomorphic to C_10^2? True
+n=12 worst CE K[|aGKB?W`qB isomorphic to C_12^2? True
+=== CHECKING C_n^2 EVEN (n=6..24) + L(Dodecahedron) + 120-CELL ===
+Prepared 36 structured even tasks, 100 random even tasks, 12 odd torture tasks
+120-cell (600v, edge-transitive!): {'name': '120-cell_600v', 'n': 600, 'has_3ec_pm': True, 'rounds': 1, 'cuts': 0, 'elapsed': 0.077}
+  [STRUCT] C_6^2                          n=  6 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.014s
+  [STRUCT] C_8^2                          n=  8 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.021s
+  [STRUCT] C_10^2                         n= 10 atom=True  | EX=True  | UNIF=False | p_min=[0.20000, 0.20000] t=0.13s
+  [STRUCT] C_12^2                         n= 12 atom=True  | EX=True  | UNIF=False | p_min=[0.16667, 0.16667] t=0.184s
+  [STRUCT] L(Dodecahedron)_30             n= 30 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.228s
+  [STRUCT] C_14^2                         n= 14 atom=True  | EX=True  | UNIF=False | p_min=[0.14286, 0.14286] t=0.282s
+  [STRUCT] L_Tri_Pet_exp1_54              n= 54 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.673s
+  [STRUCT] st_nonham0_46                  n= 46 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.694s
+  [STRUCT] C_16^2                         n= 16 atom=True  | EX=True  | UNIF=False | p_min=[0.12500, 0.12500] t=0.743s
+  [STRUCT] L_Pet_9Tri_1K33v_48_variant    n= 48 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.785s
+  [STRUCT] nonham30_46                    n= 46 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.832s
+  [STRUCT] M68_Splice_NonHam46            n= 56 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.946s
+  [STRUCT] DoublePG23_8cut_52             n= 52 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=0.869s
+  [STRUCT] DoublePG23_6cut_52             n= 52 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=1.018s
+  [STRUCT] C_18^2                         n= 18 atom=True  | EX=True  | UNIF=False | p_min=[0.11111, 0.11111] t=1.1s
+  [STRUCT] M68_Splice_StNonHam46          n= 56 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=1.128s
+  [STRUCT] LTP45_K33x1                    n= 48 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=1.179s
+  [STRUCT] C_20^2                         n= 20 atom=True  | EX=True  | UNIF=False | p_min=[0.10000, 0.10000] t=1.279s
+  [STRUCT] LTP45_K33x3                    n= 54 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=1.545s
+  [STRUCT] C_24^2                         n= 24 atom=True  | EX=True  | UNIF=False | p_min=[0.08333, 0.08333] t=2.474s
+  [STRUCT] NonHam46_K33x4                 n= 58 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=2.489s
+  [STRUCT] L_Tri_FlowerJ5_90              n= 90 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=2.674s
+  [STRUCT] LTP45_K33x5                    n= 60 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=2.979s
+  [STRUCT] Glue6_2xStNonHam46_86          n= 86 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=3.143s
+  [STRUCT] Glue6_2xNonHam46_86            n= 86 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=3.541s
+  [STRUCT] Glue6_2xLTP_84                 n= 84 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=3.719s
+  [STRUCT] C_30^2                         n= 30 atom=True  | EX=True  | UNIF=False | p_min=[0.06667, 0.06667] t=4.505s
+  [STRUCT] L_Tri_Coxeter28_126            n=126 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=5.781s
+  [STRUCT] NonHam46_K33x10                n= 76 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=5.925s
+  [STRUCT] L_Tri_G28_nontrace_126         n=126 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=6.249s
+  [STRUCT] M68_PetersenPM_140             n=140 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=7.284s
+  [STRUCT] Planar3VC_NonHam_150           n=150 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=9.332s
+  [STRUCT] L_Tri_K4_4Pet_162              n=162 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=12.355s
+  [STRUCT] Glue6_2xNHPole51_96            n= 96 atom=True  | EX=True  | UNIF=True  | p_min=[0.25000, 0.25000] t=21.928s
+  [STRUCT] C_40^2                         n= 40 atom=True  | EX=True  | UNIF=False | p_min=[0.05000, 0.05000] t=22.529s
+  [LARGE ] L_Tri_Tutte48_planar_216       n=216 | EX=True rounds=1 cuts=0 t=0.023s
+RANDOM EVEN ATOMS (n=16..40): total=100 | EX_PASS=100/100 | UNIF_PASS=100/100 | UNIF_FAILS=[]
+  [ODD   ] LTP_45                       n= 45 | passed_v0=45/45 fails=[] t=0.24s
+  [ODD   ] nhpole0_51                   n= 51 | passed_v0=51/51 fails=[] t=0.64s
+  [ODD   ] L_Tri_Blanusa1_81            n= 81 | passed_v0=15/15 fails=[] t=0.12s
+  [ODD   ] L_Tri_Blanusa2_81            n= 81 | passed_v0=15/15 fails=[] t=0.17s
+  [ODD   ] L_Tri_Loupekine1_99          n= 99 | passed_v0=15/15 fails=[] t=0.2s
+  [ODD   ] L_Tri_K33_3Pet_135           n=135 | passed_v0=15/15 fails=[] t=0.26s
+  [ODD   ] L_Tri_Tutte46_planar_207     n=207 | passed_v0=15/15 fails=[] t=0.41s
+  [ODD   ] L_Tri_Szekeres50_225         n=225 | passed_v0=15/15 fails=[] t=0.46s
+  [ODD   ] Glue6_LTP_NonHam46_85        n= 85 | passed_v0=15/15 fails=[] t=0.22s
+  [ODD   ] LTP45_K33x10                 n= 75 | passed_v0=15/15 fails=[] t=0.31s
+  [ODD   ] NonHam46_K33x1               n= 49 | passed_v0=49/49 fails=[] t=0.36s
+  [ODD   ] M68_Splice_LTP45             n= 57 | passed_v0=15/15 fails=[] t=0.14s
+  [ODD   ] L(Petersen)                  n= 15 | passed_v0=15/15 fails=[] t=0.09s
+  [ODD   ] L(Blanusa1)                  n= 27 | passed_v0=27/27 fails=[] t=0.18s
+  [ODD   ] L(Blanusa2)                  n= 27 | passed_v0=27/27 fails=[] t=0.18s
+  [ODD   ] L(Loupekine1)                n= 33 | passed_v0=33/33 fails=[] t=0.21s
+  [ODD   ] L(K33_3Pet_30)               n= 45 | passed_v0=45/45 fails=[] t=0.29s
+  [ODD   ] L(Tutte46_planar)            n= 69 | passed_v0=15/15 fails=[] t=0.14s
+  [ODD   ] L(Szekeres50_5fold)          n= 75 | passed_v0=15/15 fails=[] t=0.16s
+  [ODD   ] L(Heawood)                   n= 21 | passed_v0=21/21 fails=[] t=0.14s
+  [ODD   ] L(Pappus)                    n= 27 | passed_v0=27/27 fails=[] t=0.18s
+  [ODD   ] L(TutteCoxeter)              n= 45 | passed_v0=45/45 fails=[] t=0.25s
+  [ODD   ] Robertson19                  n= 19 | passed_v0=19/19 fails=[] t=0.11s
+  [ODD   ] Planar3VC_Cuboct2_21         n= 21 | passed_v0=21/21 fails=[] t=0.15s
+  [ODD   ] C_5^2_odd                    n=  5 | passed_v0=5/5 fails=[] t=0.02s
+  [ODD   ] C_7^2_odd                    n=  7 | passed_v0=7/7 fails=[] t=0.05s
+  [ODD   ] C_9^2_odd                    n=  9 | passed_v0=9/9 fails=[] t=0.09s
+  [ODD   ] C_11^2_odd                   n= 11 | passed_v0=11/11 fails=[] t=0.08s
+  [ODD   ] C_13^2_odd                   n= 13 | passed_v0=13/13 fails=[] t=0.13s
+  [ODD   ] C_15^2_odd                   n= 15 | passed_v0=15/15 fails=[] t=0.2s
+  [ODD   ] C_19^2_odd                   n= 19 | passed_v0=19/19 fails=[] t=0.48s
+  [ODD   ] C_25^2_odd                   n= 25 | passed_v0=25/25 fails=[] t=1.48s
+  [ODD   ] C_31^2_odd                   n= 31 | passed_v0=31/31 fails=[] t=5.36s
+=== GATE 1 ADVERSARIAL DONE IN 29.5s ===

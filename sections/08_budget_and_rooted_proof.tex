@@ -1,0 +1,325 @@
+\section{The partition inequalities}\label{sec:budget}
+
+For a block partition as in Section~\ref{sec:deletions}, multiply the
+desired slack by $1+a$ and write
+\begin{equation}\label{eq:sigma}
+ \Sigma=(1+a)\bigl(wm-L_{A_B}(P)\bigr)
+       =(1+a)wm-L_{U'_B}(P)-a\ell_P(F_B).
+\end{equation}
+The coefficient $a=7/25$ charges $2a=14/25$ per factor group, with
+one group free. In a child we shall use this freedom for the entire
+group containing the cap.
+
+\subsection{The terms of the inequality}
+
+Let $I$ be the expected number of isolated vertices of the projected
+$U_B$. For each marked pentagon, hexagon and petal group assign a
+bonus $1/8,1/16,1/8$, respectively, and let $b_P$ be their sum.
+By fairness, uniform projection and Lemma~\ref{lem:simultaneous},
+\begin{align*}
+ L_{U_B}(P)
+ &=m/2+2(C(J)+I-1)\\
+ &\le 3m/4-p/4+h/4-3/4+2I-b_P,\\
+ \ell_P(F_B)&=\tfrac12\sum_v f_v+2(q-1).
+\end{align*}
+At a vertex of degree $d$ there are at most $\lfloor d/3\rfloor$
+components after deleting it, since each requires at least three
+incidences. Thus its isolation probability is at most
+$2^{\lfloor d/3\rfloor-d}$. Put
+\[
+ K=(1+a)w-\tfrac34=\tfrac{349}{900},\qquad
+ \beta(d,r)=K\tfrac d2+\tfrac14-2^{1+\lfloor d/3\rfloor-d}
+             -\tfrac14\one_{\{f=0\}}-a\tfrac f2,\quad f=d-r.
+\]
+In particular
+\begin{equation}\label{eq:credits}
+ \gamma=\beta(3,1)=\tfrac32 K-\tfrac14-a=\tfrac{31}{600},
+ \qquad \beta_4=\beta(4,0)=2K-2a=\tfrac{97}{450}.
+\end{equation}
+For each group $R$ let $g(R)$ be the sum of its vertex terms $\beta$,
+its actual bonus, and the expected gains on its nonempty trails,
+including any inherited switch. For definiteness take gains in a fixed
+order of toggles. Lemma~\ref{lem:trail} gives lower bounds independent
+of the order. Using $\sum_v d_v=2m$ in \eqref{eq:sigma} gives
+\begin{equation}\label{eq:ledger}
+ \Sigma\ge \tfrac34+2a+\sum_R\bigl(g(R)-2a\bigr).
+\end{equation}
+
+\begin{proposition}[Groups with local decisions]\label{prop:groups}
+Suppose $p\ge3$ and $q\ge2$. Every group avoiding the part of $o$
+satisfies $g(R)\ge 14/25$. In the root block the group containing
+that part satisfies $g(R)+b\ge14/25$ for some $0\le b\le1/8$.
+In a child we reserve the whole group containing the singleton cap
+for the rooted estimate.
+\end{proposition}
+
+\begin{proof}
+All visible decisions in the groups being estimated are local. In the
+root block alone allow the unmarked group of $o$ the bonus it would
+have received if marked. This fictitious bonus is at most $1/8$.
+
+\smallskip
+\noindent\emph{Pure groups.}
+Let $B_k$ denote the sum of the applicable bonus and the lower bound
+on expected gain. The estimates preceding Lemma~\ref{lem:local-loss}
+give the following entries. For the last row use $k=11$ as a lower
+bound on the number of lights.
+\begin{equation}\label{eq:pure-table}
+\begin{array}{l|l|c}
+ \text{circuit}&B_k& k\gamma+B_k\ \text{at least}\\ \hline
+ 5&1/8+3(3/50)&169/300\\
+ 6&1/16+4(47/1000)&1121/2000\\
+ 7,\ j=0&5/25&337/600\\
+ 7,\ j=1&5(1/40+1/64)&2711/4800\\
+ 8&6/40&169/300\\
+ 9&7(7/500)&563/1000\\
+ 10,\ \text{connected}&8(3/500)&847/1500\\
+ 10,\ \text{disconnected}&8(3/512)=6(4/512)&541/960\\
+ k\ge11&0&341/600
+\end{array}
+\end{equation}
+For instance the hexagon earns $6(31/600)$ at its vertices. Its
+reduction saves $1/8-3/32=1/32$ in the component bound, hence $1/16$
+in \eqref{eq:ledger}. A singleton leaves four isolates and one present
+edge, so \eqref{eq:trail} gives $8-6+2=4$ on a trigger of total mass
+$47/1000$. The resulting excess over $14/25$ is $1/2000$.
+
+\smallskip
+\noindent\emph{Heavy vertices.}
+If $f=0$ the group is a single vertex of degree at least five. It has
+no visible switch and earns at least $5K/2-1/8=38/45$, since the
+isolation subtraction is at most $1/8$ for $d\ge5$.
+Otherwise all factor degrees in the group are positive. If it contains
+$z$ lights, the number of nonfactor incidences satisfies
+\[
+ z+\sum_{\text{heavy }v\in R} r_v\ge5.
+\]
+Internal nonfactor edges only increase the left side. Reserve $\gamma$
+per such incidence, leaving a requirement
+$D=2a-5\gamma=181/600$. A heavy vertex retains at least
+\[
+ H(d,r)=\beta(d,r)-\lambda f/2-\gamma r
+\]
+after charging the maximum local loss. For $d\ge5$,
+\begin{equation}\label{eq:large-heavy}
+ H(d,r)\ge\tfrac18+(K-a-\lambda)\tfrac d2+
+                       \bigl((a+\lambda)/2-\gamma\bigr)r .
+\end{equation}
+The coefficients of $d/2$ and $r$ are $601/9000$ and $653/6000$.
+Since $f$ is even, odd $d$ requires $r\ge1$. The full residual
+calculation reduces to
+\begin{equation}\label{eq:residuals}
+\begin{array}{ll|l|c}
+ d&f&\text{expression or lower bound}&H\ \text{at least}\\ \hline
+ 4&4&\beta_4-2\lambda &601/4500\\
+ 4&2&\beta_4+a-\lambda-2\gamma &3161/9000\\
+ d\ge5\ \text{odd}&f>0&1/8+(5/2)(601/9000)+653/6000&3607/9000\\
+ d\ge6\ \text{even}&f>0&1/8+3(601/9000)&122/375
+\end{array}
+\end{equation}
+Every entry is positive and all but the first exceed $D$. In applying
+Lemma~\ref{lem:local-loss} here, a trail confined to lights would itself
+be an entire pure group. Thus each visible trail in a heavy group has
+a heavy visit.
+
+\smallskip
+\noindent\emph{Only vertices of type $d=f=4$ among the heavy vertices.}
+Let their number be $\nu$. Now $z\ge5$. If $\nu\ge3$, the residual is
+at least $3H(4,0)=601/1500>D$. With $\nu=2$ and $z\ge6$ the total
+is at least $6\gamma+2H(4,0)=2597/4500>14/25$.
+
+For $\nu=2,z=5$ the excess before switch losses is
+\[
+ 5\gamma+2\beta_4-2a=\frac{1241-1008}{1800}=\frac{233}{1800}.
+\]
+Distribute the four heavy visits among the visible trails, including
+those with no switch. Every one of the five lights lies on these trails.
+A trail with one heavy visit costs nothing by Lemma~\ref{lem:returns}.
+The following list exhausts the possibilities.
+\begin{itemize}
+\item For $4$ visits on one trail, $t=5$ and $\ell=9$.
+The original circuit may be longer. If switched, $k\in\{9,10\}$.
+An empty pattern gains at least one, a singleton loses at most one
+and a pair at most three. The singleton masses are at most $7/500$
+for nine, $3/500$ for a connected ten and $2/512$ for the disconnected
+singleton rule. The alternative pair rule costs at most $12/512$,
+which thus bounds the loss in every case.
+\item For $3+1$ and $2+1+1$ the losses are at most $3\lambda$ and
+$2\lambda$, respectively.
+\item For $2+2$ one trail has $t\ge3$. On this trail uniform singleton
+positions cost nothing by \eqref{eq:uniform-gain}. In the restricted
+rows a singleton costs at most one and has total mass at most $1/40$.
+An empty pattern gains, and the alternative pair rule costs at most
+$12/512<1/40$. Both trails together cost at most
+$1/40+2\lambda=107/1000$.
+\item For $1+1+1+1$ the loss is zero.
+\end{itemize}
+The largest bound is $123/1000<233/1800$.
+
+Finally, when $\nu=1$ Lemma~\ref{lem:returns} gives nonnegative gain.
+For $z\ge7$ the credit is at least $7\gamma+\beta_4=1039/1800$.
+For $z=6,5$ it is at least $z\gamma+\beta_4+1/8$, respectively
+$1171/1800$ and $1078/1800$. Both exceed $1008/1800$. In the
+five-light case the deficit without the petal bonus would be
+$155/1800$. This completes the proof.
+\end{proof}
+
+\subsection{The root block}\label{subsec:root-block}
+
+\begin{lemma}[Root slack]\label{lem:root-slack}
+For every connected partition of the root block,
+$w|\delta P|-L_{A_B}(P)\ge0$. For $p\ge3$ this slack is at least
+$125/256$.
+\end{lemma}
+
+\begin{proof}
+For $p\ge3,\ q\ge2$ Proposition~\ref{prop:groups} in
+\eqref{eq:ledger} gives $\Sigma\ge3/4+2a-1/8>0$, after removing
+the one possible fictitious bonus. For $p\ge3,\ q=1$ the sole debit
+cancels $2a$. A pure group then consists of all the singleton vertices
+and the factor is Hamiltonian, so it initiates no switch. In a heavy
+group no vertex has factor degree zero. The positive residuals
+\eqref{eq:residuals} and Lemma~\ref{lem:local-loss} suffice without
+the return estimates or the five-exit condition. Thus $\Sigma\ge3/4$.
+In both cases $\Sigma\ge3/4\ge5/8$, so the unscaled slack is at least
+$(5/8)/(32/25)=125/256$.
+
+For $p=2$ and $m=3$ the projection of any even set is empty or a
+two-edge circuit. Both have cost $2\le3w$. For $p=2$ and $m\ge4$
+both vertices are heavy. If the factor crosses, $q=1$ and the preceding
+positive-degree estimate applies with no light visits. If it misses,
+$m\ge5$ and both vertices have $f=0$. Each earns at least $38/45$,
+and no switch is visible. For $p=1$ the cost is zero. These cases
+establish the root hypothesis of Lemma~\ref{lem:gluing}.
+\end{proof}
+
+\subsection{The group containing the cap}\label{subsec:cap-group}
+
+In a child block take $p\ge3$ with $\{u\}\in P$, and let $\Gamma$
+be the group containing $u$. The other groups, if any, pay their full
+debits by Proposition~\ref{prop:groups}. The term $2a$ in
+\eqref{eq:ledger} cancels the debit of $\Gamma$, also when $q=1$.
+Since $(1+a)(3w-2)=64/75$, the remaining requirement is just
+\begin{equation}\label{eq:child-target}
+ g(\Gamma)\ge \frac{64}{75}-\frac34=\frac{31}{300}=2\gamma .
+\end{equation}
+
+\smallskip
+\noindent\emph{Why the group is reserved.}
+Take a $K_4$ root with a square factor and a Petersen child with its
+two pentagons as factor. Delete a vertex of the square and a vertex of
+the outer pentagon, and match the three exposed neighbors on each side,
+pairing the unused incidences; see Figure~\ref{fig:ownership-petersen}(b).
+The Petersen graph consists of pentagons
+on the same five indices in steps one and two, joined by corresponding
+spokes. It has no triangle or square, since a square using spokes would
+require an adjacent pair in both orders. A smaller shore has at most
+five vertices. A forest on $v$ vertices with $b$ components has boundary
+$v+2b$, and a cyclic smaller shore is a chordless pentagon with five
+exits. Thus the Petersen graph is $3$-edge-connected, every three-edge
+cut isolates a vertex and every four-edge cut has a two-vertex shore. Both factors meet the required cuts and
+admit no square merge. The joined graph is simple and cubic. Each
+punctured block is bridgeless, since a bridge would need at least two
+of the three attachments on each side. A cut splitting both interiors
+therefore costs at least four, and any other cut lifts to a block or is
+the join itself.
+
+At the child's singleton partition we have $q=2$ and $\Gamma$ is the
+outer pentagon. The top of its global circuit is Hamiltonian, so it
+never switches. Even granting the largest fictitious bonus would give
+only
+\[
+ 5\gamma+1/8=23/60<14/25.
+\]
+Its actual vertex credit alone suffices for \eqref{eq:child-target}.
+
+\begin{lemma}[Inherited switch]\label{lem:inherited}
+Suppose the projection of $D_u$ has $t$ light visits including $u$
+and $s$ heavy visits. Conditional on its trigger above the block and
+on any original trace at $u$ of positive conditional probability, the
+expected increase of $\ell_P$ from this toggle is at most
+$t/2+s-1/2$.
+\end{lemma}
+
+\begin{proof}
+Both factor edges at $u$ survive, so $t\ge1$ and $\ell=t+s\ge2$.
+Use Lemma~\ref{lem:trace}. For a light vertex $v\ne u$ of this trail,
+$B-\{u,v\}$ is connected. Every parity-compatible choice at $v$ with
+the given trace has equally many completions there. Indeed the sum of
+the remaining parity demands is even, and tree routing suffices. If
+$uv$ is absent from the graph there are four choices, one isolating
+$v$. If $uv$ exists and has bit zero there are two choices, one
+isolating $v$. If its bit is one, isolation is impossible. All these
+statements concern the original bits, as allowed by Lemma~\ref{lem:trail}.
+
+For nonzero trace, two edges are present at $u$, at least one of them
+on $D_u$. Thus $i>0$ and $Z<\ell$. At most two other lights have a
+selected edge to $u$, so $\E Z\ge\max(0,t-3)/4$. The expected
+increase is at most
+\[
+ t+s-2-\tfrac12\max(0,t-3)\le t/2+s-1/2.
+\]
+
+For zero trace and $s>0$, $u$ is isolated and
+$\E Z\ge1+(t-1)/4$. The all-isolated penalty is absent. Dropping
+the favorable term for $i>0$ bounds the increase by $t/2+s-3/2$.
+
+For zero trace and $s=0$ the trail is a whole circuit. Its length
+$t$ is at least five if $q\ge2$, and at least four if $q=1$ since
+then the circuit spans the block. Its two distinct neighbors of $u$
+each have isolation probability $1/2$. Hence
+$\E Z\ge2+(t-3)/4$. Here $Z=\ell$ exactly when $i=0$ by parity,
+and this event implies isolation of one specified neighbor. Its
+probability is at most $1/2$. The two indicator terms in the increase
+therefore contribute $4\Pr(i=0)-2\le0$ in expectation. The increase
+is at most $t-4-(t-3)/2=t/2-5/2$ in expectation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The bound $t/2+s-1/2$ of Lemma~\ref{lem:inherited} is nonnegative. Averaging over the incoming
+trace and using the trigger probability at most $3/50$ gives a charge
+of at most
+\begin{equation}\label{eq:cap-charge}
+ (3/100)t+(3/50)s-3/100.
+\end{equation}
+This also bounds the charge if the trigger is impossible.
+
+If $\Gamma$ is pure, it is one circuit of length $k\ge4$.
+Its credit is at least
+\[
+ k(\gamma-3/100)+3/100=k(13/600)+3/100
+ \ge7/60>31/300.
+\]
+In particular the possible Hamiltonian $K_4$ child is included. As a
+direct check at its singleton partition, $C(K_4)=7/8$ and the expected
+number of isolates is one. Thus $L_{U_B}=19/4$ and $\ell_P(F_B)=4$.
+Before the inherited toggle the scaled slack is
+$512/75-19/4-28/25=287/300$. The charge $9/100$ leaves
+$13/15>64/75$.
+
+If $\Gamma$ has a heavy vertex, each light retains at least $13/600$.
+Every heavy vertex in it has positive factor degree. A local heavy
+visit costs at most $41/1000<3/50$ and an inherited visit at most
+$3/50$, so the retained amount is at least $\beta(d,r)-3f/100$.
+The three bounds are
+\[
+ \begin{array}{l|l}
+ d=f=4 & \beta_4-12/100=43/450\\
+ d=4,\ f=2 & \beta_4+a-6/100=98/225\\
+ d\ge5 & 1/8+(K-a-3/50)(5/2)=11/45 .
+ \end{array}
+\]
+The last uses $f\le d$ and a positive coefficient of $d$. One heavy
+vertex together with the cap light $u$ and the refund in
+\eqref{eq:cap-charge} already gives
+$43/450+13/600+3/100=53/360>31/300$.
+Thus \eqref{eq:child-target} holds for every required child partition.
+A single inner part needs no estimate by Lemma~\ref{lem:cap}.
+
+The set in \eqref{eq:mixture} is even and satisfies
+\eqref{eq:base-marginal}. Lemma~\ref{lem:root-slack} and the child inequality
+now give both hypotheses of Lemma~\ref{lem:gluing}. We obtain a single
+law of connected spanning even multisets on $G$ with
+$W_e\in\{0,1,2\}$ and $\E W_e\le8/9$ for every edge.
+Appendix~\ref{app:slack} gives an explicit sampling algorithm.
+\end{proof}

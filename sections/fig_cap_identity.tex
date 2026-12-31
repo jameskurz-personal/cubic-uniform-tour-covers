@@ -1,0 +1,42 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  x=.079\linewidth,y=.94cm,line cap=round,line join=round,font=\small,
+  on/.style={draw=teal!68!black,line width=1.35pt},
+  off/.style={draw=black!55,dash pattern=on 2pt off 2pt,line width=.55pt}]
+  \foreach \offset/\case in {0/0,6.1/1}{
+    \begin{scope}[shift={(\offset,0)}]
+      \fill[black!5,rounded corners=5pt] (-2.46,-.38) rectangle (2.46,1.43);
+      \coordinate (u) at (0,2.56);
+      \coordinate (x) at (-1.86,0);
+      \coordinate (y) at (1.86,0);
+      \coordinate (z) at (0,.91);
+      \draw[off] (u)--(z);
+      \ifnum\case=0
+        \node at (0,3.38) {(a) \enspace Isolated cap};
+        \draw[off] (x)--(u)--(y);
+        \draw[on] (x)--(y);
+        \node at (0,-.88) {$b^+=b,\quad \kappa^+=K+1$};
+      \else
+        \node at (0,3.38) {(b) \enspace Cap of degree two};
+        \draw[on] (x)--(u)--(y);
+        \draw[off] (x)--(y);
+        \node at (0,-.88) {$b^+=b+2,\quad \kappa^+=K$};
+      \fi
+      \draw[on] (x)--(z)--(y);
+      \foreach \v in {x,y,z} \fill (\v) circle (2.1pt);
+      \draw[fill=white,line width=.85pt] (u) circle (3pt);
+      \node[right=3pt] at (u) {$u$};
+    \end{scope}
+  }
+  \draw[black!25] (3.05,-1.07)--(3.05,3.54);
+  \node at (3.05,-1.64)
+    {$\ell_{P^+}(A)=b^++2(\kappa^+-1)=b+2K=\ell_{\rm in}(A)+2$};
+\end{tikzpicture}
+\caption{The cap identity. Shading encloses the inner parts. Solid edges
+belong to the projected even set. Dashed edges are absent. Inside, $b$
+counts selected crossing edges and $K$ counts components including isolates.
+A superscript $+$ includes the cap. In (b) deleting $u$ opens an Euler
+circuit into a trail, which may have length zero after contraction.}
+\label{fig:cap-identity}
+\end{figure}

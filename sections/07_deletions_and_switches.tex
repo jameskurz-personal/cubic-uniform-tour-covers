@@ -1,0 +1,455 @@
+\section{Simultaneous deletions and switch estimates}\label{sec:deletions}
+
+\subsection{The projected factor}
+
+Fix a block $B$ and a partition $P$ into $p\ge2$ connected parts. Let
+$J$ be the quotient, with $m$ edges. It is $3$-edge-connected by cut
+lifting. A \emph{group} is a component of the projection of $F_B$,
+isolated vertices included. Write $q$ for the number of groups and $Q$
+for the graph obtained by contracting them in $J$. Every union of groups
+lifts to a union of whole factor circuits, including circuits hidden
+within parts. Hence if $q\ge2$, every nonempty proper set in $Q$ has
+at least five exits.
+
+At a vertex of $J$ let $d$ be its degree, $f$ its projected factor degree,
+and $r=d-f$. Call the vertex \emph{light} if $d=3$ and \emph{heavy}
+otherwise. A light vertex has $f=2$, since the factor meets the cut and
+$f$ is even. For $p\ge3$ all light vertices are singleton parts.
+Let $h$ count the vertices with $f=0$. A group consisting only of light
+vertices is \emph{pure}. When $p\ge3$ it is a whole original factor
+circuit.
+
+\subsection{The groups to be reduced}
+
+For $q\ge2$ call a group with exactly one heavy vertex $X$, with $d=f=4$,
+and $z\in\{5,6\}$ light vertices a \emph{petal group}. The projected
+factor consists there of two returns from $X$ to $X$ along disjoint
+runs of light vertices. Indeed the lights have factor degree two and
+a separate circuit would be another group. No return has length one
+since loops were discarded. A return through a single light vertex
+$v$ would give
+\[
+ d(X\cup\{v\})=4+3-4=3
+\]
+in the block, identifying parts with their vertex sets. The complement
+contains another group with at least five exits, so the cut would be
+proper. The same argument rules out a one-light return through any
+degree-four part when $q\ge2$. The two run sizes in a petal group are
+therefore
+\[
+ (t_1,t_2)=(2,3),\ (2,4),\ \text{or }(3,3).
+\]
+An internal nonfactor edge would consume two of the $z$ remaining
+incidences and leave at most four exits. Thus there is one exit at
+each light vertex. The same count shows that a pure pentagon or
+hexagon is chordless.
+
+When $q\ge2$, mark every pure pentagon, pure hexagon and petal group
+except the group containing the part of $o$. This permits one mark
+when $q=2$. For $q=1$ mark nothing. Let $n_5,n_6,n_P$ count the three
+kinds of marks, respectively. Recall that $C(J)$ counts in expectation
+only the components containing an edge of a uniform even set.
+
+\begin{lemma}[Simultaneous reductions]\label{lem:simultaneous}
+With this marking, for $p\ge2$,
+\begin{equation}\label{eq:deletion-count}
+ C(J)\le \frac34+\frac{2m-2p+2h-2}{16}
+              -\frac{n_5}{16}-\frac{n_6}{32}-\frac{n_P}{16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first expand $J$ to a cubic graph $B^*$ without changing the edges
+between groups. We then delete one edge in each marked group, suppress
+its ends, and bound the loss in the expected component count.
+
+\medskip
+\noindent\emph{Cubic expansion.}
+A port is a labeled incidence at the vertex being expanded. Replace a
+vertex of factor degree zero by a $d$-circuit, one port at each vertex.
+If deletion of the old vertex leaves several components, list one port
+towards each around the circuit, then a second port towards each in the
+same order, then the rest. Each component supplies at least three ports.
+A cut of size at most two splitting the circuit would have exactly two
+circuit crossings and no others. A proper interval of ports would then
+be a union of whole exterior components. This is impossible for connected
+exterior, and otherwise the two chosen pairs of ports for any two components
+interlace. Cuts keeping the circuit intact lift.
+
+At a vertex of positive factor degree and degree $d\ge4$, distinguish
+two ports joined outside the vertex within the group. Use two edges of
+a simple circuit in the projected even factor, allowing a circuit of
+length two. Such a return lifts through any previously expanded
+vertices. Split off the first distinguished port and one partner other
+than the second distinguished port onto a new cubic vertex joined by a
+link to the remainder. At least two partners are available.
+
+If the exterior is disconnected, take the partner towards a different
+component from the distinguished ports. Both these components then have
+ports on both copies, since each supplied at least three. Separating
+the copies costs the link and at least one further crossing in or to
+each of those components. If the exterior is connected, a cut of size
+at most two separating the copies must split the exterior. Otherwise
+at least two ports cross in addition to the link. The split would use
+one exterior bridge separating precisely the two chosen ports from all
+others. At most one partner can cause this failure. Indeed two different
+choices give crossing bipartitions of the ports, with a port outside
+the three involved since $d\ge4$. Two bridge bipartitions in a connected
+graph cannot cross, as either bridge lies entirely on one side of the
+other. Cuts keeping the copies together lift as before.
+
+Continue on the remainder with the new link as first distinguished port.
+Its degree has decreased by one, and the exterior return extends through
+the new vertex. The result is a tree on $d-2$ vertices with every link
+on the path between the original distinguished ports. The return closes
+this path. Every factor edge also remains on a circuit, by lifting
+through the trees. Thus each expanded group induces a connected
+bridgeless graph, since any further internal edges join vertices already
+connected. The zero-factor circuits have this property as well.
+Leaving light vertices alone gives a $3$-edge-connected cubic graph of
+order
+\begin{equation}\label{eq:expansion-size}
+ N=\sum_{v\in V(J)}(d_v-2)+2h=2m-2p+2h.
+\end{equation}
+
+In a petal group distinguish the ends of one return. Either possible
+partner lies on the other return. Thus the copies $x_1,x_2$ of $X$
+are joined by the link $x_1x_2$ and by two paths with $t_1,t_2$ internal
+light vertices; see Figure~\ref{fig:petal-suppression}. In particular the circuit consisting of the short path
+and the link has length four or five.
+
+\input{sections/fig_petals}
+
+\medskip
+\noindent\emph{Choosing the deletions.}
+For a marked group $x$, $Q-x$ is connected, since two components would
+require ten exits at $x$ and $d_Q(x)\le6$. On a pentagon choose an edge
+uniformly. For a hexagon we first restrict the choice to prevent a
+two-edge cut after another group is treated.
+
+Consider a vertex $y$ with at most one edge to $x$ for which
+$Q-\{x,y\}$ has two components. If a component receives exactly three
+of the six labels from $x$, take that triple. Record those three labels
+against their complement, including any label to $y$ in the complement.
+All such records give the same unordered split. To see this, compare
+components obtained by deleting two different separators in the
+connected graph $Q-x$. If neither component contains the other separator
+they are disjoint, since each has a path to its own separator avoiding
+the other. If just one contains the other separator, the component
+avoiding the first is contained in the other component. If both contain
+the opposite separator, their union covers $Q-x$, since every component
+away from one separator connects to it. Hence the two sets of incidences
+are disjoint, nested or cover all six, and two triples must agree or
+be complementary. For a fixed separator distinct components are disjoint.
+If the two recorded triples are consecutive around the hexagon, forbid
+the two opposite edges between them. Otherwise forbid nothing. Choose
+uniformly among the remaining edges.
+
+In a petal group use the two equiprobable choices shown below. The
+assignments specify how a cut of the suppressed graph is lifted to the
+graph after deletion but before suppression.
+\[
+\begin{array}{c|c|l}
+ \text{short path}&\text{deleted edge}&\text{assignments}\\ \hline
+ x_1abx_2&ab&a\mapsto x_1,\ b\mapsto x_2\\
+         &x_1a&a\mapsto b,\ x_1\mapsto x_2\\ \hline
+ x_1a_1a_2a_3x_2&a_1a_2&a_1\mapsto x_1,\ a_2\mapsto a_3\\
+                 &a_2a_3&a_2\mapsto a_1,\ a_3\mapsto x_2
+\end{array}
+\]
+On an opened pure circuit assign each end to its internal path neighbor.
+Use independent draws for the deletions in different groups, independent
+also of the even sets.
+
+\medskip
+\noindent\emph{Connectivity after suppression.}
+The argument works for any subset of the planned deletions. Call groups
+already treated by deletion and suppression \emph{treated}. Each retains
+a connected interior. An opened pure circuit is a path.
+Each surviving end carries its own exit and that of its suppressed
+neighbor. In the first petal row the
+long path and link form a circuit with one exit per vertex. In each
+other row a circuit remains with one pendant vertex carrying two exits.
+In the second row $x_1$ has disappeared and the long circuit has shortened
+by one. The pendant carries the consecutive labels of $a,b$, of $a_2,a_3$,
+or of $a_1,a_2$, respectively. Its attachment vertex is the only survivor
+without an exit and has three internal incidences. The unique internal
+bridge separates $2$ exits from $z-2$.
+
+In a treated group all surviving edges between distinct groups still
+have their original labels. The assignments lift a cut with no increase
+in size. Even if two
+suppressed ends in different groups shared an exit, the intervening
+chain follows its two surviving ends and crosses exactly when the
+replacement edge crosses.
+
+Suppose there is a cut of size at most two. If no treated group splits,
+restoring the missing edges gives such a cut in $B^*$, a contradiction.
+Each split untreated group costs at least two internal edges by
+bridgelessness, and each split treated group at least one. Only the
+following cases remain.
+
+\smallskip
+\noindent\emph{One split group $x$.}
+The split group must be treated by the preceding paragraph.
+If intact groups occurred on both sides, the sum of the boundaries of
+their two unions in $Q$ would be at least ten, yet at most
+$d_Q(x)+2\le8$, as at most one edge can cross between the unions.
+Thus a portion of $x$ lies alone and pays for every one of its exits.
+At internal cost one it has at least two exits, by the end assignments
+on a path or the pendant split just described. At internal cost two it
+would need no exit. Only a single petal attachment vertex could qualify,
+and that costs three. This already settles $q=2$, since at most one
+group was treated there.
+
+\smallskip
+\noindent\emph{Two split groups $x,y$.}
+Both are treated, each costs one internal crossing, and there are no
+other crossings. In particular $q\ge3$ because the group of $o$ was
+protected. Write $b$ for the number of $xy$ edges in $Q$.
+
+If one side contains no intact group, its two portions match their exits
+to one another. Since
+$2b=d_Q(x)+d_Q(y)-d_Q(\{x,y\})\le12-5$, each has two or three exits.
+Their original light labels are consecutive along factor paths. For
+a pure circuit they are an end segment, and for a petal they are the
+pendant pair or, when $z=5$, the three lights of the long path. The
+other complement at $z=6$ has four exits. For two labels the two factor
+adjacencies and the matching give an alternating square. For three,
+transport the two path adjacencies on either side to the same three
+labels. Two sets of two among the three possible adjacencies intersect.
+Again there is an alternating square. Its four vertices are original
+singletons avoiding $o$, and its two factor edges lie in distinct groups.
+This contradicts Lemma~\ref{lem:squares}.
+
+Suppose instead that the intact groups have nonempty unions $S,T$ on
+the two sides. There are no $ST$ edges. Each component of $Q-\{x,y\}$
+needs five exits and at most twelve are available, so $S,T$ are exactly
+its components. Put $d_x=d_Q(x)$ and $d_y=d_Q(y)$. Then
+$d_Q(S)+d_Q(T)=d_x+d_y-2b\ge10$, whence $b\le1$.
+If $S$ sends $i,i'$ edges to $x,y$, respectively, the cuts of
+$S\cup\{x\}$ and $S\cup\{y\}$ give
+\[
+ i-i'\le d_x-5,\qquad i'-i\le d_y-5.
+\]
+The same inequalities hold for $T$. Each row sum of the two allocations
+is at least five and the column sums are $d_x-b,d_y-b$. Up to
+interchanging sides and equal-degree columns this gives
+\[
+\begin{array}{cc|cc}
+ (d_x,d_y)&b&S&T\\ \hline
+ (5,5)&0&\multicolumn{2}{c}{\text{equal entries cannot sum to five}}\\
+ (5,6)&0&(2,3)&(3,3)\\
+ (6,6)&0&(2,3)&(4,3)\\
+ (6,6)&0&(3,3)&(3,3)\\
+ (6,6)&1&(2,3)&(3,2)
+\end{array}
+\]
+Thus one degree-six group divides its exits three and three. In the
+last row the link $xy$ lies wholly on one side, raising a two there
+to three. For the column increased from two to three, the recorded triple
+comes from the component on the side opposite the surviving $xy$ edge.
+In every earlier feasible row a component supplies the triple directly.
+A six-exit petal can split only two against four at cost one. Thus the
+group is a hexagon. Its portions are end segments of the opened path,
+so the deleted edge lay between the two consecutive triples, contrary
+to its exclusion.
+
+This proves $3$-edge-connectivity at every stage. Each group retains
+a vertex. The graphs have order at least two and a loop at a cubic
+vertex would leave only one exit. They are therefore loopless.
+
+\medskip
+\noindent\emph{Loss of nonempty components.}
+Perform the deletions successively. The circuit about to be treated is
+chordless with connected exterior. Indeed the other groups are connected
+and joined according to $Q-x$. For a petal the internal vertices of
+the longer path also remain outside the short circuit, forming a path
+with an exit at every vertex. Suppression elsewhere retains each exit
+and creates no chord on the current circuit.
+
+On a circuit of length $k$ the active exits are consequently uniform
+over the $2^{k-1}$ even subsets, by parity completion on both shores.
+Given all off-circuit bits, the two complementary completions are equally
+likely. For a fixed edge, forcing its absence preserves the exterior
+law, since this event has conditional probability $1/2$. Suppression
+then gives the uniform law on the reduced graph by the degree-two
+bijection, preserving the number of nonempty components. Thus a random
+deletion amounts to choosing the completion avoiding the deleted edge.
+
+With no active exit the conditional mean loss is $1/2$. With two it
+is zero. With four the exterior pairs the ends, so one or two circuits
+use them. If the deletion rule selects one completion with probability
+$\pi$, the loss is at most $|\pi-1/2|$. We now sum these bounds.
+
+\begin{itemize}
+\item On a pentagon the five four-exit choices have completion sizes
+two and three. Each costs at most $1/10$. The mean loss is at most
+$(1/2+5/10)/16=1/16$.
+\item On a hexagon nine four-exit choices have a completion of two
+nonadjacent edges. With all edges eligible their deviations sum to
+$9/6=3/2$. With an opposite pair excluded, one such completion contains
+both excluded edges, four contain one, and four contain neither.
+The sum is $1/2+4\cdot0+4/4=3/2$. The other six four-exit patterns
+give complementary triples. Each triple contains one opposite pair,
+since three consecutive edges give two exits and alternating edges
+give six. Thus each pattern keeps two of the three opposite pairs
+together. By rotation exactly four patterns keep the excluded pair
+together, at cost $1/4$ each. Without exclusions these patterns cost
+zero. Six active exits give alternating completions with equally many
+eligible edges. The mean loss is at most $(1/2+3/2+1)/32=3/32$.
+\item For a four-edge petal circuit the zero pattern costs $(1/2)/8$.
+With four active exits the choices $ab,x_1a$ meet at the active vertex
+$a$ and force opposite completions equally often. For a five-edge
+petal circuit the zero pattern costs $(1/2)/16$. With four active
+exits the choices force opposite completions unless $a_2$ is the unique
+inactive vertex. This one pattern costs at most $(1/2)/16$. Either
+petal rule thus loses at most $1/16$ in expectation.
+\end{itemize}
+
+Apply Lemma~\ref{lem:circuit-count}, namely
+$C(H)\le3/4+(|V(H)|-2)/16$, to the final graph. Each operation saves two vertices, worth $1/8$ in this
+bound. Averaging conditionally on earlier choices and telescoping
+subtracts net amounts $1/16,1/32,1/16$, respectively, from the bound
+at order \eqref{eq:expansion-size}. Finally the expansion contracts
+onto $J$ through connected sets, giving its uniform law. Distinct
+nonempty components downstairs require distinct nonempty components
+upstairs, so $C(J)\le C(B^*)$. This proves \eqref{eq:deletion-count}.
+\end{proof}
+
+\subsection{What a switch saves}\label{subsec:switch-gains}
+
+A local factor circuit projects, after omitting internal steps, to a
+closed trail. A projection of length zero changes nothing. For positive
+length $\ell$ count visits with multiplicity, one between successive
+edges. A light vertex on the trail is visited just once, since it has
+only two factor incidences.
+
+\begin{lemma}[Gain on a trail]\label{lem:trail}
+Suppose $i$ of the $\ell>0$ edges of the trail are present before a
+toggle. Let $Z$ count the once-visited light vertices on it that are
+isolated before the toggle. The decrease in the partition cost is at least
+\begin{equation}\label{eq:trail}
+ 2Z-\ell+2\one_{\{i>0\}}-2\one_{\{Z=\ell\}}.
+\end{equation}
+These bounds may be added over all toggled circuits, with $i,Z$
+evaluated in the original projection.
+\end{lemma}
+
+\begin{proof}
+Removing $i>0$ edges increases the component count by at most $i-1$,
+since the first removed edge belongs to a circuit in the even set.
+At each counted isolate both trail edges are inserted. If some visit
+is uncounted, join each run of counted vertices to its preceding
+uncounted visit, in order. This decreases the component count by one
+for each counted vertex. If all visits are counted, the decrease is
+$\ell-1$. The edge count decreases by $2i-\ell$, giving
+\eqref{eq:trail}. Different trails have disjoint edges, and both factor
+edges at a light vertex belong to the same trail. Its third bit never
+changes. Thus earlier toggles affect neither $i$ nor $Z$ for the next
+trail. The changes telescope in any order.
+\end{proof}
+
+Call a switch \emph{local} if the block being studied is its top.
+All estimates through the end of this section concern local switches.
+For a pure group with $p\ge3$ and $q\ge2$ the whole circuit is visible
+and the top factor is non-Hamiltonian if the circuit is local. For the
+empty, singleton and consecutive-pair triggers the pairs $(Z,i)$ are
+$(k,0),(k-2,1),(k-3,2)$, respectively. Indeed two absent factor bits
+force the third bit to vanish. Thus the gains are at least $k-2,k-2$
+and $k-4$.
+
+Now take a trail with $t$ light visits and $s>0$ heavy visits, so that
+$\ell=t+s$. Let $j'$ be the number of its light vertices touched by
+the selected pattern on the original $k$-circuit. Its gain is at least
+\begin{equation}\label{eq:touched}
+ t-s-2j'+2\one_{\{i>0\}},
+\end{equation}
+since $Z=t-j'$ and $Z<\ell$. In particular an empty pattern or a hidden
+singleton gains at least $t-s$. A visible singleton gains at least
+$t-s-2$, and a consecutive pair at least $t-s-4$, including when one
+or both edges are hidden. A hidden edge cannot touch a light visit,
+as the two factor incidences there are already visible.
+
+\begin{lemma}[Loss per heavy visit]\label{lem:local-loss}
+The expected gain from a local decision on such a trail, counting zero
+when no toggle occurs, is at least $-\lambda s$, where
+$\lambda=41/1000$.
+\end{lemma}
+
+\begin{proof}
+For a singleton uniform over all $k$ positions,
+$\E j'=2t/k$ and $\Pr(i>0)=(t+s)/k$ conditional on this trigger.
+Hence the singleton and empty contributions together are at least
+\begin{equation}\label{eq:uniform-gain}
+ [P_1(1-2/k)+P_0](t-s).
+\end{equation}
+For $\Delta$ restricted positions use $\E j'\le2t/\Delta$
+and drop the last term in \eqref{eq:touched}. This gives
+\[
+ [P_1(1-4/\Delta)+P_0]t-(P_1+P_0)s.
+\]
+The first coefficient is nonnegative for $\Delta\ge4$, and also in
+the chorded seven since $1/64-1/120>0$. For smaller position sets,
+a singleton gains at least $\max(-t,t-4)-s\ge-3s$ and a pair at least
+$\max(-t,t-6)-s\ge-4s$, using $s\ge1$. Here are the resulting upper
+bounds on expected loss divided by $s$.
+\[
+\begin{array}{lc|l}
+ k & j &\text{bound}\\ \hline
+ 5&0&(3/50)(3/5)\\
+ 6&0&(47/1000)(4/6)\\
+ 7&0&(1/25)(5/7)\\
+ 7&1&1/40+1/64\\
+ 8&0,1&1/40\\
+ 9&0,1&7/500\\
+ 9&2&3(7/1000)+7/1000\\
+ 10\ \text{(connected)}&0,1&3/500\\
+ 10\ \text{(connected)}&2&9/500\\
+ 10\ \text{(equal neighbors)}&0&(2\cdot3+1)/512\\
+ 10\ \text{(alternating)}&0&16/512\\
+ k\ge11&&0
+\end{array}
+\]
+Each entry is at most $41/1000$. In particular, at a vertex of factor
+degree $f$ the total charge for local decisions is at most $\lambda f/2$.
+\end{proof}
+
+\begin{lemma}[Returns through degree four]\label{lem:returns}
+Suppose $p\ge3$ and $q\ge2$.
+\begin{enumerate}
+\item A local trail making just one heavy visit, at a vertex of degree
+four, has nonnegative expected gain.
+\item In a group whose only heavy vertex has $d=f=4$, the total expected
+gain of local switches is nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion the lights occur consecutively in one run.
+A loop would be discarded and a one-light return was ruled out above,
+so $t\ge2$. The empty gain is at least $t-1$. A singleton gains at
+least $t-3$ if it joins two lights, and at least $t-1$ otherwise.
+For $t=2$ just one position can give $-1$, and any other position gives
+at least one. The only singleton row with one position, $(k,j)=(9,2)$,
+has an equally probable empty trigger.
+
+For the pair rule the selected window comprises three successive
+vertices of a ten-circuit. Touching three, two or at most one light
+gives at least $t-5,t-3,t-1$, respectively. For $t=2$ at most two
+windows contain both lights, since they must use the edge joining
+them. The other two choices each gain at least one. For $t=3$ only
+one window contains three lights and just its two neighbors contain
+exactly two. The four worst gains sum to at least $-2+0+0+2=0$.
+For $t=4$ only two windows contain three lights, giving a sum at least
+$-1-1+1+1=0$. For $t\ge5$ each bound is nonnegative.
+
+For the second assertion there are two heavy visits. If on distinct
+trails, apply the first assertion to each local one. Otherwise the
+one trail takes all $z$ lights, as any light-only trail forms its own
+group. If local, it has $z\ge5$ by the exits. The empty, singleton
+and pair gains are at least $z-2,z-4,z-6$. Only a pair at $z=5$ needs
+attention. The two runs then have sizes two and three. Just one window
+can touch three lights, giving at worst $-1$, and the other three give
+at least one apiece. This proves both assertions.
+\end{proof}

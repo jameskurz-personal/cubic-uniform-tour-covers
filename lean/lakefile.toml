@@ -1,6 +1,6 @@
 name = "cubic_tsp"
 version = "2.0.0"
-defaultTargets = ["CubicTSP", "Challenge", "Audit"]
+defaultTargets = ["CubicTSP", "Challenge", "Audit", "PalomarSolution"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,11 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+roots = ["PalomarChallenge"]
+
+[[lean_lib]]
+name = "PalomarSolution"
+roots = ["PalomarSolution"]

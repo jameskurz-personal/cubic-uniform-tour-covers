@@ -228,7 +228,12 @@ if not skip_lean:
                 warnings.append(msg)
             else:
                 failures.append(msg)
+# Allow PalomarChallenge.lean to contain deliberate `sorry` placeholders required by Palomar's
+# Challenge/Solution Comparator interface; enforce zero `sorry`/`admit`/`native_decide`/custom axiom
+# across PalomarSolution.lean and every library/audit file.
+PALOMAR_CHALLENGE_REL = Path("lean/PalomarChallenge.lean")
 bad_tok_re = re.compile(r"\b(?:sorry|admit|native_decide)\b")
+bad_tok_challenge_re = re.compile(r"\b(?:admit|native_decide)\b")
 custom_ax_re = re.compile(
     r"^\s*(?:(?:private|protected|public|noncomputable|unsafe)\s+)*axiom\s+([A-Za-z_][A-Za-z0-9_'.]*)"
 )
@@ -239,8 +244,9 @@ for rel, p in lean_files:
     if first_nonempty != "module" and not first_nonempty.startswith("module "):
         failures.append(f"[LEAN-MODULE] {rel}: missing leading `module` header (found {first_nonempty!r})")
     cleaned = strip_lean_comments_and_strings(raw)
+    tok_re = bad_tok_challenge_re if rel == PALOMAR_CHALLENGE_REL else bad_tok_re
     for lineno, line in enumerate(cleaned.splitlines(), 1):
-        m = bad_tok_re.search(line)
+        m = tok_re.search(line)
         if m:
             failures.append(f"[LEAN-SORRY] {rel}:{lineno}: forbidden token `{m.group(0)}` in code")
         m_ax = custom_ax_re.search(line)
@@ -294,8 +300,13 @@ if readme_path.is_file():
 else:
     failures.append("[README-MISSING] README.md not found")
 
-# 6. YAML validation for CITATION.cff and palomar/formalization.yaml
-yaml_targets = [root / "CITATION.cff", root / "palomar" / "formalization.yaml", root / ".github" / "workflows" / "ci.yml"]
+# 6. YAML validation for CITATION.cff, formalization.yaml, and CI workflow
+yaml_targets = [
+    root / "CITATION.cff",
+    root / "palomar" / "formalization.yaml",
+    root / "lean" / "formalization.yaml",
+    root / ".github" / "workflows" / "ci.yml",
+]
 for yf in yaml_targets:
     if not yf.is_file():
         failures.append(f"[YAML-MISSING] {yf.relative_to(root)} not found")

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "definition_names": [],
+  "theorem_names": [
+    "PalomarCubicTSP.target_cubic_eight_ninths",
+    "PalomarCubicTSP.target_eight_ninths_metric_tsp",
+    "PalomarCubicTSP.target_strict_slack_metric_tsp",
+    "PalomarCubicTSP.cubic_eleven_eighths",
+    "PalomarCubicTSP.quartic_eleven_eighths"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

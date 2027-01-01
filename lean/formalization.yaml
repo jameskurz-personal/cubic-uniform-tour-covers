@@ -1,0 +1,470 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# Palomar Registry formalization metadata for cubic-uniform-tour-covers v2.0.0.
+# Source DOI: 10.5281/zenodo.25826081 (all versions; v1.0.0: 10.5281/zenodo.25826082); Hexagon Math: 2612.13090.
+version: "v0.4"
+
+project:
+  name: "CubicUniformTourCovers: End-to-End 8/9 and Strict 4/3 - 1/15360 Cubic Tour Covers, 11/8 Baselines, Sharpness, and Block Gluing"
+  description: >-
+    Unified Lean 4.37.0 + Mathlib v4.37.0 formalization (72,511 lines across 36
+    module-headed files in lean/, including the standalone Mathlib-only
+    PalomarChallenge.lean / PalomarSolution.lean Comparator interface and 327
+    audited library declarations) of "Random Even Subgraphs and the Four-Thirds
+    Conjecture for 2/3-Uniform Points" by James Kurz. Includes an unconditional
+    end-to-end kernel-verified proof of Theorem 1.1
+    (PalomarCubicTSP.target_cubic_eight_ninths / Target_CubicUniformTourCoverEightNinths,
+    PalomarCubicTSP.target_eight_ninths_metric_tsp, and
+    PalomarCubicTSP.target_strict_slack_metric_tsp): every nonempty finite
+    loopless 3-edge-connected cubic multigraph admits a bounded-multiplicity
+    tour distribution with exact edge marginal 8/9 (Metric TSP ratio 4/3) and
+    also strict slack 8/9 - 1/23040 (Metric TSP ratio 4/3 - 1/15360, ruling out
+    2/3-uniform points as an asymptotically extremal family for the 4/3
+    conjecture), without bipartiteness or non-crossing 4-cut assumptions. The
+    proof covers the prescribed 2-factor of Section 8 (PrescribedFactor),
+    simultaneous deletions of Lemma 9.1 (GroupCubicExpansion,
+    SimultaneousDeletions), switches of Section 9 (SwitchesAndTrails), budget of
+    Section 10 (BudgetAndRootedProof), and assembly across three-edge cuts
+    (EightNinthsGluing, EightNinthsBridge, EightNinthsMain). Also
+    unconditionally formalizes Lemma 3.2 (Target_CubicC0), the graph-level
+    tour-cover and cost bounds of Theorem 3.1 (PalomarCubicTSP.cubic_eleven_eighths
+    / Target_CubicElevenEighths: expected cost ratio at most 11/8 - 3/(4n) and
+    simultaneous edge load at most 11/12 - 1/(2n) for every 3-edge-connected
+    cubic graph), Lemma 4.5 (quartic_atom_C_bound), the quotient bound in the
+    proof of Theorem 4.1 after Lemma 4.7 (quartic_quotient_C_bound), Theorem 4.1
+    (quartic_atom_uniform_partition_bound), and the graph-level tour-cover and
+    cost bounds of Theorem 1.2 (PalomarCubicTSP.quartic_eleven_eighths /
+    Target_QuarticElevenEighths and quartic_atom_tour_cover_weight_bound:
+    simultaneous edge load at most 11/16 - 5/(16n) and expected cost ratio at
+    most 11/8 - 5/(8n) for every finite simple quartic atom of order n >= 5),
+    plus asymptotic 11/8 sharpness on prisms and squared cycles and the Wu-Peng
+    C_{2k}^2 / C_{10}^2 parity obstruction (UniformSharpness), exact
+    multiplicity-2 unused-edge padding at 8/9 and the even-order lift and
+    odd-order root-slack inequality used in Proposition 1.6
+    (MatchingComplementReduction), Section 7 three-edge-cut block gluing
+    (BlockGluing), four-terminal and all-even-T subcubic parity-coset
+    domination, Potts domination for every nonnegative integer q, merged-root
+    path transfer (Lemma 5.1), the complete exact rational budget ledger over Q,
+    and the real-valued Las Vegas multiplicative-weights simultaneous bound. All
+    5 Palomar Comparator headline theorems and all 327 audited library
+    declarations compile with zero sorry in proofs, zero admit, zero
+    native_decide, and strictly standard axioms [propext, Classical.choice,
+    Quot.sound]. Theorem 1.3, Proposition 1.6 as a statement about metrics, and
+    the running-time bounds are not formalized.
+  authors:
+    - James Kurz
+  responsible_maintainers:
+    - James Kurz
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 90C27
+    - 05C45
+    - 05C70
+    - 68W25
+
+sources:
+  - title: "Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points"
+    authors:
+      - James Kurz
+    id: "10.5281/zenodo.25826081"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25826081"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Preprint by James Kurz (ORCID 0009-0005-1784-7675, Independent Researcher),
+      Zenodo Concept DOI 10.5281/zenodo.25826081 (v1.0.0: 10.5281/zenodo.25826082),
+      Hexagon Math 2612.13090 (https://hexagonmath.org/abs/2612.13090), GitHub
+      https://github.com/jameskurz-personal/cubic-uniform-tour-covers.
+      Unconditionally formalizes Theorem 1.1 (exact 8/9 and strict 8/9 - 1/23040 /
+      Metric TSP ratio 4/3 - 1/15360), Lemma 3.2 (Target_CubicC0), the graph-level
+      tour-cover and cost bounds of Theorems 3.1 and 1.2
+      (Target_CubicElevenEighths and Target_QuarticElevenEighths), Lemma 4.5
+      (quartic_atom_C_bound), Theorem 4.1 (quartic_quotient_C_bound and
+      quartic_atom_uniform_partition_bound), Proposition 1.4 sharpness,
+      Proposition 6.4 parity obstruction, Section 1.1 exact 8/9 padding, the
+      even-order lift and odd-order root-slack inequality used in Proposition 1.6,
+      Section 7 block gluing at 8/9 and 8/9 - 1/23040, parity-coset domination,
+      merged-root path transfer (Lemma 5.1), edge deletion and 3-cut splicing,
+      K_{2,3} gadget excess, Lovasz splitting-off, the exact rational budget
+      ledger, and the Las Vegas MWU simultaneous bound.
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - large-language-models
+      tool_setup: >-
+        Human-directed mathematical formulation and Lean 4.37.0 formalization
+        orchestrated by James Kurz and checked by the Lean 4.37.0 kernel over
+        Mathlib v4.37.0.
+  notes: >-
+    Developed by James Kurz with extensive AI assistance. Every audited Lean
+    declaration depends strictly on standard axioms [propext, Classical.choice,
+    Quot.sound]. The manuscript has not yet undergone external human peer review.
+
+review:
+  status: self-assessed
+  notes: >-
+    Prepared with extensive AI assistance and cross-family adversarial
+    auditing. The manuscript has not undergone external human peer review.
+
+status:
+  scope: >-
+    Unified 72,511-line Lean 4.37.0 formalization across 36 module-headed files
+    (5 standalone Mathlib-only Comparator headline theorems in
+    PalomarChallenge.lean / PalomarSolution.lean bridging to 327 audited library
+    declarations) covering an unconditional end-to-end proof of
+    Theorem 1.1 (Target_CubicUniformTourCoverEightNinths, exact 8/9 and strict
+    8/9 - 1/23040 / 4/3 - 1/15360 Metric TSP ratio, Sections 7-10 and Appendix
+    A.1), unconditional Target_CubicC0 (Lemma 3.2), the graph-level tour-cover
+    and cost bounds of Theorem 3.1 (Target_CubicElevenEighths, 11/8 - 3/(4n)
+    for all 3-edge-connected cubic graphs), Lemma 4.5 (quartic_atom_C_bound),
+    the quotient bound in the proof of Theorem 4.1 after Lemma 4.7
+    (quartic_quotient_C_bound), Theorem 4.1 (quartic_atom_uniform_partition_bound),
+    and the graph-level tour-cover and cost bounds of Theorem 1.2
+    (Target_QuarticElevenEighths, 11/8 - 5/(8n) for all finite simple quartic
+    atoms of order n >= 5), Proposition 1.4 asymptotic sharpness and Proposition
+    6.4 parity obstruction (UniformSharpness), Section 1.1 exact 8/9 padding and
+    the even-order lift and odd-order root-slack inequality used in Proposition
+    1.6 (MatchingComplementReduction), Section 7 three-edge-cut decomposition,
+    tree-cut cap identity, Hahn-Banach Kruskal completion, and block-gluing
+    interface at 8/9 and 8/9 - 1/23040 (BlockGluing), four-terminal and
+    all-even-T subcubic coset domination, Potts moment domination for every
+    nonnegative integer q, merged-root path transfer (Lemma 5.1), small base
+    cases and K_{2,3} excess, edge deletion and 3-cut splicing, Lovasz
+    splitting-off, exact rational budget ledger, and Las Vegas MWU simultaneous
+    bound. Theorem 1.3, Proposition 1.6 as a statement about metrics, and the
+    running-time bounds are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+
+statements:
+  # --- Palomar Comparator Headline Theorems (Mathlib-only Challenge / Solution) ---
+  - name: "PalomarCubicTSP.target_cubic_eight_ninths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (8/9 Uniform Tour Cover on Simple 3-Edge-Connected Cubic Graphs)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite simple 3-edge-connected cubic graph on N >= 4 vertices admits a finitely supported bounded tour law (W_e in {0, 1, 2}) with E[W_e] <= 8/9 simultaneously on every edge."
+  - name: "PalomarCubicTSP.target_eight_ninths_metric_tsp"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (Exact 8/9 Edge Load & 4/3 Metric TSP Ratio)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with exact edge load 8/9 and exact expected cost (4/3) * sum c_e (2/3)."
+  - name: "PalomarCubicTSP.target_strict_slack_metric_tsp"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.1 (Strict Slack 8/9 - 1/23040 & 4/3 - 1/15360 Metric TSP Ratio)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with exact edge load 8/9 - 1/23040 and exact expected cost (4/3 - 1/15360) * sum c_e (2/3)."
+  - name: "PalomarCubicTSP.cubic_eleven_eighths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 3.1 (Cubic 11/8 - 3/(4N) Uniform Tour Cover Baseline)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with E[W_e] <= 11/12 - 1/(2N) simultaneously on every edge."
+  - name: "PalomarCubicTSP.quartic_eleven_eighths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.2 (Quartic-Atom 11/8 - 5/(8N) Uniform Tour Cover)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite quartic atom on N >= 5 vertices (automatically simple) admits a bounded tour law with E[W_e] <= 11/16 - 5/(16N) simultaneously on every edge."
+
+  # --- Unconditional Theorem 1.1 (8/9 & Strict 8/9 - 1/23040 / 4/3 - 1/15360) ---
+  - name: "CubicTSP.Challenge.target_cubic_eight_ninths"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (Unconditional Target_CubicUniformTourCoverEightNinths)"
+    status: proved
+    note: "Unconditional end-to-end resolution of Target_CubicUniformTourCoverEightNinths: every finite simple 3-edge-connected cubic graph admits a bounded tour law with E[W_e] <= 8/9 simultaneously on every edge."
+  - name: "CubicTSP.Challenge.target_eight_ninths_metric_tsp"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (Exact 8/9 Edge Load & 4/3 Metric TSP Ratio)"
+    status: proved
+    note: "Unconditional exact edge load 8/9 and Metric TSP cost ratio 4/3 at every 2/3-uniform subtour point for every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices."
+  - name: "CubicTSP.Challenge.target_strict_slack_metric_tsp"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.1 (Strict Slack 8/9 - 1/23040 & 4/3 - 1/15360 Metric TSP Ratio)"
+    status: proved
+    note: "Unconditional exact edge load 8/9 - 1/23040 and Metric TSP cost ratio 4/3 - 1/15360 at every 2/3-uniform subtour point, ruling out 2/3-uniform points as an asymptotically extremal family for the 4/3 conjecture."
+  - name: "CubicTSP.Challenge.cubic_uniform_tour_cover_eight_ninths"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (Exact 8/9 Uniform Tour Cover, Arbitrary Finite Types)"
+    status: proved
+    note: "Universe-polymorphic exact 8/9 multiplicity-<=2 uniform tour cover for every nonempty finite loopless 3-edge-connected cubic multigraph."
+  - name: "CubicTSP.Challenge.cubic_uniform_tour_cover_strict_slack"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.1 (Exact 8/9 - 1/23040 Uniform Tour Cover, Arbitrary Finite Types)"
+    status: proved
+    note: "Universe-polymorphic exact 8/9 - 1/23040 multiplicity-<=2 uniform tour cover for every nonempty finite loopless 3-edge-connected cubic multigraph."
+  - name: "CubicTSP.Challenge.simultaneous_deletions_bound"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 9.1 (Unconditional Simultaneous-Deletions Bound)"
+    status: proved
+    note: "Unconditionally discharges SimultaneousDeletionHypothesis across all universe levels via SimultaneousDeletions.simultaneous_deletions_bound."
+
+  # --- Unconditional Cubic & Quartic 11/8 Baseline Theorems ---
+  - name: "CubicTSP.Challenge.cubic_C0"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 3.2 (Unconditional Target_CubicC0)"
+    status: proved
+    note: "Unconditional division-free circuit-count bound 16 * sum_{A in C(G)} c_+(A) <= (N + 10) * |C(G)| for every 3-edge-connected cubic multigraph of order N >= 2."
+  - name: "CubicTSP.Challenge.cubic_eleven_eighths"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 3.1 (Unconditional Target_CubicElevenEighths)"
+    status: proved
+    note: "Unconditional simultaneous tour law with multiplicities in {0, 1, 2} and expected edge load <= 11/12 - 1/(2n) (cost ratio <= 11/8 - 3/(4n)) for every 3-edge-connected cubic graph."
+  - name: "CubicTSP.Multigraph.cubic_eleven_eighths_cost_unconditional"
+    file: "lean/CubicTSP/CubicC0Main.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 3.1 (Weighted Cost Ratio)"
+    status: proved
+    note: "Unconditional weighted expected cost ratio <= (11/8 - 3/(4n)) c . x at x = (2/3) 1 for arbitrary finite vertex/edge types."
+  - name: "CubicTSP.Challenge.quartic_eleven_eighths"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.2 (Unconditional Target_QuarticElevenEighths)"
+    status: proved
+    note: "Unconditional simultaneous bounded tour law with multiplicities in {0, 1, 2} and expected edge load <= 11/16 - 5/(16n) (cost ratio <= 11/8 - 5/(8n) against x = 1/2) for every finite simple quartic atom of order n >= 5."
+  - name: "CubicTSP.Multigraph.quartic_eleven_eighths_cost_unconditional"
+    file: "lean/CubicTSP/CosetBridge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.2 (Unconditional Weighted Cost Ratio)"
+    status: proved
+    note: "Unconditional weighted expected cost ratio <= (11/8 - 5/(8n)) c . x at x = (1/2) 1 for every finite quartic atom of order n >= 5."
+  - name: "CubicTSP.Challenge.quartic_atom_C_bound"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 4.5 (Quartic Atom Component Bound)"
+    status: proved
+    note: "Unconditional nonempty component expectation bound C(H) <= n/16 + 11/16 for every finite simple quartic atom H of order n >= 5 (proved in lean/CubicTSP/QuarticAtomC.lean)."
+  - name: "CubicTSP.Challenge.quartic_quotient_C_bound"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proof of Theorem 4.1 after Lemma 4.7 (Quartic Quotient Component Bound)"
+    status: proved
+    note: "Unconditional connected-parts quotient component bound C(H / pi) <= expandOrder(H / pi) / 16 + 11/16 for every simple quartic atom H and partition with >= 3 parts (proved in lean/CubicTSP/QuarticExpansionAndTheorem2.lean)."
+  - name: "CubicTSP.Challenge.quartic_atom_uniform_partition_bound"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 4.1 (Quartic Atom Uniform Partition Bound)"
+    status: proved
+    note: "Unconditional partition expectation bound E_U[kappa(H / pi, proj pi A) - 1] <= (3/32 - 5/(32n)) m_pi for every simple quartic atom H of order n >= 5."
+  - name: "CubicTSP.Challenge.quartic_atom_tour_cover_weight_bound"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.2 (Graph-Level Weight Form)"
+    status: proved
+    note: "Unconditional tour-cover weight bound m_pi / 2 + 2 E_U[kappa - 1] <= (11/8 - 5/(8n)) (m_pi / 2) for every simple quartic atom H of order n >= 5."
+  - name: "CubicTSP.Challenge.lovasz_splitting_off"
+    file: "lean/Challenge.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 4 (Lovasz Splitting-Off Preserving 4-Edge-Cuts)"
+    status: proved
+    note: "Complete splitting-off of a heavy Eulerian vertex preserving 4-edge-connectivity on V \\ {v} (proved in lean/CubicTSP/QuarticExpansionAndTheorem2.lean)."
+  - name: "CubicTSP.Multigraph.satisfiesC0_of_proper_four_cut"
+    file: "lean/CubicTSP/C0FourCut.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 3.2 (Proper 4-Edge-Cut Capping)"
+    status: proved
+    note: "Proper 4-edge-cut capping and 4-active trace pairing bound C(H_1) + C(H_2) - C(H) >= 7/8."
+  - name: "CubicTSP.Multigraph.satisfiesC0_of_short_cycle"
+    file: "lean/CubicTSP/C0ShortCycle.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 3.3 (Short Cycles k in {4..8})"
+    status: proved
+    note: "Edge suppression and pure-kernel divide-and-conquer verification of the short-cycle deletion loss bounds for lengths k = 4, 5, 6, 7, 8."
+  - name: "CubicTSP.Multigraph.satisfiesC0_of_long_girth"
+    file: "lean/CubicTSP/C0LongGirth.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 3.4 (Girth >= 9 Charging)"
+    status: proved
+    note: "Reciprocal-length charging, nonbacktracking walk injection, and exact rational bound 116183/1921920 < 1/16 for girth >= 9."
+  - name: "CubicTSP.Multigraph.joint_tour_law_of_partition_bound"
+    file: "lean/CubicTSP/KruskalCompletion.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 2.6"
+    status: proved
+    note: "Kruskal completion and Hahn-Banach separation reduce simultaneous bounded tour laws to the partition test."
+  - name: "CubicTSP.Multigraph.cap_gluing_identity"
+    file: "lean/CubicTSP/CapGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 7.1"
+    status: proved
+    note: "Samplewise Blackboard Cap Identity for a degree-3 cap vertex."
+  - name: "CubicTSP.Multigraph.exists_cubic_expansion"
+    file: "lean/CubicTSP/CubicExpansion.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 3.3"
+    status: proved
+    note: "3-edge-connectivity-preserving cubic vertex-splitting expansion."
+
+  # --- Sharpness & Parity Obstruction (UniformSharpness) ---
+  - name: "CubicTSP.Sharpness.prism_uniform_tour_sharpness"
+    file: "lean/CubicTSP/UniformSharpness.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 1.4(a) & Section 3.5"
+    status: proved
+    note: "Lower bound 11/12 - 2/(3k) - 2^(-k)/3 on average expected edge load (ratio -> 11/8) for every doubled completion of a uniform even subgraph on prisms C_k □ K_2 (k >= 3)."
+  - name: "CubicTSP.Sharpness.sq_uniform_tour_sharpness"
+    file: "lean/CubicTSP/UniformSharpness.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 1.4(b) & Section 4.4"
+    status: proved
+    note: "Lower bound 11/16 - 1/n on average expected edge load (ratio -> 11/8) for every doubled completion of a uniform even subgraph on squared cycles C_n^2 (n >= 7)."
+  - name: "CubicTSP.Sharpness.no_uniform_quarter_good_pm"
+    file: "lean/CubicTSP/UniformSharpness.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 6.4 (Wu-Peng Parity Obstruction)"
+    status: proved
+    note: "For every k >= 5, no distribution over perfect matchings of C_{2k}^2 with 3-edge-connected complement achieves 1/4 marginals on every edge (some edge has marginal <= 1/k)."
+  - name: "CubicTSP.Sharpness.no_uniform_quarter_good_pm_C10"
+    file: "lean/CubicTSP/UniformSharpness.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 6.4 (Smallest Even Example C_{10}^2)"
+    status: proved
+    note: "Explicit C_{10}^2 corollary showing some edge has marginal <= 1/5 < 1/4 under any distribution on good perfect matchings."
+
+  # --- Exact Multiplicity-2 Padding & Matching-Complement Reduction (MatchingComplementReduction) ---
+  - name: "CubicTSP.Reduction.exact_eight_ninths_padding_mult_le_two"
+    file: "lean/CubicTSP/MatchingComplementReduction.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 1.1 (Exact 8/9 Unused-Edge Padding)"
+    status: proved
+    note: "Pads any tour distribution with multiplicities in {0, 1, 2} and E[W_e] <= 8/9 to exact equality E[W'_e] = 8/9 on every edge while keeping all multiplicities in {0, 1, 2}."
+  - name: "CubicTSP.Reduction.even_atom_good_matching_gives_four_thirds_atom"
+    file: "lean/CubicTSP/MatchingComplementReduction.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 1.6 (Even-Order Lift Component)"
+    status: proved
+    note: "Given nonnegative vertex potentials (Lemma 6.1), a good perfect matching M, and an 8/9-uniform tour cover on H - M, lifts to a tour of cost <= (4/3) c . x."
+  - name: "CubicTSP.Reduction.odd_atom_root_slack_gives_four_thirds"
+    file: "lean/CubicTSP/MatchingComplementReduction.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 1.6 (Odd-Order Root-Slack Inequality)"
+    status: proved
+    note: "Verifies the scalar odd-order root-slack inequality (8/9)(3S + mu) - (125/128) mu = (4/3)(2S) - (101/1152) mu <= (4/3)(2S) for mu >= 0."
+
+  # --- Section 7 Three-Edge-Cut Decomposition & Block-Gluing Interface (BlockGluing) ---
+  - name: "CubicTSP.BlockGluing.exists_blockTree"
+    file: "lean/CubicTSP/BlockGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 7.1 (Three-Edge-Cut Decomposition)"
+    status: proved
+    note: "Hierarchical decomposition of every 3-edge-connected cubic multigraph along proper 3-edge cuts into cyclically 4-edge-connected capped blocks."
+  - name: "CubicTSP.BlockGluing.cut_gluing_ell_exact"
+    file: "lean/CubicTSP/BlockGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 7.2 (Tree-Cut Cap Identity)"
+    status: proved
+    note: "Unconditional samplewise tree-cut identity ell(G, A) + 2 = ell(B_1, A_1) + ell(B_2, A_2) and ell(G, A) = ell(B_1, A_1) + ell(B_2 - r_2, A_{2,in})."
+  - name: "CubicTSP.BlockGluing.price_bound_to_uniform_tour_cover"
+    file: "lean/CubicTSP/BlockGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Proposition 2.6 & Lemma 7.2 (Hahn-Banach Kruskal Completion)"
+    status: proved
+    note: "Converts universal nonnegative Kruskal price bounds into a finite-support joint tour law preserving exact marginal law mu on A with multiplicities in {0, 1, 2}."
+  - name: "CubicTSP.BlockGluing.block_gluing_uniform_tour_cover_eight_ninths"
+    file: "lean/CubicTSP/BlockGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 7.2 (Block-Gluing Interface at w = 8/9)"
+    status: proved
+    note: "Full inductive block-gluing interface theorem producing an 8/9-uniform tour cover from RootedBlockCondition at w = 8/9 (3w - 2 = 2/3)."
+  - name: "CubicTSP.BlockGluing.block_gluing_uniform_tour_cover_strict_slack"
+    file: "lean/CubicTSP/BlockGluing.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.1 (Block-Gluing Interface at Strict w_* = 8/9 - 1/23040)"
+    status: proved
+    note: "Full inductive block-gluing interface theorem at strict target w_* = 20479/23040 (ratio 4/3 - 1/15360, 3w_* - 2 = 5119/7680)."
+
+  # --- Parity-Coset Domination, Path Transfer, Rational Ledger & MWU ---
+  - name: "CubicTSP.Coset.Multigraph.coset_domination_le_four"
+    file: "lean/CubicTSP/FourTerminalCoset.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Four-Terminal Parity-Coset Domination"
+    status: proved
+    note: "Equal coset cardinality and component domination sum_{A in J_T} kappa(A) <= sum_{A in J_empty} kappa(A) for all even |T| <= 4."
+  - name: "CubicTSP.Coset.Multigraph.potts_all_integer_moment_domination"
+    file: "lean/CubicTSP/PottsAndExactRationalLedger.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Potts Nonnegative-Integer-Moment Domination"
+    status: proved
+    note: "Universal q^kappa coset domination for every nonnegative integer q and every terminal set T."
+  - name: "CubicTSP.Coset.Multigraph.subcubic_all_T_coset_domination"
+    file: "lean/CubicTSP/SubcubicAllT.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 3.4"
+    status: proved
+    note: "All-even-T component domination in connected subcubic multigraphs."
+  - name: "CubicTSP.Coset.Multigraph.path_merged_root_transfer"
+    file: "lean/CubicTSP/PathTransferAndCapIdentity.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 5.1"
+    status: proved
+    note: "Partition-level merged-root path transfer for connected bridgeless multigraphs."
+  - name: "CubicTSP.Ledger.pure_group_credits_base_and_strict"
+    file: "lean/CubicTSP/PottsAndExactRationalLedger.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 10 & Appendix A.1"
+    status: proved
+    note: "Exact rational verification of pure-group credits at w = 8/9 and strict w_* = 8/9 - 1/23040 (including exact hexagon tightness)."
+  - name: "CubicTSP.MWU.mwu_simultaneous_bound"
+    file: "lean/CubicTSP/PottsAndExactRationalLedger.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.2"
+    status: proved
+    note: "Inductive real-valued multiplicative-weights proof guaranteeing simultaneous empirical edge load strictly below 8/9."
+
+  # --- Base Cases, K_{2,3} Replacement, Edge Deletion & 3-Cut Splicing ---
+  - name: "CubicTSP.Coset.K23_vs_triangle_pointwise"
+    file: "lean/CubicTSP/SmallBaseCasesAndK23.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 4.4 (Pointwise K_{2,3}-to-Triangle Replacement)"
+    status: proved
+    note: "Exact pointwise K_{2,3}-to-triangle component comparison across all 32 even port patterns and valid external tip-connectivity labelings."
+  - name: "CubicTSP.Coset.K23_vs_triangle_excess"
+    file: "lean/CubicTSP/SmallBaseCasesAndK23.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 4.4 (K_{2,3}-to-Triangle Replacement Excess)"
+    status: proved
+    note: "Exact division-free and rational (<= 1/16) excess bound for replacing K_{2,3} by K_3 over all 32 even port patterns."
+  - name: "CubicTSP.Coset.K5_minus_edge_C"
+    file: "lean/CubicTSP/SmallBaseCasesAndK23.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 4 (Quartic Base Case K_5 - e)"
+    status: proved
+    note: "Exact cycle-space count |J_empty| = 32, sum c_+ = 31, and C(K_5 - e) = 31/32 = 5/16 + 21/32."
+  - name: "CubicTSP.Coset.cubic_deletion_loss_table"
+    file: "lean/CubicTSP/SmallBaseCasesAndK23.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 3.3 (Short-Cycle Deletion Loss Table)"
+    status: proved
+    note: "Exact rational verification of per-s combinatorial deletion-loss rows and means for cycle lengths k = 4, 5, 6, 7, 8."
+  - name: "CubicTSP.Coset.Multigraph.edge_deletion_C_bound"
+    file: "lean/CubicTSP/EdgeDeletionAndSplice.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Lemma 4.2 (Cycle-Space Edge Deletion)"
+    status: proved
+    note: "Proves C(G) <= C(G - e_0) + 2^(1 - a - b) for any non-parallel edge e_0 = xy with connected remainder and degrees a + 1, b + 1."
+  - name: "CubicTSP.Coset.Multigraph.three_cut_splice_C_of_three_ec"
+    file: "lean/CubicTSP/EdgeDeletionAndSplice.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Section 3.2 (Exact 3-Cut Splicing Identity)"
+    status: proved
+    note: "Proves both shores of a proper 3-edge cut in a 3-edge-connected multigraph are connected and establishes C(H) = C(H_1) + C(H_2) - 3/4."

@@ -104,8 +104,16 @@ jobs:
           cd lean
           lake exe cache get || true
           # Sequential build (LEAN_NUM_THREADS=1) prevents OOM on 7 GB RAM runners (SimultaneousDeletions.lean peaks at ~4.45 GiB RSS)
-          LEAN_NUM_THREADS=1 lake build CubicTSP Challenge Audit
+          LEAN_NUM_THREADS=1 lake build CubicTSP Challenge Audit PalomarChallenge PalomarSolution
           lake env lean Audit.lean | tee audit.out
+          lake env lean --stdin <<'EOF' | tee palomar_audit.out
+          import PalomarSolution
+          #print axioms PalomarCubicTSP.target_cubic_eight_ninths
+          #print axioms PalomarCubicTSP.target_eight_ninths_metric_tsp
+          #print axioms PalomarCubicTSP.target_strict_slack_metric_tsp
+          #print axioms PalomarCubicTSP.cubic_eleven_eighths
+          #print axioms PalomarCubicTSP.quartic_eleven_eighths
+          EOF
           python3 - <<'PY'
           from collections import Counter
           import re
@@ -147,5 +155,29 @@ jobs:
               f"Verified all {len(reported_names)}/{len(requested)} audited declarations "
               f"({len(empty_entries)} axiom-free) strictly under {sorted(allowed)}."
           )
+
+          palomar_expected = [
+              "PalomarCubicTSP.target_cubic_eight_ninths",
+              "PalomarCubicTSP.target_eight_ninths_metric_tsp",
+              "PalomarCubicTSP.target_strict_slack_metric_tsp",
+              "PalomarCubicTSP.cubic_eleven_eighths",
+              "PalomarCubicTSP.quartic_eleven_eighths",
+          ]
+          ptext = Path("palomar_audit.out").read_text(encoding="utf-8")
+          if re.search(r"\b(sorryAx|ofReduceBool|Lean\.trustCompiler)\b", ptext):
+              print("Forbidden axiom detected in PalomarSolution", file=sys.stderr)
+              sys.exit(1)
+          p_deps = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", ptext, re.S)
+          p_empty = re.findall(r"'([^']+)' does not depend on any axioms", ptext)
+          p_names = [name for name, _ in p_deps] + list(p_empty)
+          if Counter(p_names) != Counter(palomar_expected):
+              print(f"PalomarSolution audit mismatch: expected {palomar_expected}, got {p_names}", file=sys.stderr)
+              sys.exit(1)
+          for name, ax_str in p_deps:
+              axs = [a.strip() for a in ax_str.split(",") if a.strip()]
+              if set(axs) - allowed:
+                  print(f"Unexpected axioms in PalomarSolution.{name}: {axs}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"Verified all {len(p_names)}/5 PalomarSolution headline theorems strictly under {sorted(allowed)}.")
           PY
-          rm -f audit.out
+          rm -f audit.out palomar_audit.out

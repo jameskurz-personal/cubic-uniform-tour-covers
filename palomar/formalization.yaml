@@ -6,31 +6,34 @@ version: "v0.4"
 project:
   name: "CubicUniformTourCovers: End-to-End 8/9 and Strict 4/3 - 1/15360 Cubic Tour Covers, 11/8 Baselines, Sharpness, and Block Gluing"
   description: >-
-    Unified Lean 4.37.0 + Mathlib v4.37.0 formalization (72,023 lines across 34
-    module-headed files in lean/, 327 audited declarations) of "Random Even
-    Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points" by James
-    Kurz. Includes an unconditional end-to-end kernel-verified proof of Theorem
-    1.1 (Target_CubicUniformTourCoverEightNinths / target_cubic_eight_ninths,
-    target_eight_ninths_metric_tsp, and target_strict_slack_metric_tsp): every
-    nonempty finite loopless 3-edge-connected cubic multigraph admits a
-    bounded-multiplicity tour distribution with exact edge marginal 8/9 (Metric
-    TSP ratio 4/3) and also strict slack 8/9 - 1/23040 (Metric TSP ratio
-    4/3 - 1/15360, ruling out 2/3-uniform points as an asymptotically extremal
-    family for the 4/3 conjecture), without bipartiteness or non-crossing 4-cut
-    assumptions. The proof covers the prescribed 2-factor of Section 8
-    (PrescribedFactor), simultaneous deletions of Lemma 9.1
-    (GroupCubicExpansion, SimultaneousDeletions), switches of Section 9
-    (SwitchesAndTrails), budget of Section 10 (BudgetAndRootedProof), and
-    assembly across three-edge cuts (EightNinthsGluing, EightNinthsBridge,
-    EightNinthsMain). Also unconditionally formalizes Lemma 3.2
-    (Target_CubicC0), the graph-level tour-cover and cost bounds of Theorem 3.1
-    (Target_CubicElevenEighths: expected cost ratio at most 11/8 - 3/(4n) and
+    Unified Lean 4.37.0 + Mathlib v4.37.0 formalization (72,511 lines across 36
+    module-headed files in lean/, including the standalone Mathlib-only
+    PalomarChallenge.lean / PalomarSolution.lean Comparator interface and 327
+    audited library declarations) of "Random Even Subgraphs and the Four-Thirds
+    Conjecture for 2/3-Uniform Points" by James Kurz. Includes an unconditional
+    end-to-end kernel-verified proof of Theorem 1.1
+    (PalomarCubicTSP.target_cubic_eight_ninths / Target_CubicUniformTourCoverEightNinths,
+    PalomarCubicTSP.target_eight_ninths_metric_tsp, and
+    PalomarCubicTSP.target_strict_slack_metric_tsp): every nonempty finite
+    loopless 3-edge-connected cubic multigraph admits a bounded-multiplicity
+    tour distribution with exact edge marginal 8/9 (Metric TSP ratio 4/3) and
+    also strict slack 8/9 - 1/23040 (Metric TSP ratio 4/3 - 1/15360, ruling out
+    2/3-uniform points as an asymptotically extremal family for the 4/3
+    conjecture), without bipartiteness or non-crossing 4-cut assumptions. The
+    proof covers the prescribed 2-factor of Section 8 (PrescribedFactor),
+    simultaneous deletions of Lemma 9.1 (GroupCubicExpansion,
+    SimultaneousDeletions), switches of Section 9 (SwitchesAndTrails), budget of
+    Section 10 (BudgetAndRootedProof), and assembly across three-edge cuts
+    (EightNinthsGluing, EightNinthsBridge, EightNinthsMain). Also
+    unconditionally formalizes Lemma 3.2 (Target_CubicC0), the graph-level
+    tour-cover and cost bounds of Theorem 3.1 (PalomarCubicTSP.cubic_eleven_eighths
+    / Target_CubicElevenEighths: expected cost ratio at most 11/8 - 3/(4n) and
     simultaneous edge load at most 11/12 - 1/(2n) for every 3-edge-connected
     cubic graph), Lemma 4.5 (quartic_atom_C_bound), the quotient bound in the
     proof of Theorem 4.1 after Lemma 4.7 (quartic_quotient_C_bound), Theorem 4.1
     (quartic_atom_uniform_partition_bound), and the graph-level tour-cover and
-    cost bounds of Theorem 1.2 (Target_QuarticElevenEighths /
-    quartic_eleven_eighths and quartic_atom_tour_cover_weight_bound:
+    cost bounds of Theorem 1.2 (PalomarCubicTSP.quartic_eleven_eighths /
+    Target_QuarticElevenEighths and quartic_atom_tour_cover_weight_bound:
     simultaneous edge load at most 11/16 - 5/(16n) and expected cost ratio at
     most 11/8 - 5/(8n) for every finite simple quartic atom of order n >= 5),
     plus asymptotic 11/8 sharpness on prisms and squared cycles and the Wu-Peng
@@ -42,7 +45,8 @@ project:
     domination, Potts domination for every nonnegative integer q, merged-root
     path transfer (Lemma 5.1), the complete exact rational budget ledger over Q,
     and the real-valued Las Vegas multiplicative-weights simultaneous bound. All
-    327 audited declarations compile with zero sorry, zero admit, zero
+    5 Palomar Comparator headline theorems and all 327 audited library
+    declarations compile with zero sorry in proofs, zero admit, zero
     native_decide, and strictly standard axioms [propext, Classical.choice,
     Quot.sound]. Theorem 1.3, Proposition 1.6 as a statement about metrics, and
     the running-time bounds are not formalized.
@@ -110,8 +114,10 @@ review:
 
 status:
   scope: >-
-    Unified 72,023-line Lean 4.37.0 formalization across 34 module-headed files
-    (327 audited declarations) covering an unconditional end-to-end proof of
+    Unified 72,511-line Lean 4.37.0 formalization across 36 module-headed files
+    (5 standalone Mathlib-only Comparator headline theorems in
+    PalomarChallenge.lean / PalomarSolution.lean bridging to 327 audited library
+    declarations) covering an unconditional end-to-end proof of
     Theorem 1.1 (Target_CubicUniformTourCoverEightNinths, exact 8/9 and strict
     8/9 - 1/23040 / 4/3 - 1/15360 Metric TSP ratio, Sections 7-10 and Appendix
     A.1), unconditional Target_CubicC0 (Lemma 3.2), the graph-level tour-cover
@@ -141,6 +147,38 @@ status:
     - Quot.sound
 
 statements:
+  # --- Palomar Comparator Headline Theorems (Mathlib-only Challenge / Solution) ---
+  - name: "PalomarCubicTSP.target_cubic_eight_ninths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (8/9 Uniform Tour Cover on Simple 3-Edge-Connected Cubic Graphs)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite simple 3-edge-connected cubic graph on N >= 4 vertices admits a finitely supported bounded tour law (W_e in {0, 1, 2}) with E[W_e] <= 8/9 simultaneously on every edge."
+  - name: "PalomarCubicTSP.target_eight_ninths_metric_tsp"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.1 (Exact 8/9 Edge Load & 4/3 Metric TSP Ratio)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with exact edge load 8/9 and exact expected cost (4/3) * sum c_e (2/3)."
+  - name: "PalomarCubicTSP.target_strict_slack_metric_tsp"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Appendix A.1 (Strict Slack 8/9 - 1/23040 & 4/3 - 1/15360 Metric TSP Ratio)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with exact edge load 8/9 - 1/23040 and exact expected cost (4/3 - 1/15360) * sum c_e (2/3)."
+  - name: "PalomarCubicTSP.cubic_eleven_eighths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 3.1 (Cubic 11/8 - 3/(4N) Uniform Tour Cover Baseline)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite loopless 3-edge-connected cubic multigraph on N >= 2 vertices admits a bounded tour law with E[W_e] <= 11/12 - 1/(2N) simultaneously on every edge."
+  - name: "PalomarCubicTSP.quartic_eleven_eighths"
+    file: "lean/PalomarSolution.lean"
+    source_id: "10.5281/zenodo.25826081"
+    source_label: "Theorem 1.2 (Quartic-Atom 11/8 - 5/(8N) Uniform Tour Cover)"
+    status: proved
+    note: "Standalone Mathlib-only Palomar Challenge/Solution headline theorem: every finite quartic atom on N >= 5 vertices (automatically simple) admits a bounded tour law with E[W_e] <= 11/16 - 5/(16N) simultaneously on every edge."
+
   # --- Unconditional Theorem 1.1 (8/9 & Strict 8/9 - 1/23040 / 4/3 - 1/15360) ---
   - name: "CubicTSP.Challenge.target_cubic_eight_ninths"
     file: "lean/Challenge.lean"

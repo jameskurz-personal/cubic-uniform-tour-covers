@@ -1,5 +1,7 @@
 # Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Points
 
+[![Palomar PALOMAR-2027-01-02-000093](https://data.palomar-registry.org/badges/PALOMAR-2027-01-02-000093.svg)](https://palomar-registry.org/entry?id=PALOMAR-2027-01-02-000093)
+
 Suppose you plan delivery routes across a network where three roads meet at every junction and closing any two roads still leaves the network connected. You want a mix of round trips, each visiting every junction, that uses no road more than a small fixed fraction of the time on average, no matter what nonnegative prices each road later receives. A classic open question in combinatorial optimization, going back to Sebő, Benchetrit, and Stehlík (2014) and formulated as a conjecture by Haddadan, Newman, and Ravi, asks whether every such network admits a mix of tours using each road at most **8/9** times on average. Equivalently, does the long-standing **4/3 conjecture** for the Traveling Salesman Problem hold at every **2/3-uniform point** of the subtour polytope?
 
 This paper proves that it does. Every simple 3-edge-connected cubic graph admits a probability distribution over tours (with each edge used 0, 1, or 2 times) whose average usage on every edge is at most **8/9**, and can be padded to **8/9** exactly without raising any multiplicity above 2. This removes the bipartiteness and laminar-cut restrictions of our [earlier cubic tour-cover paper](https://github.com/jameskurz-personal/uniform-tour-covers) (which reached 14/15, and 8/9 on bipartite graphs, under the hypothesis that nontrivial 4-edge cuts are laminar after splitting along nontrivial 3-edge cuts) and improves on the best prior unrestricted bounds of 18/19 (Haddadan, Newman, and Ravi) and 17/18 (Haddadan and Newman). [Raymond Roberts](https://github.com/RayVR/tsp-lean) gives a Lean proof of 8/9 for 3-edge-connected cubic bipartite graphs in which no two four-edge cuts, each contained in a perfect matching, cross. On those graphs his tours have mean cost at most `(4/3 - 2/n) c . x` for `n >= 6`, a saving that our theorem does not include.
@@ -8,7 +10,7 @@ The proof starts from a two-line randomized procedure: pick a uniformly random s
 
 **Version 2** adds a complete end-to-end Lean 4.37.0 proof of the 8/9 theorem (including strict slack `8/9 - 1/23040`, Metric TSP ratio `4/3 - 1/15360`) and the comparison with Roberts. The statements and written proofs are those of version 1.
 
-[Read the manuscript (PDF)](main.pdf) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25826081) · [Hexagon Math 2612.13090](https://hexagonmath.org/abs/2612.13090) · [LaTeX source](main.tex) · [Lean 4.37.0 modules](lean/) · [Citation metadata](CITATION.cff)
+[Read the manuscript (PDF)](main.pdf) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.25826081) · [Hexagon Math 2612.13090](https://hexagonmath.org/abs/2612.13090) · [Palomar PALOMAR-2027-01-02-000093](https://palomar-registry.org/entry?id=PALOMAR-2027-01-02-000093) · [LaTeX source](main.tex) · [Lean 4.37.0 modules](lean/) · [Citation metadata](CITATION.cff)
 
 ## How the construction works
 

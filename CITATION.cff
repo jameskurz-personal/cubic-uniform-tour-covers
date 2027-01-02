@@ -5,6 +5,13 @@ title: "Random Even Subgraphs and the Four-Thirds Conjecture for 2/3-Uniform Poi
 version: "2.0.0"
 date-released: "2026-12-31"
 doi: "10.5281/zenodo.25826081"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25826081"
+    description: "Zenodo concept DOI"
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2027-01-02-000093"
+    description: "Palomar Registry entry PALOMAR-2027-01-02-000093"
 repository-code: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"
 license: "MIT"
 authors:
@@ -69,5 +76,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0005-1784-7675"
   year: 2026
   doi: "10.5281/zenodo.25826081"
-  notes: "Research preprint, version 2 (CC BY 4.0); Hexagon Math 2612.13090"
+  notes: "Research preprint, version 2 (CC BY 4.0); Hexagon Math 2612.13090; Palomar Registry PALOMAR-2027-01-02-000093"
   url: "https://github.com/jameskurz-personal/cubic-uniform-tour-covers"
